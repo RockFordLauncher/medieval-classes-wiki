@@ -749,9 +749,9 @@
           ["mob_rust_bell", "Ржавый колокол", "48 HP • Редко под землёй", "Звонит и призывает саранчу! Дроп: бронзовый колокол, 2–4 с."],
           ["mob_cursed_knight", "Проклятый воин", "90 HP • Босс Башни", "Ударная волна и щит. Дроп: 1 золотая монета, сталь, реликвия."],
         ].map(([id, n, sub, d]) => `
-          <div class="card">
+          <div class="card clickable" data-open-mob="${id}">
             <div class="card-head">${imgTag(id)}<div><div class="card-title">${n}</div><div class="card-sub">${sub}</div></div></div>
-            <p>${d}</p>
+            <p>${d}</p><div class="click-hint">Открыть карточку моба →</div>
           </div>`).join("")}
       </div>`;
   }
@@ -848,7 +848,74 @@
     showModal();
   }
 
+  const MOBS = {
+    mob_drifter: {
+      cmd: "drifter", name: "Дрифтер", hp: "24 HP", where: "Ночь на поверхности, древние руины",
+      look: "Сгорбленное существо, замотанное в бледные льняные волокна (погребальный саван), с пустой чёрной впадиной вместо лица, асимметричными длинными руками и ржавыми когтями.",
+      abilities: ["Ближний бой (4.5 урона)", "В тёмных руинах охраняет тайники с реликвиями"],
+      drops: [["rusty_gear", "Ржавая шестерня (65%)"], ["coin_copper", "2–4 медные монеты (90%)"]]
+    },
+    mob_deep_drifter: {
+      cmd: "deep_drifter", name: "Дрифтер глубин", hp: "38 HP", where: "Пещеры ниже Y=0, засады в темноте, штормы",
+      look: "Потемневший обугленный вариант дрифтера с металлическими рёбрами, торчащими ржавыми корнями, шипами и тусклой бирюзовой трещиной в груди и пустом лице.",
+      abilities: ["Урон 7.0 + шанс 35% вызвать кровотечение (повязка / спиртовая повязка)", "Часто появляется в пещерных засадах без света"],
+      drops: [["rusty_gear", "1–2 ржавые шестерни (85%)"], ["drifter_core", "Ядро дрифтера (30%)"], ["temporal_gear", "Темпоральная шестерня (14%)"], ["coin_copper", "4–8 медных монет (100%)"]]
+    },
+    mob_locust: {
+      cmd: "locust", name: "Коррумпированная саранча", hp: "14 HP", where: "Шахты, камеры транслокаторов, призыв колокола",
+      look: "Бронзово-медный механический паук с 6 тонкими суставчатыми ногами, сегментированным панцирем и светящейся бирюзовой линзой.",
+      abilities: ["Очень быстрый роевой противник", "Призывается парами, когда рядом звонит Ржавый колокол"],
+      drops: [["rusty_gear", "Ржавая шестерня (45%)"], ["coin_copper", "2–4 медные монеты (85%)"]]
+    },
+    mob_shiver: {
+      cmd: "shiver", name: "Дрожатель", hp: "34 HP", where: "Ночь, глубокие пещеры, темпоральные штормы",
+      look: "Низкий ползающий ужас с изогнутым позвоночником, рёбрами в пыльном льне, спинными шипами, пустой глазницей и длинными растопыренными конечностями.",
+      abilities: ["Высокая скорость погони", "При ударе накладывает тьму на 3 секунды"],
+      drops: [["rusty_gear", "1–2 ржавые шестерни (80%)"], ["amber_chunk", "Кусок янтаря (28%)"], ["temporal_gear", "Темпоральная шестерня (12%)"], ["coin_copper", "5–9 медных монет (100%)"]]
+    },
+    mob_bowtorn: {
+      cmd: "bowtorn", name: "Костяной стрелок", hp: "26 HP", where: "Ночной лес, открытые пещеры, штормы",
+      look: "Высокий тощий силуэт с изогнутой спиной, рёбрами под льном, опущенной головой с чёрной впадиной и массивным бронзовым самострелом на руке.",
+      abilities: ["Стреляет с дистанции", "Опасен в сочетании с быстрыми саранчой и дрожателем"],
+      drops: [["rusty_gear", "Ржавая шестерня (60%)"], ["coin_copper", "3–6 медных монет (95%)"]]
+    },
+    mob_rust_bell: {
+      cmd: "rust_bell", name: "Ржавый колокол", hp: "48 HP", where: "Редко под землёй, камеры транслокаторов",
+      look: "Состаренный бронзово-железный колокол на опоре-позвоночнике с растопыренными механическими лапами и светящимся бирюзовым языком внутри.",
+      abilities: ["При приближении игрока громко звонит (каждые 24 сек)", "Призывает 2 Коррумпированные саранчи на подмогу!"],
+      drops: [["bell_bronze", "Бронзовый колокол (60%)"], ["temporal_gear", "Темпоральная шестерня (45%)"], ["coin_silver", "2–4 серебряные монеты (100%)"]]
+    },
+    mob_cursed_knight: {
+      cmd: "cursed_knight", name: "Проклятый воин", hp: "90 HP", where: "Мини-босс Башни Джонаса",
+      look: "Тяжёлый страж в тёмно-стальной кирасе с рогатым шлемом, багровым визором, бронзовыми наплечниками, рваным плащом, фальксом и башенным щитом.",
+      abilities: ["Высокий урон (10.5) и мощный запас здоровья", "Ударная волна с отбрасыванием каждые 7 секунд"],
+      drops: [["coin_gold", "1 золотая монета (100%)"], ["steel_ingot", "Стальной слиток (65%)"], ["ancient_relic", "Древняя реликвия (55%)"], ["temporal_gear", "Темпоральная шестерня (35%)"]]
+    }
+  };
+
+  function openMobModal(mobId) {
+    const mob = MOBS[mobId];
+    if (!mob) return;
+    const dropRows = mob.drops.map(([id, label]) => `
+      <div class="wine-row clickable" data-open-item="${id}" style="padding:7px 10px">
+        ${slotHtml({ id, label: itemName(id) }, false, 1)}
+        <span style="color:var(--text);font-size:0.9rem">${label}</span>
+      </div>`).join("");
+    document.getElementById("modalBody").innerHTML = `
+      <div class="modal-head">
+        <img src="img/${mobId}.png" alt="${mob.name}" style="width:128px;height:128px;image-rendering:pixelated;border-radius:8px;background:#1a140e;border:1px solid var(--border);padding:4px" />
+        <div><h2>${mob.name}</h2><div class="modal-sub">Моб бестиария • ${mob.hp} • ${mob.where}</div></div>
+      </div>
+      <div class="modal-section"><h4>Внешний вид</h4><p>${mob.look}</p></div>
+      <div class="modal-section"><h4>Способности</h4><ul>${mob.abilities.map(a => `<li>${a}</li>`).join("")}</ul></div>
+      <div class="modal-section"><h4>Дроп при победе</h4>${dropRows}</div>
+      <div class="modal-section"><h4>Призыв (админ)</h4><p><code>/mc mob ${mob.cmd}</code></p></div>
+    `;
+    showModal();
+  }
+
   function openItemModal(itemId) {
+    if (MOBS[itemId]) { openMobModal(itemId); return; }
     const meta = ITEMS[itemId];
     const name = (meta && meta.name) || itemId;
     const matchingRecipes = DATA.recipes.filter(r => r.out === itemId);
@@ -913,6 +980,9 @@
   function bindDynamic() {
     document.querySelectorAll("[data-detail]").forEach(el => {
       el.onclick = () => openDetailModal(el.dataset.detail);
+    });
+    document.querySelectorAll("[data-open-mob]").forEach(el => {
+      el.onclick = (e) => { e.stopPropagation(); openMobModal(el.dataset.openMob); };
     });
     document.querySelectorAll("#contentRoot [data-open-item]").forEach(el => {
       el.onclick = (e) => { e.stopPropagation(); openItemModal(el.dataset.openItem); };
