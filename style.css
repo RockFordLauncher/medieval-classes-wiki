@@ -82,6 +82,31 @@ code {
 .search-wrap input:focus { border-color: var(--accent); box-shadow: 0 0 0 2px rgba(224, 154, 68, 0.22); }
 
 .nav-list { display: flex; flex-direction: column; gap: 4px; flex: 1; }
+.nav-group-label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: var(--dim);
+  padding: 10px 10px 3px;
+  margin-top: 4px;
+  border-top: 1px solid rgba(110, 80, 50, 0.35);
+}
+.nav-group-label:first-child { margin-top: 0; border-top: none; padding-top: 2px; }
+.class-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 10px;
+  margin-bottom: 16px;
+}
+.class-kpi {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px 14px;
+}
+.class-kpi-label { font-size: 0.75rem; color: var(--dim); text-transform: uppercase; letter-spacing: 0.5px; }
+.class-kpi-val { font-size: 1rem; font-weight: 700; color: #f6cf84; margin-top: 3px; }
 .nav-btn {
   display: flex;
   align-items: center;

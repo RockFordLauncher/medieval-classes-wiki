@@ -18,6 +18,19 @@
     { id: "gallery", icon: "block_alchemy_distiller", label: "12. Галерея и команды" },
   ];
 
+  const CLASS_NAV = [
+    { id: "class_commoner", icon: "flatbread", label: "Простолюдин" },
+    { id: "class_smith", icon: "smith_hammer", label: "Кузнец" },
+    { id: "class_farmer", icon: "block_mill", label: "Фермер" },
+    { id: "class_warrior", icon: "steel_sword", label: "Воин" },
+    { id: "class_merchant", icon: "coin_gold", label: "Купец" },
+    { id: "class_medic", icon: "poultice_horsetail", label: "Фельдшер" },
+    { id: "class_hunter", icon: "fur_coat", label: "Охотник" },
+    { id: "class_lumberjack", icon: "block_chopping_block", label: "Лесоруб" },
+    { id: "class_clockmaker", icon: "temporal_gear", label: "Часовщик" },
+    { id: "class_alchemist", icon: "block_alchemy_distiller", label: "Алхимик" },
+  ];
+
   // Rich detailed modal articles for every step, card, station, and mechanic
   const DETAILS = {
     step_class: {
@@ -996,11 +1009,270 @@
     });
   }
 
+  function kpiRow(pairs) {
+    return `<div class="class-kpi-grid">${pairs.map(([l, v]) => `
+      <div class="class-kpi"><div class="class-kpi-label">${l}</div><div class="class-kpi-val">${v}</div></div>`).join("")}</div>`;
+  }
+
+  function classRecipes(ids) {
+    const html = ids.map(id => recipeByOut(id)).filter(Boolean).join("");
+    return html ? `<div class="recipes-grid">${html}</div>` : "";
+  }
+
+  function pageClassCommoner() {
+    return `
+      ${hero("Простолюдин", "Стартовое сословие каждого нового игрока. Подойди к Старейшине (или введи /class), чтобы выбрать одну из 9 профессий.")}
+      ${kpiRow([["Роль", "Старт и базовое выживание"], ["Доступные ремёсла", "Дерево, камень, костёр, глина"], ["Смена класса", "Старейшина или /class"]])}
+      <h2 class="sec-title">Что доступно сразу</h2>
+      <div class="grid-2">
+        <div class="card"><div class="card-title">Разрешённые механики</div><ul>
+          <li>Откалывание кремня (5×5): нож, топор и копьё</li>
+          <li>Полная валка деревьев (топором от кремнёвого)</li>
+          <li>Дрова (<code>2 бревна → 8 дров</code>), поленницы (до 32 шт.)</li>
+          <li>Костёр, огниво, факелы (поджиг от огнива/костра)</li>
+          <li>Лепка из глины (8×8), обжиг посуды и готовка в кастрюле</li>
+          <li>Торговля с NPC монетами (<code>/mc wallet</code>) и сундук на замке</li>
+        </ul></div>
+        <div class="card"><div class="card-title">Ограничения без профессии</div><ul>
+          <li>Нельзя ковать металл на наковальне и плавить в домне</li>
+          <li>Недоступны боевые стойки, рывок топором и удар щитом (только Воин)</li>
+          <li>Нет классовых бонусов сбора, урона, перегонки и медицины</li>
+          <li>Подтверждение ступени не требуется — выбери профессию у Старейшины</li>
+        </ul></div>
+      </div>
+      ${classRecipes(["firestarter", "unlit_torch", "block_firepit", "block_locked_chest"])}`;
+  }
+
+  function pageClassSmith() {
+    return `
+      ${hero("Кузнец", "Полный цикл металлургии Vintage Story: руда и кусочки (45 = 1 слиток), тигель на костре, клещи 3 видов, изложницы 2×2, оттиск литейных форм, горн, домна, воксельная ковка молотом и 4 вида доспехов.")}
+      ${kpiRow([["Ступень брони", "С 3 ур. кузнеца"], ["Ван. наковальня", "С 4 ур. кузнеца"], ["Подтверждение уровня", "Любая наковальня / домна / горн"], ["Станции", "Горн, домна, меха, 5 наковален"]])}
+      <h2 class="sec-title">Работа, уровни и ограничения</h2>
+      <div class="grid-2">
+        <div class="card"><div class="card-title">Прогрессия по ступеням</div><ul>
+          <li><b>1–2 ур.:</b> медь, каменная наковальня, изложницы, тигель, горн, базовые инструменты</li>
+          <li><b>3 ур.:</b> бронза (медь + олово в домне с дутьём), схемы брони (кольчуга/ламелляр/пластинная/латы)</li>
+          <li><b>4 ур.:</b> железо, ванильная наковальня, стальная сборка</li>
+          <li><b>5 ур.:</b> сталь (железо + точное число угля + дутьё), цементация</li>
+          <li>Бонус за уровень: выше скорость нагрева, шире рабочее окно, ниже шанс брака, шанс сберечь сырьё</li>
+        </ul></div>
+        <div class="card"><div class="card-title">Как ковать и отливать (важно!)</div><ul>
+          <li><b>Тигель на костре:</b> до 180 ед. (4 слитка); плавит руду, кусочки, блоки руды и слитки</li>
+          <li><b>Остывание в изложнице/форме:</b> достать можно только при <b>≤200°C</b> (или облить ведром воды −350°C)</li>
+          <li><b>Литейные формы:</b> слепи из глины <b>квадрат под оттиск</b> (2 сл.) → нажми выкованной деталью / молотом / гео-молотом → сломай → обожги! *(Наковальня лепится в 9 слоёв.)*</li>
+          <li><b>Ковка только в мире:</b> в GUI наковальни ковка отключена — выложи заготовку и бей молотом по пикселям</li>
+          <li><b>Опыт (XP):</b> добыча олова/руды, выплавка меди/бронзы/железа/стали, ковка деталей</li>
+        </ul></div>
+      </div>
+      <h2 class="sec-title">Рабочие блоки и инструменты кузнеца</h2>
+      ${classRecipes(["block_stone_anvil", "block_forge_hearth", "block_blast_furnace", "block_bellows", "block_bloomery", "block_cementation_furnace", "block_coal_coke_oven", "block_glass_furnace", "smith_hammer", "wooden_tongs", "copper_tongs", "smith_tongs"])}
+      ${showcaseGrid("Наковальни, слитки и формы", ["block_stone_anvil", "block_copper_anvil", "block_bronze_anvil", "block_iron_anvil", "block_steel_anvil", "copper_ingot", "tin_ingot", "bronze_ingot", "steel_ingot", "block_crucible_molten", "block_ingot_mold_filled", "mold_anvil"])}`;
+  }
+
+  function pageClassFarmer() {
+    return `
+      ${hero("Фермер", "Земледелие, почва N/P/K, Терра Прета, мельницы, маслобойня, животноводство, сыр, пчеловодство, хлебопечение и хранение урожая.")}
+      ${kpiRow([["Подтверждение уровня", "Мельница / компостер / пашня"], ["Основной доход", "Урожай, мука, масло, сыр, мёд"], ["Хранение", "Погреб-ледник, сосуд-погреб"], ["Бонус мира", "Аура роста культур"]])}
+      <h2 class="sec-title">Механики и источники опыта</h2>
+      <div class="grid-2">
+        <div class="card"><div class="card-title">Функции фермера</div><ul>
+          <li>Аура ускорения роста грядок вокруг себя</li>
+          <li><b>Почва N/P/K</b> и создание плодородной <b>Терра Прета</b> в компостном ящике</li>
+          <li><b>Мельница / жернова:</b> помол зерна в муку, тесто и лепёшки/пироги</li>
+          <li><b>Маслобойня</b> (растительное масло), <b>сырный пресс</b> (сыр), <b>фруктовый пресс</b> (сок)</li>
+          <li><b>Кормушка</b> для животных, <b>улей</b> (мёд и воск), <b>ткацкий станок</b> (лён и ткань)</li>
+          <li><b>Пугало</b> (ускоряет урожай и отпугивает мобов в радиусе 14 бл.)</li>
+        </ul></div>
+        <div class="card"><div class="card-title">Хранение и опыт (XP)</div><ul>
+          <li><b>Глиняный сосуд-погреб</b> и <b>погреб-ледник</b> сильно продлевают свежесть еды</li>
+          <li>Герметизация горшков воском хранит похлёбку <b>×8</b> дольше</li>
+          <li><b>Опыт (XP):</b> сбор урожая (бонус в идеальных условиях), приручение, разведение, помол, отжим масла</li>
+          <li>Согревающие напитки (эль, сидр, медовуха) спасают от зимнего холода</li>
+        </ul></div>
+      </div>
+      <h2 class="sec-title">Рабочие блоки фермера</h2>
+      ${classRecipes(["block_mill", "block_oil_press", "block_compost_bin", "block_feed_trough", "block_barrel", "block_storage_vessel", "block_cellar_icebox", "block_skep", "block_clay_oven", "block_cheese_press", "block_fruit_press", "block_loom_frame", "block_scarecrow"])}
+      ${showcaseGrid("Продукты и материалы фермера", ["terra_preta", "flour", "plant_oil", "raw_dough", "flatbread", "cheese_wheel", "aged_cheese", "meat_pie", "berry_pie", "beeswax", "linen_cloth", "clay_pot_filled"])}`;
+  }
+
+  function pageClassWarrior() {
+    return `
+      ${hero("Воин", "Единственный класс с боевыми стойками, рывком-проломом топором и оглушающим ударом щитом. Защита поселений, дуэли и боссы Башни Джонаса.")}
+      ${kpiRow([["Подтверждение уровня", "Точильный камень / кузнечный стол"], ["Особые приёмы", "Только у Воина!"], ["Стойки (Shift+ПКМ меч)", "Защита / Ярость / Парирование / Прорыв"], ["Дуэли", "/mc duel <игрок> (до 1 HP)"]])}
+      <h2 class="sec-title">Боевая система Воина</h2>
+      <div class="grid-2">
+        <div class="card"><div class="card-title">4 боевые стойки (<code>Shift+ПКМ</code> мечом / <code>/mc stance</code>)</div><ul>
+          <li><b>Защита:</b> −25% входящего урона, −10% атаки</li>
+          <li><b>Ярость:</b> +25% атаки, +15% входящего, шанс оглушения</li>
+          <li><b>Парирование:</b> окно рипоста 0.45с (<b>×2.1</b> ответный удар!)</li>
+          <li><b>Прорыв:</b> +20% сквозного урона против брони и боссов</li>
+        </ul></div>
+        <div class="card"><div class="card-title">Уникальные приёмы и снаряжение</div><ul>
+          <li><b>Рывок-пролом</b> (<code>Shift+ПКМ</code> топором, не молотом!): рывок, 6.5 урона, замедление и иссушение (кд 8с)</li>
+          <li><b>Удар щитом</b> (<code>Shift+ЛКМ</code> со щитом): отбрасывание, 4.5 урона, оглушение (кд 6с)</li>
+          <li><b>Серия побед:</b> усиление на ×3 / ×6 / ×10 убийств подряд</li>
+          <li><b>Стойка закалки:</b> заточка (+20% урона на 40 ударов), ремонт (+35%), пропитка брони воском/маслом</li>
+          <li><b>Опыт (XP):</b> убийства врагов и боссов, победы в дуэлях, отражение ударов</li>
+        </ul></div>
+      </div>
+      <h2 class="sec-title">Блоки и снаряжение воина</h2>
+      ${classRecipes(["block_weapon_rack", "block_war_banner", "block_trophy_mount", "tower_shield", "throwing_spear", "war_horn", "whetstone", "gambeson_chest"])}
+      ${showcaseGrid("Арсенал и награды", ["steel_sword", "bronze_sword", "tower_shield", "throwing_spear", "war_horn", "whetstone", "veteran_sigil", "locust_plate", "mob_cursed_knight"])}`;
+  }
+
+  function pageClassMerchant() {
+    return `
+      ${hero("Купец", "Торговые лавки, контракты, векселя, ящики торговца и работа с 3-уровневой монетной экономикой.")}
+      ${kpiRow([["Подтверждение уровня", "Прилавок / сундук / бочка"], ["Команды", "/stall · /quest · /bill · /mc wallet"], ["Валюта", "Медная (1) · Сер. (10) · Зол. (100)"], ["Векселя", "С 5 ступени купца"]])}
+      <h2 class="sec-title">Торговля и механики купца</h2>
+      <div class="grid-2">
+        <div class="card"><div class="card-title">Функции купца</div><ul>
+          <li><b>Торговый прилавок</b> (<code>/stall</code>) — личная лавка для продажи и скупки товаров у игроков</li>
+          <li><b>Поручения на доставку</b> (<code>/quest take|deliver|status|cancel</code>) — награда монетами и XP</li>
+          <li><b>Векселя</b> (<code>/bill &lt;игрок&gt; &lt;сумма&gt;</code>) — долговые расписки с 5 ступени</li>
+          <li><b>8 типов NPC-торговцев</b> в структурах мира (покупка и продажа с авто-разменом монет!)</li>
+        </ul></div>
+        <div class="card"><div class="card-title">Монеты, защита и опыт</div><ul>
+          <li><b>Медная (1 м.)</b> падает с обычных мобов и дрифтеров</li>
+          <li><b>Серебряная (10 м.)</b> — основной расчёт за инструменты, семена и лекарства</li>
+          <li><b>Золотая (100 м.)</b> — падает с босса Проклятый воин; редкие реликвии</li>
+          <li><b>Сундук на замке</b> — невзламываемый и невзрываемый для хранения казны (<code>/mc lock</code>)</li>
+          <li><b>Опыт (XP):</b> сделки через лавку, выполненные поручения, торговля и векселя</li>
+        </ul></div>
+      </div>
+      <h2 class="sec-title">Блоки и предметы купца</h2>
+      ${classRecipes(["block_merchant_stall", "block_trader_crate", "block_contract_board", "block_display_case", "block_guild_banner", "block_locked_chest", "merchant_seal", "guild_charter"])}
+      ${showcaseGrid("Валюта и торговые предметы", ["coin_copper", "coin_silver", "coin_gold", "merchant_seal", "guild_charter", "block_locked_chest", "block_merchant_stall"])}`;
+  }
+
+  function pageClassMedic() {
+    return `
+      ${hero("Фельдшер", "Медицина, диагностика болезней, лечение кровотечений и переломов, травяные припарки, настойки и операции.")}
+      ${kpiRow([["Подтверждение уровня", "Аптекарский стол / котёл / курильница"], ["Травы", "Хвощ (22%) · Корень (3%)"], ["Болезни и травмы", "Кровотечение, перелом, чума, яд"], ["Опыт (XP)", "Повязка +8 · Очищ. +15 · Операция +25"]])}
+      <h2 class="sec-title">Врачебное дело и рецепты</h2>
+      <div class="grid-2">
+        <div class="card"><div class="card-title">Функции фельдшера</div><ul>
+          <li><b>Аптекарский стол</b> — варка припарок, настоек (тепло, рудокоп, стойкость) и противоядий</li>
+          <li><b>Курильница</b> — подавляет дебаффы и очищает воздух вокруг лагеря</li>
+          <li><b>Операционный интерфейс</b> — лечение тяжёлых недугов и инфекций</li>
+          <li><b>Ступка с пестиком</b> — растирание трав и кореньев</li>
+        </ul></div>
+        <div class="card"><div class="card-title">Травмы и лечение</div><ul>
+          <li><b>Кровотечение</b> (пещеры, глубокие дрифтеры) → <b>Повязка</b> или <b>Спиртовая повязка</b></li>
+          <li><b>Перелом ноги</b> (сильное падение) → <b>Шина</b></li>
+          <li><b>Чума / отравление</b> → <b>Очищающее питьё</b>, <b>Тоник</b>, <b>Противоядие</b></li>
+          <li><b>Холод / обморожение</b> → <b>Согревающая настойка</b> (+3 мин иммунитета)</li>
+        </ul></div>
+      </div>
+      <h2 class="sec-title">Блоки и медикаменты фельдшера</h2>
+      ${classRecipes(["block_herbal_table", "block_censer", "mortar_pestle", "bandage", "alcohol_bandage", "splint", "herbal_salve", "cleanse_draught", "plague_tonic"])}
+      ${showcaseGrid("Травы и лекарства", ["horsetail", "medicinal_root", "poultice_horsetail", "poultice_honey", "tincture_warmth", "tincture_miner", "tincture_ironblood", "antidote_elixir"])}`;
+  }
+
+  function pageClassHunter() {
+    return `
+      ${hero("Охотник", "Мастер лука и выслеживания: повышенный урон на дистанции, подсветка добычи сквозь стены, метка на цель и богатая разделка туш.")}
+      ${kpiRow([["Урон дальнего боя", "+20% с лука/арбалета"], ["Подтверждение уровня", "Стол лучника / мишень / тент"], ["Активная способность", "Shift+ПКМ луком (кд 18с)"], ["Метка добычи", "+30% урона на 8с"]])}
+      <h2 class="sec-title">Способности и выживание охотника</h2>
+      <div class="grid-2">
+        <div class="card"><div class="card-title">Активные и пассивные умения</div><ul>
+          <li><b>Следопыт (<code>Shift+ПКМ</code> луком/арбалетом):</b> подсвечивает всех животных и мобов в радиусе <b>32×16×32 бл.</b> на 6 секунд (+6 XP)</li>
+          <li><b>Метка добычи:</b> попадание стрелой вешает метку на 8с — <b>+30% входящего урона</b> по цели!</li>
+          <li><b>+20% урона</b> из лука и арбалета</li>
+          <li><b>Богатая разделка:</b> +55% шанс на <b>животный жир</b> и +45% шанс на доп. <b>кожу</b> с животных (+8 XP)</li>
+        </ul></div>
+        <div class="card"><div class="card-title">Полезное в мире</div><ul>
+          <li>Жир можно переплавлять/крафтить в <b>восковые свечи ×4</b></li>
+          <li>Естественный спавн мирного скота снижен до <b>45%</b>, а <b>волки всегда агрессивны</b> — навыки охотника спасают от голода!</li>
+          <li>5 видов мяса Vintage Story (красное, дичь, баранина, птица, крольчатина) — жарятся на костре (8с при ≥200°C)</li>
+          <li>Тёплая одежда из шкур (шуба, шапка, меховые сапоги, снегоступы) защищает от обморожения</li>
+        </ul></div>
+      </div>
+      <h2 class="sec-title">Лагерь и экипировка охотника</h2>
+      ${classRecipes(["block_camp_tent", "block_fish_trap", "fur_coat", "warm_hat", "leather_boots_fur", "snowshoes", "water_flask", "leather_backpack"])}
+      ${showcaseGrid("Добыча и снаряжение", ["red_meat_raw", "red_meat_cooked", "bushmeat_raw", "bushmeat_cooked", "mutton_cooked", "poultry_cooked", "rabbit_meat_cooked", "animal_fat", "treated_leather", "fur_coat"])}`;
+  }
+
+  function pageClassLumberjack() {
+    return `
+      ${hero("Лесоруб", "Специалист по лесу, дровам, смоле и древесному углю. Рубит деревья быстрее и выгоднее всех.")}
+      ${kpiRow([["Подтверждение уровня", "Колода для дров / поленница / верстак"], ["Сбор смолы", "ПКМ топором по бревну (кд 22с)"], ["Бонусный дроп", "+40% дрова · +12% древ. уголь"], ["Колода для дров", "1 бревно → 6 дров!"]])}
+      <h2 class="sec-title">Способности и работа лесоруба</h2>
+      <div class="grid-2">
+        <div class="card"><div class="card-title">Активные и пассивные умения</div><ul>
+          <li><b>Сбор свежей смолы:</b> <code>ПКМ</code> любым топором (кроме кузнечного молота) по живому бревну → <b>1–2 смолы</b> (кд 22с, +10 XP)</li>
+          <li><b>Бонус при валке:</b> при срубании каждого бревна — <b>40%</b> шанс на доп. <b>дрова</b> и <b>12%</b> на <b>древесный уголь</b> (+2.5 XP)</li>
+          <li><b>Штраф к луку:</b> −15% урона из дальнего боя (профильный ближний бой и топор)</li>
+          <li>Полная валка дерева за 1 подход (скорость зависит от тира топора)</li>
+        </ul></div>
+        <div class="card"><div class="card-title">Дрова, уголь и шахтные подпорки</div><ul>
+          <li><b>Колода для дров:</b> ПКМ бревном → <b>6 дров</b> (вместо 4 с верстака!)</li>
+          <li><b>Поленница:</b> до 32 дров в 4 яруса; <code>Shift+ПКМ</code> огнивом по 16+ дровам выжигает уголь</li>
+          <li><b>Древесный уголь на костре:</b> <code>Shift+ПКМ</code> бревном → 2 др. угля (16с, ≥350°C)</li>
+          <li><b>Шахтные подпорки:</b> защищают от обвалов ниже Y=0 (радиус 7 бл.)</li>
+        </ul></div>
+      </div>
+      <h2 class="sec-title">Рабочие блоки и инструменты лесоруба</h2>
+      ${classRecipes(["block_chopping_block", "block_resin_collector", "block_support_beam", "block_well_pulley", "rope_coil", "rope_ladder", "charcoal_pile_kit", "block_firepit"])}
+      ${showcaseGrid("Лес и топливо", ["firewood", "block_firewood_stack_4", "block_chopping_block", "block_resin_collector", "resin", "block_support_beam", "flint_axe", "copper_axe", "bronze_axe", "steel_axe"])}`;
+  }
+
+  function pageClassClockmaker() {
+    return `
+      ${hero("Часовщик", "Механик технологий Джонаса и темпоральной стабильности. Ремонт транслокаторов, электрические разряды, остановка врагов и автоматизация.")}
+      ${kpiRow([["Подтверждение уровня", "Транслокатор / маяк / вал"], ["Ремонт транслокатора", "1 шестерня (вместо 2!)"], ["Бонус шестерен", "+25% ржавых с мобов"], ["Способности", "Разряд Джонаса · Стазис"]])}
+      <h2 class="sec-title">Способности и механики часовщика</h2>
+      <div class="grid-2">
+        <div class="card"><div class="card-title">Активные умения</div><ul>
+          <li><b>Разряд Джонаса</b> (<code>Shift+ПКМ</code> ржавой шестернёй, расходует 1 шт., кд 15с): 7.5 урона электричеством + замедление всем монстрам в 8×4×8 бл. (+14 XP)</li>
+          <li><b>Темпоральный стазис</b> (<code>Shift+ПКМ</code> темп. шестернёй, не расходуется, кд 45с): сильное замедление и слабость всем монстрам в 10×6×10 бл. на 6с (+22 XP)</li>
+        </ul></div>
+        <div class="card"><div class="card-title">Технологии и бонусы</div><ul>
+          <li><b>Транслокаторы:</b> ремонт стоит всего <b>1 темп. шестерню</b> вместо 2</li>
+          <li><b>+25% шанс</b> выбить <b>ржавую шестерню</b> с любого монстра (+6 XP)</li>
+          <li><b>Механическая энергия:</b> водяное/ветряное колесо, валы (до 12 бл.), угловые редукторы, сцепление, жернова, механический молот</li>
+          <li><b>Защита от разломов:</b> Маяк Джонаса, датчик разломов, конденсатор и оберег</li>
+        </ul></div>
+      </div>
+      <h2 class="sec-title">Блоки и устройства часовщика</h2>
+      ${classRecipes(["block_jonas_beacon", "block_rift_sensor", "block_water_wheel", "block_wind_wheel", "block_wooden_axle", "block_angled_gear", "block_clutch", "block_quern", "block_helve_hammer", "temporal_capacitor", "locator_compass", "rift_ward"])}
+      ${showcaseGrid("Детали Джонаса и механика", ["rusty_gear", "temporal_gear", "jonas_part", "temporal_capacitor", "locator_compass", "rift_ward", "block_jonas_beacon", "block_rift_sensor"])}`;
+  }
+
+  function pageClassAlchemist() {
+    return `
+      ${hero("Алхимик", "Мастер брожения, перегонки крепких спиртов, Аква Виты, эликсиров и боевого исцеляющего пара.")}
+      ${kpiRow([["Подтверждение уровня", "Перегонный куб / винная бочка"], ["Брожение", "×2 быстрее!"], ["Двойная перегонка", "35% шанс на +1 бутылку"], ["Способность", "Алхимический пар (кд 20с)"]])}
+      <h2 class="sec-title">Способности и виноделие алхимика</h2>
+      <div class="grid-2">
+        <div class="card"><div class="card-title">Активные и пассивные умения</div><ul>
+          <li><b>Алхимический пар</b> (<code>Shift+ПКМ</code> с любой настойкой, бренди или Аква Витой, кд 20с): <b>Регенерация II</b> на 8с себе и союзникам в 8 бл. + снятие яда и иссушения (+15 XP)</li>
+          <li><b>Ускоренное брожение ×2</b> в винной бочке</li>
+          <li><b>35% шанс двойного выхода</b> при дистилляции в перегонном кубе</li>
+          <li><b>Ускоренное отрезвление</b> — безопаснее работает с крепким алкоголем и Аква Витой</li>
+        </ul></div>
+        <div class="card"><div class="card-title">Цепочка виноделия и алхимии</div><ul>
+          <li><b>Фруктовый пресс:</b> ягоды/яблоки → сок; <b>бочка:</b> сок → сидр/вино/медовуха</li>
+          <li><b>Перегонный куб:</b> вино/сидр/медовуха → бренди / зерновой спирт → <b>Аква Вита</b></li>
+          <li><b>Эликсир ясности</b>, <b>жидкий огонь</b>, <b>спиртовая повязка</b></li>
+          <li>Подробная схема всех этапов — в разделе «6. Виноделие и Аква Вита»</li>
+        </ul></div>
+      </div>
+      <h2 class="sec-title">Блоки и рецепты алхимика</h2>
+      ${classRecipes(["block_alchemy_distiller", "block_ferment_barrel", "block_fruit_press", "wine_bottle_empty", "honey_wort", "cranberry_juice", "honey_mead", "alcohol_bandage", "blasting_powder", "blasting_bomb"])}
+      ${showcaseGrid("Напитки и эликсиры", ["apple_juice", "apple_cider", "blueberry_wine", "honey_mead", "apple_brandy", "fruit_brandy", "honey_brandy", "grain_spirit", "aqua_vitae", "elixir_clarity", "liquid_fire"])}`;
+  }
+
   function renderNav() {
-    document.getElementById("navList").innerHTML = NAV.map(n => `
+    const btn = n => `
       <button class="nav-btn ${activePage === n.id ? "active" : ""}" data-page="${n.id}">
         ${imgTag(n.icon)}<span>${n.label}</span>
-      </button>`).join("");
+      </button>`;
+    document.getElementById("navList").innerHTML =
+      `<div class="nav-group-label">Основы и механики</div>` +
+      NAV.map(btn).join("") +
+      `<div class="nav-group-label">Классы (${CLASS_NAV.length})</div>` +
+      CLASS_NAV.map(btn).join("");
     document.querySelectorAll(".nav-btn").forEach(b => {
       b.onclick = () => {
         activePage = b.dataset.page;
@@ -1092,6 +1364,11 @@
       start: pageStart, tools: pageTools, firepit: pageFirepit, clay: pageClay,
       metal: pageMetal, wine: pageWine, homestead: pageHomestead, industry: pageIndustry,
       mech: pageMech, world: pageWorld, recipes: pageRecipes, gallery: pageGallery,
+      class_commoner: pageClassCommoner, class_smith: pageClassSmith,
+      class_farmer: pageClassFarmer, class_warrior: pageClassWarrior,
+      class_merchant: pageClassMerchant, class_medic: pageClassMedic,
+      class_hunter: pageClassHunter, class_lumberjack: pageClassLumberjack,
+      class_clockmaker: pageClassClockmaker, class_alchemist: pageClassAlchemist,
     };
     document.getElementById("contentRoot").innerHTML = (map[activePage] || pageStart)();
     bindDynamic();
