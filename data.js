@@ -1315,6 +1315,30 @@ window.VS_DATA = {
    "mat": "CHEST",
    "isBlock": true
   },
+  "block_copper_anvil": {
+   "id": "block_copper_anvil",
+   "name": "Медная наковальня",
+   "mat": "COPPER_BLOCK",
+   "isBlock": true
+  },
+  "block_bronze_anvil": {
+   "id": "block_bronze_anvil",
+   "name": "Бронзовая наковальня",
+   "mat": "CUT_COPPER",
+   "isBlock": true
+  },
+  "block_iron_anvil": {
+   "id": "block_iron_anvil",
+   "name": "Железная наковальня",
+   "mat": "ANVIL",
+   "isBlock": true
+  },
+  "block_steel_anvil": {
+   "id": "block_steel_anvil",
+   "name": "Стальная наковальня",
+   "mat": "IRON_BLOCK",
+   "isBlock": true
+  },
   "raw_mold_pickaxe": {
    "id": "raw_mold_pickaxe",
    "name": "Сырая форма кирки",
@@ -3269,6 +3293,44 @@ window.VS_DATA = {
    },
    "out": "rabbit_meat_cooked",
    "amt": 1
+  },
+  {
+   "key": "recipe_block_stone_anvil",
+   "type": "shaped",
+   "out": "block_stone_anvil",
+   "amt": 1,
+   "grid": [
+    {
+     "mat": "SMOOTH_STONE",
+     "label": "Гладкий камень"
+    },
+    {
+     "mat": "SMOOTH_STONE",
+     "label": "Гладкий камень"
+    },
+    {
+     "mat": "SMOOTH_STONE",
+     "label": "Гладкий камень"
+    },
+    null,
+    {
+     "mat": "COBBLESTONE",
+     "label": "Булыжник"
+    },
+    null,
+    {
+     "mat": "COBBLESTONE",
+     "label": "Булыжник"
+    },
+    {
+     "mat": "COBBLESTONE",
+     "label": "Булыжник"
+    },
+    {
+     "mat": "COBBLESTONE",
+     "label": "Булыжник"
+    }
+   ]
   }
  ],
  "clayPatterns": [
@@ -3897,6 +3959,7 @@ window.VS_DATA = {
   "block_bellows",
   "block_blast_furnace",
   "block_bloomery",
+  "block_bronze_anvil",
   "block_camp_tent",
   "block_cellar_icebox",
   "block_cementation_furnace",
@@ -3908,6 +3971,7 @@ window.VS_DATA = {
   "block_coal_coke_oven",
   "block_compost_bin",
   "block_contract_board",
+  "block_copper_anvil",
   "block_crucible",
   "block_crucible_molten",
   "block_crusher",
@@ -3929,6 +3993,7 @@ window.VS_DATA = {
   "block_herbal_table",
   "block_ingot_mold",
   "block_ingot_mold_filled",
+  "block_iron_anvil",
   "block_jonas_beacon",
   "block_locked_chest",
   "block_loom_frame",
@@ -3942,6 +4007,7 @@ window.VS_DATA = {
   "block_rift_sensor",
   "block_scarecrow",
   "block_skep",
+  "block_steel_anvil",
   "block_stone_anvil",
   "block_storage_vessel",
   "block_support_beam",

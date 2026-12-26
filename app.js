@@ -536,7 +536,7 @@
           ["mold_hammer","Кузнечный молот","1 слиток (45 ед.)","Готовый кузнечный молот"],
           ["mold_prospick","Гео-молот","1 слиток (45 ед.)","Готовый геологический молот"],
           ["mold_plate","Пластина брони","1 слиток (45 ед.)","Заготовка для лат"],
-          ["mold_anvil","Наковальня","9 слитков (405 ед.)","Поэтапная заливка из тигля"],
+          ["mold_anvil","Наковальня","9 слитков (405 ед.)","Выдаёт медную / бронзовую / железную / стальную наковальню!"],
         ].map(([id, n, cost, out]) => `
           <div class="card clickable" data-open-item="${id}">
             <div class="card-head">${imgTag(id)}<div><div class="card-title">${n}</div><div class="card-sub">${cost}</div></div></div>
@@ -552,7 +552,8 @@
       ${showcaseGrid("Слитки, руда и кусочки", [
         "copper_ingot","tin_ingot","bronze_ingot","steel_ingot","raw_tin",
         "ore_nugget_copper","ore_nugget_tin","ore_nugget_iron","ore_nugget_gold",
-        "block_crucible_molten","block_ingot_mold_filled","block_stone_anvil"
+        "block_crucible_molten","block_ingot_mold_filled","block_stone_anvil",
+        "block_copper_anvil","block_bronze_anvil","block_iron_anvil","block_steel_anvil"
       ])}`;
   }
 
