@@ -14,7 +14,7 @@
     { id: "industry", icon: "block_bloomery", label: "8. Индустрия и стекло" },
     { id: "mech", icon: "temporal_gear", label: "9. Механика и автоматизация" },
     { id: "world", icon: "block_jonas_beacon", label: "10. Мир, мобы и гильдии" },
-    { id: "recipes", icon: "block_chopping_block", label: "11. Все крафты (155)" },
+    { id: "recipes", icon: "block_chopping_block", label: "11. Все крафты (161)" },
     { id: "gallery", icon: "block_alchemy_distiller", label: "12. Галерея и команды" },
   ];
 
@@ -147,7 +147,7 @@
     LEATHER: "Кожа", LEATHER_CHESTPLATE: "Кож. куртка", LEATHER_HELMET: "Кож. шлем",
     LEATHER_BOOTS: "Кож. ботинки", PAPER: "Бумага", BOOK: "Книга", FEATHER: "Перо",
     BLUE_DYE: "Син. краска", YELLOW_DYE: "Жёлт. краска", BONE_MEAL: "Кост. мука",
-    BRICK: "Кирпич", BRICKS: "Кирпичный блок", SMOOTH_STONE: "Гладкий камень",
+    BRICK: "Кирпич", BRICKS: "Кирпичный блок", SMOOTH_STONE: "Гладкий камень", GLOWSTONE_DUST: "Светопыль",
     SAND: "Песок", CLAY_BALL: "Глина", FLINT: "Кремень", CHARCOAL: "Древ. уголь",
     COAL: "Уголь", GUNPOWDER: "Порох", SUGAR: "Сахар", EGG: "Яйцо",
     COOKED_BEEF: "Жар. говядина", SWEET_BERRIES: "Ягоды", HONEY_BOTTLE: "Мёд",
@@ -194,11 +194,13 @@
 
   function renderRecipeCard(r) {
     const outLabel = itemName(r.out);
-    const badge = r.type === "shaped" ? "3×3 верстак" : (r.type === "shapeless" ? "Без формы" : "Обжиг / Печь");
+    const badge = r.type === "shaped" ? "3×3 верстак"
+      : (r.type === "shapeless" ? "Без формы"
+      : (r.type === "herbal" ? "Аптекарский стол" : "Обжиг / Печь"));
     let left = "";
     if (r.type === "shaped") {
       left = `<div class="craft-3x3">${r.grid.map(c => slotHtml(c)).join("")}</div>`;
-    } else if (r.type === "shapeless") {
+    } else if (r.type === "shapeless" || r.type === "herbal") {
       left = `<div class="craft-shapeless">${r.ings.map(c => slotHtml(c)).join("")}</div>`;
     } else {
       left = `<div class="craft-shapeless">${slotHtml(r.in)}</div>`;
@@ -214,6 +216,7 @@
           <span class="arrow">➜</span>
           ${slotHtml({ id: r.out, label: outLabel }, true, r.amt || 1)}
         </div>
+        ${r.effect ? `<div class="recipe-effect">${r.effect}</div>` : ""}
       </div>`;
   }
 
@@ -817,7 +820,7 @@
     return `
       ${hero("Все крафты и обжиг", "Точные сетки 3×3 прямо из кода плагина. Ванильная печь/плавильня/коптильня/бочка/зельеварка и др. отключены — мясо, тесто, булыжник→камень→гладкий камень, песок→стекло и глина→кирпич обжигаются прямо на горящем костре (ПКМ)! Также 2 булыжника + кремень = 2 гладких камня.")}
       <div class="filter-bar">
-        ${[["all","Все"],["shaped","3×3 верстак"],["shapeless","Без формы"],["fire","Обжиг / Печь"]].map(([k,l]) =>
+        ${[["all","Все"],["shaped","3×3 верстак"],["shapeless","Без формы"],["herbal","Аптекарский стол"],["fire","Обжиг / Печь"]].map(([k,l]) =>
           `<button class="filter-btn ${recipeFilter===k?"active":""}" data-rf="${k}">${l}</button>`).join("")}
       </div>
       <div style="font-size:0.84rem;color:var(--dim);margin-bottom:10px">Показано: <b>${list.length}</b> из ${DATA.recipes.length}</div>
@@ -982,6 +985,7 @@
         ${imgTag(itemId, meta ? meta.mat : null)}
         <div><h2>${name}</h2><div class="modal-sub">${meta && meta.isBlock ? "Ремесленная постройка" : "Предмет"}</div></div>
       </div>
+      ${meta && meta.desc ? `<div class="modal-section"><h4>Описание</h4><p>${meta.desc}</p></div>` : ""}
       ${matchingRecipes.length ? `<div class="modal-section"><h4>Как сделать / получить</h4><div class="recipes-grid" style="grid-template-columns:1fr">${matchingRecipes.map(renderRecipeCard).join("")}</div></div>`
         : `<div class="modal-section"><h4>Как получить</h4><p>Добывается в мире, изготавливается на соответствующей станции или получается через лепку/отливку/перегонку.</p></div>`}
       ${clay ? `<div class="modal-section"><h4>Лепка из глины</h4><p>Строится в <b>${clay.layers.length} слоёв</b> (8×8). Перейди в раздел «4. Камень и лепка из глины», чтобы покрутить все слои.</p></div>` : ""}
@@ -1164,9 +1168,34 @@
           <li><b>Холод / обморожение</b> → <b>Согревающая настойка</b> (+3 мин иммунитета)</li>
         </ul></div>
       </div>
-      <h2 class="sec-title">Блоки и медикаменты фельдшера</h2>
+      <h2 class="sec-title">Крафты на Аптекарском столе (точные рецепты и эффекты)</h2>
+      <p style="color:var(--muted);font-size:0.9rem;margin-top:0">Открой <b>Аптекарский стол</b> (ПКМ) и нажми на нужное лекарство — плагин проверит ингредиенты в инвентаре и выдаст припарку или настойку.</p>
+      ${classRecipes(["poultice_horsetail", "poultice_honey", "tincture_warmth", "tincture_miner", "tincture_ironblood", "antidote_elixir"])}
+      <h2 class="sec-title">Блоки и медикаменты на верстаке</h2>
       ${classRecipes(["block_herbal_table", "block_censer", "mortar_pestle", "bandage", "alcohol_bandage", "splint", "herbal_salve", "cleanse_draught", "plague_tonic"])}
-      ${showcaseGrid("Травы и лекарства", ["horsetail", "medicinal_root", "poultice_horsetail", "poultice_honey", "tincture_warmth", "tincture_miner", "tincture_ironblood", "antidote_elixir"])}`;
+      <h2 class="sec-title">Все травы и лекарства (подробные описания)</h2>
+      <div class="grid-3">
+        ${[
+          ["horsetail", "Хвощ полевой", "Трава (22% дроп)", "Выпадает с травы и папоротника. Нужен для припарок и противоядия."],
+          ["medicinal_root", "Целебный корень", "Редкий (3% дроп)", "Выпадает с травы и папоротника. Основа всех настоек на Аптекарском столе."],
+          ["poultice_horsetail", "Припарка из хвоща", "2× хвощ + бумага", "ПКМ — мгновенное лечение +6 HP."],
+          ["poultice_honey", "Медовая припарка", "2× хвощ + мёд", "ПКМ — +10 HP и Регенерация II."],
+          ["tincture_warmth", "Согревающая настойка", "Корень + бутылка + уголь", "ПКМ — защита от зимнего холода на 3 мин."],
+          ["tincture_miner", "Настойка рудокопа", "Корень + бутылка + светопыль", "ПКМ — Ночное зрение и Спешка II на 2 мин."],
+          ["tincture_ironblood", "Настойка стойкости", "Корень + бутылка + железо", "ПКМ — Сопротивление урону на 90 сек."],
+          ["antidote_elixir", "Противоядие", "Хвощ + сахар + бутылка", "ПКМ — снимает яд, иссушение и слабость."],
+          ["bandage", "Перевязка", "Бумага + нитка + шерсть", "Останавливает кровотечение и лечит (+8 XP)."],
+          ["alcohol_bandage", "Спиртовая повязка", "Аква Вита + повязка", "Усиленная стерильная перевязка от кровотечения."],
+          ["splint", "Медицинская шина", "2× палка + нитка", "Лечит перелом ноги после падения."],
+          ["herbal_salve", "Травяная мазь", "Миска + цветы + папоротник", "Смягчает симптомы и лечит лёгкие раны."],
+          ["cleanse_draught", "Очищающий отвар", "Бутылка + сахар + арбуз", "Временное очищение болезней (+15 XP)."],
+          ["plague_tonic", "Противочумное снадобье", "Бутылка + морковь + уголь", "Лечит чуму и тяжёлые инфекции."],
+        ].map(([id, n, sub, d]) => `
+          <div class="card clickable" data-open-item="${id}">
+            <div class="card-head">${imgTag(id)}<div><div class="card-title">${n}</div><div class="card-sub">${sub}</div></div></div>
+            <p>${d}</p><div class="click-hint">Открыть рецепт →</div>
+          </div>`).join("")}
+      </div>`;
   }
 
   function pageClassHunter() {

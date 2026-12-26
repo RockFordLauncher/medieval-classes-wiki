@@ -627,3 +627,11 @@ h3.sub-title { color: #e8c996; margin: 16px 0 8px; font-size: 1.05rem; }
   .content { padding: 18px 14px 48px; }
   .grid-2, .grid-3, .grid-4, .clay-viewer { grid-template-columns: 1fr; }
 }
+
+.recipe-effect {
+  margin-top: 8px;
+  padding-top: 6px;
+  border-top: 1px dashed rgba(110, 80, 50, 0.45);
+  font-size: 0.78rem;
+  color: #a9db8f;
+}

@@ -3,92 +3,110 @@ window.VS_DATA = {
   "tin_ore": {
    "id": "tin_ore",
    "name": "Оловянная руда",
-   "mat": "COPPER_ORE"
+   "mat": "COPPER_ORE",
+   "desc": "Жила редкого олова"
   },
   "raw_tin": {
    "id": "raw_tin",
    "name": "Самородное олово",
-   "mat": "RAW_IRON"
+   "mat": "RAW_IRON",
+   "desc": "Пригодно к плавке в тигле"
   },
   "tin_ingot": {
    "id": "tin_ingot",
    "name": "Оловянный слиток",
-   "mat": "IRON_INGOT"
+   "mat": "IRON_INGOT",
+   "desc": "Основа для бронзовой плавки"
   },
   "copper_ingot": {
    "id": "copper_ingot",
    "name": "Медный слиток",
-   "mat": "COPPER_INGOT"
+   "mat": "COPPER_INGOT",
+   "desc": "Мягкий металл для первых изделий"
   },
   "bronze_ingot": {
    "id": "bronze_ingot",
    "name": "Бронзовый слиток",
-   "mat": "COPPER_INGOT"
+   "mat": "COPPER_INGOT",
+   "desc": "Сплав меди и олова"
   },
   "steel_ingot": {
    "id": "steel_ingot",
    "name": "Стальной слиток",
-   "mat": "IRON_INGOT"
+   "mat": "IRON_INGOT",
+   "desc": "Закалённое углеродом железо"
   },
   "meteoric_scrap": {
    "id": "meteoric_scrap",
    "name": "Метеоритный обломок",
-   "mat": "NETHERITE_SCRAP"
+   "mat": "NETHERITE_SCRAP",
+   "desc": "Редкое небесное железо"
   },
   "netherite_alloy": {
    "id": "netherite_alloy",
    "name": "Сумрачный сплав",
-   "mat": "NETHERITE_INGOT"
+   "mat": "NETHERITE_INGOT",
+   "desc": "Высший сплав кузнечного дела"
   },
   "bandage": {
    "id": "bandage",
    "name": "Перевязка",
-   "mat": "PAPER"
+   "mat": "PAPER",
+   "desc": "Верстак (Бумага + Нитка + Белая шерсть). Останавливает кровотечение и лечит (+8 XP фельдшеру)."
   },
   "herbal_salve": {
    "id": "herbal_salve",
    "name": "Травяная мазь",
-   "mat": "GREEN_DYE"
+   "mat": "GREEN_DYE",
+   "desc": "Верстак (Миска + Одуванчик + Мак + Папоротник). Смягчает симптомы и лечит лёгкие раны."
   },
   "plague_tonic": {
    "id": "plague_tonic",
    "name": "Противочумное снадобье",
-   "mat": "HONEY_BOTTLE"
+   "mat": "HONEY_BOTTLE",
+   "desc": "Верстак (Пузырёк + Папоротник + Золотая морковь + Древ. уголь). Средство от чумы и тяжёлых недугов."
   },
   "cleanse_draught": {
    "id": "cleanse_draught",
    "name": "Очищающий отвар",
-   "mat": "POTION"
+   "mat": "POTION",
+   "desc": "Верстак (Пузырёк + Сахар + Папоротник + Сверкающий арбуз). Временное очищение болезней (+15 XP фельдшеру)."
   },
   "elite_seeds": {
    "id": "elite_seeds",
    "name": "Отборные семена",
-   "mat": "WHEAT_SEEDS"
+   "mat": "WHEAT_SEEDS",
+   "desc": "Посев даёт тучный урожай"
   },
   "flour": {
    "id": "flour",
    "name": "Пшеничная мука",
-   "mat": "SUGAR"
+   "mat": "SUGAR",
+   "desc": "Смолота на водяной мельнице"
   },
   "plant_oil": {
    "id": "plant_oil",
    "name": "Растительное масло",
-   "mat": "YELLOW_DYE"
+   "mat": "YELLOW_DYE",
+   "desc": "Выжато на маслобойне"
   },
   "promissory_bill": {
    "id": "promissory_bill",
    "name": "Вексель",
-   "mat": "PAPER"
+   "mat": "PAPER",
+   "desc": "Долговое обязательство купца"
   },
   "coin_copper": {
    "id": "coin_copper",
    "name": "Медная монета",
-   "mat": "COPPER_INGOT"
+   "mat": "COPPER_INGOT",
+   "desc": "Базовая валюта для торговли с NPC • 10 медных = 1 серебряная"
   },
   "coin_silver": {
    "id": "coin_silver",
    "name": "Серебряная монета",
-   "mat": "IRON_NUGGET"
+   "mat": "IRON_NUGGET",
+   "desc": "Ценность: 10 медных монет • 10 серебряных = 1 золотая"
   },
   "coin_gold": {
    "id": "coin_gold",
@@ -98,7 +116,8 @@ window.VS_DATA = {
   "red_meat_raw": {
    "id": "red_meat_raw",
    "name": "Сырое красное мясо",
-   "mat": "BEEF"
+   "mat": "BEEF",
+   "desc": "С коров, свиней, коз и лошадей • Пожарь в печи или на костре"
   },
   "red_meat_cooked": {
    "id": "red_meat_cooked",
@@ -108,7 +127,8 @@ window.VS_DATA = {
   "bushmeat_raw": {
    "id": "bushmeat_raw",
    "name": "Сырое дикое мясо",
-   "mat": "RABBIT"
+   "mat": "RABBIT",
+   "desc": "Дичь с волков, медведей и лис • Жёсткое мясо — лучше жарить или варить"
   },
   "bushmeat_cooked": {
    "id": "bushmeat_cooked",
@@ -118,7 +138,8 @@ window.VS_DATA = {
   "mutton_raw": {
    "id": "mutton_raw",
    "name": "Сырая баранина",
-   "mat": "MUTTON"
+   "mat": "MUTTON",
+   "desc": "Нежное мясо с овец • Пожарь в печи или на костре"
   },
   "mutton_cooked": {
    "id": "mutton_cooked",
@@ -128,77 +149,92 @@ window.VS_DATA = {
   "poultry_raw": {
    "id": "poultry_raw",
    "name": "Сырая птица",
-   "mat": "CHICKEN"
+   "mat": "CHICKEN",
+   "desc": "С кур — лёгкое белковое мясо • Обязательно пожарь!"
   },
   "poultry_cooked": {
    "id": "poultry_cooked",
    "name": "Жареная птица",
-   "mat": "COOKED_CHICKEN"
+   "mat": "COOKED_CHICKEN",
+   "desc": "Лёгкое жареное мясо"
   },
   "rabbit_meat_raw": {
    "id": "rabbit_meat_raw",
    "name": "Сырая крольчатина",
-   "mat": "RABBIT"
+   "mat": "RABBIT",
+   "desc": "С кроликов — диетическое мясо • Пожарь в печи или на костре"
   },
   "rabbit_meat_cooked": {
    "id": "rabbit_meat_cooked",
    "name": "Жареная крольчатина",
-   "mat": "COOKED_RABBIT"
+   "mat": "COOKED_RABBIT",
+   "desc": "Нежная диетическая добыча"
   },
   "animal_fat": {
    "id": "animal_fat",
    "name": "Животный жир",
-   "mat": "HONEYCOMB"
+   "mat": "HONEYCOMB",
+   "desc": "С волков, свиней, коров, овец и медведей • Для масляной лампы, свечей и готовки"
   },
   "ore_nugget_copper": {
    "id": "ore_nugget_copper",
    "name": "Кусочек медной руды",
-   "mat": "RAW_COPPER"
+   "mat": "RAW_COPPER",
+   "desc": "45 шт. = 1 слиток"
   },
   "ore_nugget_tin": {
    "id": "ore_nugget_tin",
    "name": "Кусочек оловянной руды",
-   "mat": "IRON_NUGGET"
+   "mat": "IRON_NUGGET",
+   "desc": "45 шт. = 1 слиток"
   },
   "ore_nugget_iron": {
    "id": "ore_nugget_iron",
    "name": "Кусочек железной руды",
-   "mat": "RAW_IRON"
+   "mat": "RAW_IRON",
+   "desc": "45 шт. = 1 слиток"
   },
   "ore_nugget_gold": {
    "id": "ore_nugget_gold",
    "name": "Кусочек золотой руды",
-   "mat": "RAW_GOLD"
+   "mat": "RAW_GOLD",
+   "desc": "45 шт. = 1 слиток"
   },
   "raw_ingot_mold": {
    "id": "raw_ingot_mold",
    "name": "Сырая изложница",
-   "mat": "CLAY"
+   "mat": "CLAY",
+   "desc": "Необожжённая глиняная форма • Обожги в печи или на костре → Изложница"
   },
   "raw_crucible": {
    "id": "raw_crucible",
    "name": "Сырой тигель",
-   "mat": "CLAY"
+   "mat": "CLAY",
+   "desc": "Необожжённая глиняная форма • Обожги в печи или на костре → Тигель"
   },
   "raw_clay_pot": {
    "id": "raw_clay_pot",
    "name": "Сырой глиняный горшок",
-   "mat": "CLAY"
+   "mat": "CLAY",
+   "desc": "Необожжённая глиняная форма • Обожги в печи или на костре → Глиняный горшок"
   },
   "raw_clay_bowl": {
    "id": "raw_clay_bowl",
    "name": "Сырая глиняная миска",
-   "mat": "CLAY"
+   "mat": "CLAY",
+   "desc": "Необожжённая глиняная форма • Обожги в печи или на костре → Глиняная миска"
   },
   "raw_clay_brick": {
    "id": "raw_clay_brick",
    "name": "Сырой огнеупорный кирпич",
-   "mat": "CLAY_BALL"
+   "mat": "CLAY_BALL",
+   "desc": "Необожжённый кирпич • Обожги в печи или на костре → Огнеупорный кирпич"
   },
   "fire_brick": {
    "id": "fire_brick",
    "name": "Огнеупорный кирпич",
-   "mat": "BRICK"
+   "mat": "BRICK",
+   "desc": "Обожжённый шамотный кирпич для горна и печей"
   },
   "clay_pot": {
    "id": "clay_pot",
@@ -208,27 +244,32 @@ window.VS_DATA = {
   "clay_bowl": {
    "id": "clay_bowl",
    "name": "Глиняная миска",
-   "mat": "BOWL"
+   "mat": "BOWL",
+   "desc": "Обожжённая керамическая миска"
   },
   "knapped_knife_blade": {
    "id": "knapped_knife_blade",
    "name": "Кремнёвое лезвие ножа",
-   "mat": "FLINT"
+   "mat": "FLINT",
+   "desc": "Отколото из кремня • + палка → Кремнёвый нож"
   },
   "knapped_axe_head": {
    "id": "knapped_axe_head",
    "name": "Кремнёвый обух топора",
-   "mat": "FLINT"
+   "mat": "FLINT",
+   "desc": "Отколото из кремня • + палка → Кремнёвый топор"
   },
   "knapped_spear_head": {
    "id": "knapped_spear_head",
    "name": "Кремнёвый наконечник копья",
-   "mat": "FLINT"
+   "mat": "FLINT",
+   "desc": "Отколото из кремня • + палка → Кремнёвое копьё"
   },
   "wooden_pan": {
    "id": "wooden_pan",
    "name": "Лоток для промывки",
-   "mat": "BOWL"
+   "mat": "BOWL",
+   "desc": "ПКМ по песку/гравию у воды — промывка • Шанс: кусочки руды, золото, кремень, шестерни"
   },
   "rusty_gear": {
    "id": "rusty_gear",
@@ -238,7 +279,8 @@ window.VS_DATA = {
   "temporal_gear": {
    "id": "temporal_gear",
    "name": "Темпоральная шестерня",
-   "mat": "HEART_OF_THE_SEA"
+   "mat": "HEART_OF_THE_SEA",
+   "desc": "Редкая реликвия времени • ПКМ — задать точку возрождения"
   },
   "compost": {
    "id": "compost",
@@ -253,12 +295,14 @@ window.VS_DATA = {
   "soaked_hide": {
    "id": "soaked_hide",
    "name": "Вымоченная шкура",
-   "mat": "RABBIT_HIDE"
+   "mat": "RABBIT_HIDE",
+   "desc": "Очисти ножом или обработай танином в бочке"
   },
   "scraped_hide": {
    "id": "scraped_hide",
    "name": "Очищенная шкура",
-   "mat": "RABBIT_HIDE"
+   "mat": "RABBIT_HIDE",
+   "desc": "Готова к дублению в бочке → Дублёная кожа"
   },
   "treated_leather": {
    "id": "treated_leather",
@@ -268,52 +312,62 @@ window.VS_DATA = {
   "ale_mug": {
    "id": "ale_mug",
    "name": "Кружка эля",
-   "mat": "HONEY_BOTTLE"
+   "mat": "HONEY_BOTTLE",
+   "desc": "Сброжено в бочке • Согревает зимой и бодрит"
   },
   "cider_mug": {
    "id": "cider_mug",
    "name": "Кружка сидра",
-   "mat": "HONEY_BOTTLE"
+   "mat": "HONEY_BOTTLE",
+   "desc": "Сброжено из яблок в бочке • Сытность + регенерация"
   },
   "horsetail": {
    "id": "horsetail",
    "name": "Хвощ полевой",
-   "mat": "FERN"
+   "mat": "FERN",
+   "desc": "Дикорастущая трава (выпадает с травы/папоротника с шансом 22%). Основа припарок и противоядия."
   },
   "medicinal_root": {
    "id": "medicinal_root",
    "name": "Целебный корень",
-   "mat": "SUGAR_CANE"
+   "mat": "SUGAR_CANE",
+   "desc": "Редкий корень (выпадает с травы/папоротника с шансом 3%). Основа всех настоек на Аптекарском столе."
   },
   "poultice_horsetail": {
    "id": "poultice_horsetail",
    "name": "Припарка из хвоща",
-   "mat": "GREEN_DYE"
+   "mat": "GREEN_DYE",
+   "desc": "Аптекарский стол (2× Хвощ + 1× Бумага). ПКМ — мгновенное лечение +6 HP."
   },
   "poultice_honey": {
    "id": "poultice_honey",
    "name": "Медовая припарка",
-   "mat": "YELLOW_DYE"
+   "mat": "YELLOW_DYE",
+   "desc": "Аптекарский стол (2× Хвощ + 1× Бутылочка мёда). ПКМ — +10 HP и Регенерация II."
   },
   "tincture_warmth": {
    "id": "tincture_warmth",
    "name": "Согревающая настойка",
-   "mat": "POTION"
+   "mat": "POTION",
+   "desc": "Аптекарский стол (1× Корень + 1× Пузырёк + 1× Уголь). ПКМ — защита от зимнего холода на 3 мин."
   },
   "tincture_miner": {
    "id": "tincture_miner",
    "name": "Настойка рудокопа",
-   "mat": "POTION"
+   "mat": "POTION",
+   "desc": "Аптекарский стол (1× Корень + 1× Пузырёк + 1× Светопыль). ПКМ — Ночное зрение и Спешка II на 2 мин."
   },
   "tincture_ironblood": {
    "id": "tincture_ironblood",
    "name": "Настойка стойкости",
-   "mat": "POTION"
+   "mat": "POTION",
+   "desc": "Аптекарский стол (1× Корень + 1× Пузырёк + 1× Железный слиток). ПКМ — Сопротивление урону на 90 сек."
   },
   "antidote_elixir": {
    "id": "antidote_elixir",
    "name": "Противоядие",
-   "mat": "GLASS_BOTTLE"
+   "mat": "GLASS_BOTTLE",
+   "desc": "Аптекарский стол (1× Хвощ + 1× Сахар + 1× Пузырёк). ПКМ — снимает яд, иссушение и слабость."
   },
   "whetstone": {
    "id": "whetstone",
@@ -323,7 +377,8 @@ window.VS_DATA = {
   "battle_oil": {
    "id": "battle_oil",
    "name": "Боевое масло",
-   "mat": "POTION"
+   "mat": "POTION",
+   "desc": "ПКМ — Сила + Скорость атаки на 60 сек"
   },
   "war_horn": {
    "id": "war_horn",
@@ -338,7 +393,8 @@ window.VS_DATA = {
   "rot": {
    "id": "rot",
    "name": "Гниль",
-   "mat": "ROTTEN_FLESH"
+   "mat": "ROTTEN_FLESH",
+   "desc": "Испорченная еда → в Компостный ящик для Терра Прета"
   },
   "beeswax": {
    "id": "beeswax",
@@ -358,27 +414,32 @@ window.VS_DATA = {
   "windmill_sail": {
    "id": "windmill_sail",
    "name": "Парус ветряка",
-   "mat": "WHITE_BANNER"
+   "mat": "WHITE_BANNER",
+   "desc": "ПКМ по ветряному колесу — добавить секцию паруса"
   },
   "mortar_pestle": {
    "id": "mortar_pestle",
    "name": "Ступка и пестик",
-   "mat": "BOWL"
+   "mat": "BOWL",
+   "desc": "Верстак (Миска + Булыжник). Инструмент фельдшера для перетирания трав и снадобий."
   },
   "splint": {
    "id": "splint",
    "name": "Медицинская шина",
-   "mat": "STICK"
+   "mat": "STICK",
+   "desc": "Верстак (2× Палка + Нитка). Лечит перелом ноги после тяжёлого падения."
   },
   "water_flask": {
    "id": "water_flask",
    "name": "Фляга с водой",
-   "mat": "POTION"
+   "mat": "POTION",
+   "desc": "ПКМ — освежиться / потушить огонь"
   },
   "fur_coat": {
    "id": "fur_coat",
    "name": "Меховая шуба",
-   "mat": "LEATHER_CHESTPLATE"
+   "mat": "LEATHER_CHESTPLATE",
+   "desc": "Полная защита от зимнего холода"
   },
   "throwing_spear": {
    "id": "throwing_spear",
@@ -388,7 +449,8 @@ window.VS_DATA = {
   "tower_shield": {
    "id": "tower_shield",
    "name": "Башенный щит",
-   "mat": "SHIELD"
+   "mat": "SHIELD",
+   "desc": "Укреплённый щит воина"
   },
   "reed_basket": {
    "id": "reed_basket",
@@ -403,12 +465,14 @@ window.VS_DATA = {
   "ancient_relic": {
    "id": "ancient_relic",
    "name": "Древняя реликвия",
-   "mat": "NETHER_STAR"
+   "mat": "NETHER_STAR",
+   "desc": "Находка из руин • ценность у купца"
   },
   "straw_bed": {
    "id": "straw_bed",
    "name": "Соломенная подстилка",
-   "mat": "YELLOW_CARPET"
+   "mat": "YELLOW_CARPET",
+   "desc": "ПКМ — быстрый отдых и реген"
   },
   "unlit_torch": {
    "id": "unlit_torch",
@@ -419,7 +483,8 @@ window.VS_DATA = {
   "lit_torch": {
    "id": "lit_torch",
    "name": "Горящий факел",
-   "mat": "TORCH"
+   "mat": "TORCH",
+   "desc": "Держи 1 шт. в руке для света и розжига • Горит ~20 мин, затем гаснет в потухший"
   },
   "firestarter": {
    "id": "firestarter",
@@ -434,52 +499,62 @@ window.VS_DATA = {
   "filled_clay_bowl": {
    "id": "filled_clay_bowl",
    "name": "Миска с похлёбкой",
-   "mat": "RABBIT_STEW"
+   "mat": "RABBIT_STEW",
+   "desc": "Горячее блюдо из кастрюли • Сытность + лёгкая регенерация"
   },
   "iron_bloom": {
    "id": "iron_bloom",
    "name": "Крица железа",
-   "mat": "RAW_IRON"
+   "mat": "RAW_IRON",
+   "desc": "Из сыродутного горна — проковать молотом"
   },
   "blister_steel": {
    "id": "blister_steel",
    "name": "Цементированная сталь",
-   "mat": "IRON_INGOT"
+   "mat": "IRON_INGOT",
+   "desc": "Из печи цементации — проковать в steel_ingot"
   },
   "coal_coke": {
    "id": "coal_coke",
    "name": "Каменноугольный кокс",
-   "mat": "COAL"
+   "mat": "COAL",
+   "desc": "Топливо ×1.6 жара и длительности"
   },
   "quicklime": {
    "id": "quicklime",
    "name": "Негашёная известь",
-   "mat": "SUGAR"
+   "mat": "SUGAR",
+   "desc": "Из обжига кальцита • гасится водой"
   },
   "slaked_lime": {
    "id": "slaked_lime",
    "name": "Гашёная известь",
-   "mat": "BONE_MEAL"
+   "mat": "BONE_MEAL",
+   "desc": "Для раствора, дубления кожи и стекловарни"
   },
   "lime_mortar": {
    "id": "lime_mortar",
    "name": "Известковый раствор",
-   "mat": "CLAY_BALL"
+   "mat": "CLAY_BALL",
+   "desc": "Для кладки каменных кирпичей и герметизации"
   },
   "potash": {
    "id": "potash",
    "name": "Поташ",
-   "mat": "GRAY_DYE"
+   "mat": "GRAY_DYE",
+   "desc": "Древесная щёлочь для стекла и мыла"
   },
   "saltpeter": {
    "id": "saltpeter",
    "name": "Селитра",
-   "mat": "WHITE_DYE"
+   "mat": "WHITE_DYE",
+   "desc": "Компонент взрывчатого пороха"
   },
   "sulfur_dust": {
    "id": "sulfur_dust",
    "name": "Серная пыль",
-   "mat": "YELLOW_DYE"
+   "mat": "YELLOW_DYE",
+   "desc": "Компонент пороха и жидкого огня"
   },
   "blasting_powder": {
    "id": "blasting_powder",
@@ -489,67 +564,80 @@ window.VS_DATA = {
   "blasting_bomb": {
    "id": "blasting_bomb",
    "name": "Шахтная бомба",
-   "mat": "TNT"
+   "mat": "TNT",
+   "desc": "ПКМ — бросить заряд для вскрытия породы"
   },
   "resin": {
    "id": "resin",
    "name": "Смола",
-   "mat": "SLIME_BALL"
+   "mat": "SLIME_BALL",
+   "desc": "Со смолосборника на ели/сосне"
   },
   "glass_gob": {
    "id": "glass_gob",
    "name": "Капля стекла",
-   "mat": "GLASS_PANE"
+   "mat": "GLASS_PANE",
+   "desc": "Из стекловарни — для линз и окон"
   },
   "clear_lens": {
    "id": "clear_lens",
    "name": "Чистая линза",
-   "mat": "AMETHYST_SHARD"
+   "mat": "AMETHYST_SHARD",
+   "desc": "Для подзорной трубы и маяка"
   },
   "spyglass_brass": {
    "id": "spyglass_brass",
    "name": "Латунная подзорная труба",
-   "mat": "SPYGLASS"
+   "mat": "SPYGLASS",
+   "desc": "ПКМ — подсветка ближайших руд/мобов"
   },
   "bell_bronze": {
    "id": "bell_bronze",
    "name": "Бронзовый колокол",
-   "mat": "BELL"
+   "mat": "BELL",
+   "desc": "ПКМ — звон: сбор союзников и разгон тьмы"
   },
   "flax_fiber": {
    "id": "flax_fiber",
    "name": "Волокно льна",
-   "mat": "STRING"
+   "mat": "STRING",
+   "desc": "Сырьё для ткацкого станка"
   },
   "linen_twine": {
    "id": "linen_twine",
    "name": "Льняная нить",
-   "mat": "STRING"
+   "mat": "STRING",
+   "desc": "Для свечей, верёвок и ткани"
   },
   "linen_cloth": {
    "id": "linen_cloth",
    "name": "Льняная ткань",
-   "mat": "PAPER"
+   "mat": "PAPER",
+   "desc": "Соткано на loom_frame — одежда, паруса, бинты"
   },
   "berry_mash": {
    "id": "berry_mash",
    "name": "Ягодная мезга",
-   "mat": "SWEET_BERRIES"
+   "mat": "SWEET_BERRIES",
+   "desc": "Из фруктового пресса → вино/сидр"
   },
   "apple_juice": {
    "id": "apple_juice",
    "name": "Яблочный сок",
-   "mat": "HONEY_BOTTLE"
+   "mat": "HONEY_BOTTLE",
+   "desc": "Свежий отжим из фруктового пресса"
   },
   "fruit_wine": {
    "id": "fruit_wine",
    "name": "Фруктовое вино",
-   "mat": "HONEY_BOTTLE"
+   "mat": "HONEY_BOTTLE",
+   "desc": "ПКМ — тепло, сила духа и регенерация"
   },
   "honey_mead": {
    "id": "honey_mead",
    "name": "Медовуха",
-   "mat": "HONEY_BOTTLE"
+   "mat": "HONEY_BOTTLE",
+   "desc": "ПКМ — защита от холода и бодрость"
   },
   "raw_dough": {
    "id": "raw_dough",
@@ -559,7 +647,8 @@ window.VS_DATA = {
   "flatbread": {
    "id": "flatbread",
    "name": "Лепёшка",
-   "mat": "BREAD"
+   "mat": "BREAD",
+   "desc": "Сытный хлеб из печи"
   },
   "meat_pie": {
    "id": "meat_pie",
@@ -574,112 +663,134 @@ window.VS_DATA = {
   "salted_meat": {
    "id": "salted_meat",
    "name": "Солонина",
-   "mat": "COOKED_BEEF"
+   "mat": "COOKED_BEEF",
+   "desc": "Долгое хранение без порчи"
   },
   "smoked_fish": {
    "id": "smoked_fish",
    "name": "Копчёная рыба",
-   "mat": "COOKED_SALMON"
+   "mat": "COOKED_SALMON",
+   "desc": "Копчёное лакомство с костра"
   },
   "curds": {
    "id": "curds",
    "name": "Творожный сгусток",
-   "mat": "SNOWBALL"
+   "mat": "SNOWBALL",
+   "desc": "Заложи в сырный пресс → сырное колесо"
   },
   "aged_cheese": {
    "id": "aged_cheese",
    "name": "Выдержанный сыр",
-   "mat": "GOLD_BLOCK"
+   "mat": "GOLD_BLOCK",
+   "desc": "Сильная сытность и здоровье"
   },
   "salt_crystal": {
    "id": "salt_crystal",
    "name": "Кристалл соли",
-   "mat": "QUARTZ"
+   "mat": "QUARTZ",
+   "desc": "Для солонины и консервации"
   },
   "candle_wax": {
    "id": "candle_wax",
    "name": "Восковая свеча",
-   "mat": "CANDLE"
+   "mat": "CANDLE",
+   "desc": "Уютный вечный источник света"
   },
   "rope_coil": {
    "id": "rope_coil",
    "name": "Бухта верёвки",
-   "mat": "LEAD"
+   "mat": "LEAD",
+   "desc": "Для верёвочных лестниц и подъёмников"
   },
   "rope_ladder": {
    "id": "rope_ladder",
    "name": "Верёвочная лестница",
-   "mat": "LADDER"
+   "mat": "LADDER",
+   "desc": "ПКМ — спустить лестницу вниз по шахте/скале"
   },
   "torch_holder": {
    "id": "torch_holder",
    "name": "Кронштейн факела",
-   "mat": "IRON_BARS"
+   "mat": "IRON_BARS",
+   "desc": "Настенный держатель для факелов"
   },
   "charcoal_pile_kit": {
    "id": "charcoal_pile_kit",
    "name": "Набор углежога",
-   "mat": "CHARCOAL"
+   "mat": "CHARCOAL",
+   "desc": "ПКМ по брёвнам — мгновенная яма выжига"
   },
   "fossil_bone": {
    "id": "fossil_bone",
    "name": "Окаменелость",
-   "mat": "BONE"
+   "mat": "BONE",
+   "desc": "Редкая находка в породе • ценится купцом"
   },
   "amber_chunk": {
    "id": "amber_chunk",
    "name": "Кусок янтаря",
-   "mat": "HONEYCOMB"
+   "mat": "HONEYCOMB",
+   "desc": "Редкая находка в ели/сосне • ценится купцом"
   },
   "quartz_crystal": {
    "id": "quartz_crystal",
    "name": "Горный кварц",
-   "mat": "QUARTZ"
+   "mat": "QUARTZ",
+   "desc": "Для стекловарни и датчиков разломов"
   },
   "meteor_iron_core": {
    "id": "meteor_iron_core",
    "name": "Ядро метеорита",
-   "mat": "IRON_BLOCK"
+   "mat": "IRON_BLOCK",
+   "desc": "Редчайший сплав небесного железа"
   },
   "jonas_part": {
    "id": "jonas_part",
    "name": "Деталь Джонаса",
-   "mat": "NETHERITE_SCRAP"
+   "mat": "NETHERITE_SCRAP",
+   "desc": "Древняя темпоральная механика"
   },
   "temporal_capacitor": {
    "id": "temporal_capacitor",
    "name": "Темпоральный конденсатор",
-   "mat": "PRISMARINE_CRYSTALS"
+   "mat": "PRISMARINE_CRYSTALS",
+   "desc": "Питает маяк Джонаса и датчики"
   },
   "rift_ward": {
    "id": "rift_ward",
    "name": "Оберег разломов",
-   "mat": "TOTEM_OF_UNDYING"
+   "mat": "TOTEM_OF_UNDYING",
+   "desc": "В инвентаре снижает потерю стабильности на 70%"
   },
   "locator_compass": {
    "id": "locator_compass",
    "name": "Компас руин",
-   "mat": "COMPASS"
+   "mat": "COMPASS",
+   "desc": "ПКМ — указать направление к транслокатору/базе"
   },
   "liquid_fire": {
    "id": "liquid_fire",
    "name": "Жидкий огонь",
-   "mat": "FIRE_CHARGE"
+   "mat": "FIRE_CHARGE",
+   "desc": "ПКМ — бросок греческого огня против шторма"
   },
   "spirit_brandy": {
    "id": "spirit_brandy",
    "name": "Плодовый бренди",
-   "mat": "POTION"
+   "mat": "POTION",
+   "desc": "ПКМ — полный иммунитет к холоду на 4 мин"
   },
   "elixir_clarity": {
    "id": "elixir_clarity",
    "name": "Эликсир ясности",
-   "mat": "POTION"
+   "mat": "POTION",
+   "desc": "ПКМ — ночное зрение + спешка + чуйка руд"
   },
   "veteran_sigil": {
    "id": "veteran_sigil",
    "name": "Знак ветерана",
-   "mat": "NAME_TAG"
+   "mat": "NAME_TAG",
+   "desc": "ПКМ — +XP и краткий прилив силы"
   },
   "guild_charter": {
    "id": "guild_charter",
@@ -689,7 +800,8 @@ window.VS_DATA = {
   "merchant_seal": {
    "id": "merchant_seal",
    "name": "Печать купца",
-   "mat": "GOLD_NUGGET"
+   "mat": "GOLD_NUGGET",
+   "desc": "ПКМ — бонус 1 ржавая шестерня при обмене"
   },
   "masterwork_charm": {
    "id": "masterwork_charm",
@@ -699,12 +811,14 @@ window.VS_DATA = {
   "drifter_core": {
    "id": "drifter_core",
    "name": "Ядро дрифтера",
-   "mat": "ENDER_PEARL"
+   "mat": "ENDER_PEARL",
+   "desc": "Трофей из темпорального шторма"
   },
   "locust_plate": {
    "id": "locust_plate",
    "name": "Панцирь саранчи",
-   "mat": "IRON_NUGGET"
+   "mat": "IRON_NUGGET",
+   "desc": "Трофей из темпорального шторма"
   },
   "cranberry_juice": {
    "id": "cranberry_juice",
@@ -714,7 +828,8 @@ window.VS_DATA = {
   "honey_wort": {
    "id": "honey_wort",
    "name": "Медовое сусло",
-   "mat": "HONEY_BOTTLE"
+   "mat": "HONEY_BOTTLE",
+   "desc": "Смесь мёда и воды"
   },
   "apple_cider": {
    "id": "apple_cider",
@@ -754,12 +869,14 @@ window.VS_DATA = {
   "alcohol_bandage": {
    "id": "alcohol_bandage",
    "name": "Спиртовая повязка",
-   "mat": "PAPER"
+   "mat": "PAPER",
+   "desc": "Верстак (Аква Вита + Повязка). Усиленная перевязка: снимает кровотечение и дезинфицирует раны."
   },
   "wine_bottle_empty": {
    "id": "wine_bottle_empty",
    "name": "Винная бутылка (пустая)",
-   "mat": "GLASS_BOTTLE"
+   "mat": "GLASS_BOTTLE",
+   "desc": "Тара для соков, вин, бренди и Аква Виты"
   },
   "copper_pickaxe": {
    "id": "copper_pickaxe",
@@ -939,22 +1056,26 @@ window.VS_DATA = {
   "wooden_tongs": {
    "id": "wooden_tongs",
    "name": "Деревянные клещи",
-   "mat": "SHEARS"
+   "mat": "SHEARS",
+   "desc": "Позволяют снимать горячий тигель и разливать металл"
   },
   "copper_tongs": {
    "id": "copper_tongs",
    "name": "Медные клещи",
-   "mat": "SHEARS"
+   "mat": "SHEARS",
+   "desc": "Позволяют снимать горячий тигель и разливать металл"
   },
   "smith_tongs": {
    "id": "smith_tongs",
    "name": "Железные клещи",
-   "mat": "SHEARS"
+   "mat": "SHEARS",
+   "desc": "Позволяют снимать горячий тигель и разливать металл"
   },
   "smith_hammer": {
    "id": "smith_hammer",
    "name": "Кузнечный молот",
-   "mat": "IRON_AXE"
+   "mat": "IRON_AXE",
+   "desc": "Режим: Сдвиг • Сдвигает 1 пиксель на 1 клетку в сторону взгляда • ЛКМ по пикселю — удар по направлению взгляда • Shift+ПКМ — следующий режим | ПКМ — меню наковальни"
   },
   "block_stone_anvil": {
    "id": "block_stone_anvil",
@@ -5677,6 +5798,132 @@ window.VS_DATA = {
     {
      "mat": "OAK_LOG",
      "label": "Дубовое бревно"
+    }
+   ]
+  },
+  {
+   "key": "herbal_poultice_horsetail",
+   "type": "herbal",
+   "out": "poultice_horsetail",
+   "amt": 1,
+   "effect": "+6 HP мгновенно",
+   "ings": [
+    {
+     "id": "horsetail",
+     "label": "Хвощ полевой ×2"
+    },
+    {
+     "id": "horsetail",
+     "label": "Хвощ полевой"
+    },
+    {
+     "mat": "PAPER",
+     "label": "Бумага"
+    }
+   ]
+  },
+  {
+   "key": "herbal_poultice_honey",
+   "type": "herbal",
+   "out": "poultice_honey",
+   "amt": 1,
+   "effect": "+10 HP + Регенерация II",
+   "ings": [
+    {
+     "id": "horsetail",
+     "label": "Хвощ полевой ×2"
+    },
+    {
+     "id": "horsetail",
+     "label": "Хвощ полевой"
+    },
+    {
+     "mat": "HONEY_BOTTLE",
+     "label": "Бутылочка мёда"
+    }
+   ]
+  },
+  {
+   "key": "herbal_tincture_warmth",
+   "type": "herbal",
+   "out": "tincture_warmth",
+   "amt": 1,
+   "effect": "Защита от холода (3 мин)",
+   "ings": [
+    {
+     "id": "medicinal_root",
+     "label": "Целебный корень"
+    },
+    {
+     "mat": "GLASS_BOTTLE",
+     "label": "Пузырёк"
+    },
+    {
+     "mat": "COAL",
+     "label": "Уголь"
+    }
+   ]
+  },
+  {
+   "key": "herbal_tincture_miner",
+   "type": "herbal",
+   "out": "tincture_miner",
+   "amt": 1,
+   "effect": "Ночное зрение + Спешка II (2 мин)",
+   "ings": [
+    {
+     "id": "medicinal_root",
+     "label": "Целебный корень"
+    },
+    {
+     "mat": "GLASS_BOTTLE",
+     "label": "Пузырёк"
+    },
+    {
+     "mat": "GLOWSTONE_DUST",
+     "label": "Светопыль"
+    }
+   ]
+  },
+  {
+   "key": "herbal_tincture_ironblood",
+   "type": "herbal",
+   "out": "tincture_ironblood",
+   "amt": 1,
+   "effect": "Сопротивление урону (90 сек)",
+   "ings": [
+    {
+     "id": "medicinal_root",
+     "label": "Целебный корень"
+    },
+    {
+     "mat": "GLASS_BOTTLE",
+     "label": "Пузырёк"
+    },
+    {
+     "mat": "IRON_INGOT",
+     "label": "Железный слиток"
+    }
+   ]
+  },
+  {
+   "key": "herbal_antidote_elixir",
+   "type": "herbal",
+   "out": "antidote_elixir",
+   "amt": 1,
+   "effect": "Снимает яд, иссушение и слабость",
+   "ings": [
+    {
+     "id": "horsetail",
+     "label": "Хвощ полевой"
+    },
+    {
+     "mat": "SUGAR",
+     "label": "Сахар"
+    },
+    {
+     "mat": "GLASS_BOTTLE",
+     "label": "Пузырёк"
     }
    ]
   }
