@@ -108,14 +108,16 @@
       recipes: ["block_support_beam"]
     },
     tongs_crucible: {
-      img: "smith_tongs", title: "Кузнечные клещи и тигель перед лицом", sub: "Безопасная отливка",
-      text: "Горячий металл и раскалённый тигель обжигают руки. Используй Кузнечные клещи, чтобы безопасно снимать и переносить расплав.",
+      img: "copper_tongs", title: "Клещи для тигеля (3 вида) и ручной разлив", sub: "Деревянные (25) • Медные (90) • Железные (260)",
+      text: "Большой блок тигеля убран — плавка идёт только в маленьком глиняном тигле на костре. Чтобы снять горячий тигель и вручную разлить металл по формам, нужны клещи. Для старта до железа сделай деревянные!",
       bullets: [
-        "Если металл или тигель горячее 250–300°C, без клещей ты получишь ожог.",
-        "Когда держишь Кузнечные клещи в любой руке и несёшь тигель с расплавом в хотбаре — тигель реально отображается в объёме прямо перед твоим лицом!",
-        "ПКМ по изложнице или любой из 9 литейных форм заливает расплав напрямую из тигля в клещах."
+        "Деревянные клещи (палки + нитка) — прочность 25 использований.",
+        "Медные клещи (медные слитки + палки) — прочность 90 использований.",
+        "Железные клещи (железные слитки + палки) — прочность 260 использований.",
+        "Если металл или тигель горячее 250–320°C, без клещей ты получишь ожог. Каждое снятие горячего тигеля и каждый разлив тратит 1 ед. прочности.",
+        "Держи клещи в любой руке с горячим тиглем в хотбаре — тигель отображается перед лицом. ПКМ по изложнице или любой из 9 литейных форм заливает расплав вручную."
       ],
-      recipes: ["smith_tongs"]
+      recipes: ["wooden_tongs", "copper_tongs", "smith_tongs"]
     }
   };
 
@@ -450,7 +452,7 @@
         <span class="arrow">➜</span>
         <div class="flow-node clickable" data-open-item="block_firepit">${imgTag("block_firepit_lit")}<b>Костёр + Тигель</b><small>Топливо: дрова / уголь</small></div>
         <span class="arrow">➜</span>
-        <div class="flow-node clickable" data-detail="tongs_crucible">${imgTag("smith_tongs")}<b>Клещи + тигель</b><small>Виден перед лицом</small></div>
+        <div class="flow-node clickable" data-detail="tongs_crucible">${imgTag("wooden_tongs")}<b>Клещи + тигель</b><small>Дер. / медн. / железн.</small></div>
         <span class="arrow">➜</span>
         <div class="flow-node clickable" data-open-item="mold_pickaxe">${imgTag("mold_pickaxe")}<b>Отливка в форму</b><small>Изложницы 2×2 / 9 форм</small></div>
       </div>
@@ -743,7 +745,7 @@
       ${hero("Галерея моделей и команды", "Нажми на любой предмет, чтобы открыть его рецепт и описание.")}
       ${showcaseGrid("Инструменты и металлургия", [
         "flint_knife","copper_axe","copper_pickaxe","bronze_sword","bronze_shovel",
-        "steel_pickaxe","steel_sword","smith_hammer","smith_tongs","prospecting_pick",
+        "steel_pickaxe","steel_sword","smith_hammer","wooden_tongs","copper_tongs","smith_tongs","prospecting_pick",
         "copper_ingot","tin_ingot","bronze_ingot","steel_ingot","raw_tin"
       ])}
       ${showcaseGrid("Костёр, факелы и посуда", [
