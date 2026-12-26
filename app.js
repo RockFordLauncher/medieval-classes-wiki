@@ -460,7 +460,21 @@
         <span class="arrow">➜</span>
         <div class="flow-node clickable" data-open-item="filled_clay_bowl">${imgTag("filled_clay_bowl")}<b>Миска с рагу</b><small>Сытность + реген</small></div>
       </div>
-      <img src="img/showcase_firepit.png" alt="Костёр, факелы и тигель" class="showcase-img" />`;
+      ${showcaseGrid("Предметы костра и готовки", [
+        "firestarter","unlit_torch","lit_torch","oil_lamp","firewood",
+        "block_firepit_lit","block_crucible","block_crucible_molten","clay_pot_filled","clay_bowl","filled_clay_bowl"
+      ])}`;
+  }
+
+  function showcaseGrid(title, ids) {
+    return `<h2 class="sec-title">${title}</h2>
+      <div class="showcase-grid">
+        ${ids.filter(id => HAS_IMG.has(id)).map(id => `
+          <div class="showcase-item" data-open-item="${id}">
+            ${imgTag(id)}
+            <span>${itemName(id)}</span>
+          </div>`).join("")}
+      </div>`;
   }
 
   function pageClay() {
@@ -518,8 +532,16 @@
             <div class="click-hint">Открыть подробнее →</div>
           </div>`).join("")}
       </div>
-      <img src="img/showcase_tools.png" alt="Инструменты" class="showcase-img" />
-      <img src="img/showcase_mats.png" alt="Материалы" class="showcase-img" />`;
+      ${showcaseGrid("Инструменты, оружие и ковка", [
+        "flint_knife","copper_axe","copper_pickaxe","copper_sword",
+        "bronze_shovel","bronze_sword","bronze_pickaxe","bronze_axe",
+        "steel_pickaxe","steel_sword","steel_axe","smith_hammer","smith_tongs","prospecting_pick"
+      ])}
+      ${showcaseGrid("Слитки, руда и кусочки", [
+        "copper_ingot","tin_ingot","bronze_ingot","steel_ingot","raw_tin",
+        "ore_nugget_copper","ore_nugget_tin","ore_nugget_iron","ore_nugget_gold",
+        "block_crucible_molten","block_ingot_mold_filled","block_stone_anvil"
+      ])}`;
   }
 
   function pageWine() {
@@ -608,7 +630,10 @@
           <div class="card-head">${imgTag(id)}<div><div class="card-title">${t}</div></div></div>
           <p>${d}</p><div class="click-hint">Открыть рецепт и инфо →</div>
         </div>`).join("")}</div>
-      <img src="img/showcase_wave2.png" alt="Станции индустрии" class="showcase-img" />`;
+      ${showcaseGrid("Станции и предметы индустрии", [
+        "block_bloomery","block_cementation_furnace","block_coal_coke_oven","block_glass_furnace",
+        "block_quern_hopper","block_resin_collector","blasting_bomb","spyglass_brass","bell_bronze"
+      ])}`;
   }
 
   function pageMech() {
@@ -663,10 +688,24 @@
 
   function pageGallery() {
     return `
-      ${hero("Галерея моделей и команды", "Витрины всех моделей и полный список команд для игроков и администраторов.")}
-      <img src="img/showcase_tools.png" alt="Инструменты" class="showcase-img" />
-      <img src="img/showcase_firepit.png" alt="Костёр и факелы" class="showcase-img" />
-      <img src="img/showcase_wave2.png" alt="Станции Волны 2" class="showcase-img" />
+      ${hero("Галерея моделей и команды", "Нажми на любой предмет, чтобы открыть его рецепт и описание.")}
+      ${showcaseGrid("Инструменты и металлургия", [
+        "flint_knife","copper_axe","copper_pickaxe","bronze_sword","bronze_shovel",
+        "steel_pickaxe","steel_sword","smith_hammer","smith_tongs","prospecting_pick",
+        "copper_ingot","tin_ingot","bronze_ingot","steel_ingot","raw_tin"
+      ])}
+      ${showcaseGrid("Костёр, факелы и посуда", [
+        "firestarter","unlit_torch","lit_torch","oil_lamp","firewood",
+        "block_firepit_lit","block_crucible","block_crucible_molten","clay_pot_filled","clay_bowl","filled_clay_bowl"
+      ])}
+      ${showcaseGrid("Виноделие и напитки", [
+        "block_fruit_press","block_ferment_barrel","block_alchemy_distiller",
+        "apple_cider","blueberry_wine","honey_mead","ale_mug","aqua_vitae","alcohol_bandage"
+      ])}
+      ${showcaseGrid("Индустрия и темпоральный мир", [
+        "block_bloomery","block_cementation_furnace","block_coal_coke_oven","block_glass_furnace",
+        "block_jonas_beacon","block_rift_sensor","block_guild_banner","temporal_gear","rusty_gear"
+      ])}
       <h2 class="sec-title">Команды сервера</h2>
       <div class="grid-2">
         <div class="card">

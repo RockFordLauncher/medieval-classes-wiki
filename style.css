@@ -552,6 +552,41 @@ h3.sub-title { color: #e8c996; margin: 16px 0 8px; font-size: 1.05rem; }
   margin-top: 10px;
 }
 
+.showcase-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(128px, 1fr));
+  gap: 10px;
+  margin-top: 10px;
+}
+.showcase-item {
+  background: linear-gradient(180deg, #2b2219, #1b150f);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px 8px 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 6px;
+  cursor: pointer;
+  transition: border-color 0.15s, transform 0.15s, background 0.15s;
+}
+.showcase-item:hover {
+  border-color: var(--accent);
+  background: linear-gradient(180deg, #35291d, #231b13);
+  transform: translateY(-2px);
+}
+.showcase-item img {
+  width: 64px;
+  height: 64px;
+  image-rendering: pixelated;
+}
+.showcase-item span {
+  font-size: 0.78rem;
+  color: #f3d7a2;
+  line-height: 1.25;
+}
+
 .intox-box {
   background: var(--card);
   border: 1px solid var(--border-hi);
