@@ -1338,6 +1338,51 @@ window.VS_DATA = {
    "id": "mold_anvil",
    "name": "Форма для наковальни",
    "mat": "FLOWER_POT"
+  },
+  "block_firepit_lit": {
+   "id": "block_firepit_lit",
+   "name": "Горящий костёр",
+   "mat": "CAMPFIRE"
+  },
+  "block_crucible_molten": {
+   "id": "block_crucible_molten",
+   "name": "Тигель с расплавом",
+   "mat": "CAULDRON"
+  },
+  "mob_drifter": {
+   "id": "mob_drifter",
+   "name": "Дрифтер",
+   "mat": "ROTTEN_FLESH"
+  },
+  "mob_deep_drifter": {
+   "id": "mob_deep_drifter",
+   "name": "Дрифтер глубин",
+   "mat": "ROTTEN_FLESH"
+  },
+  "mob_locust": {
+   "id": "mob_locust",
+   "name": "Коррумпированная саранча",
+   "mat": "SPIDER_EYE"
+  },
+  "mob_shiver": {
+   "id": "mob_shiver",
+   "name": "Дрожатель",
+   "mat": "IRON_NUGGET"
+  },
+  "mob_bowtorn": {
+   "id": "mob_bowtorn",
+   "name": "Костяной стрелок",
+   "mat": "BONE"
+  },
+  "mob_cursed_knight": {
+   "id": "mob_cursed_knight",
+   "name": "Проклятый воин",
+   "mat": "IRON_SWORD"
+  },
+  "mob_rust_bell": {
+   "id": "mob_rust_bell",
+   "name": "Ржавый колокол",
+   "mat": "BELL"
   }
  },
  "recipes": [

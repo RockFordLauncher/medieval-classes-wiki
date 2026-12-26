@@ -13,7 +13,7 @@
     { id: "homestead", icon: "block_cheese_press", label: "7. Усадьба, еда и ткачество" },
     { id: "industry", icon: "block_bloomery", label: "8. Индустрия и стекло" },
     { id: "mech", icon: "temporal_gear", label: "9. Механика и автоматизация" },
-    { id: "world", icon: "block_jonas_beacon", label: "10. Мир, штормы и гильдии" },
+    { id: "world", icon: "block_jonas_beacon", label: "10. Мир, мобы и гильдии" },
     { id: "recipes", icon: "block_chopping_block", label: "11. Все крафты (82+)" },
     { id: "gallery", icon: "block_alchemy_distiller", label: "12. Галерея и команды" },
   ];
@@ -774,7 +774,14 @@
 
   function pageGallery() {
     return `
-      ${hero("Галерея моделей и команды", "Нажми на любой предмет, чтобы открыть его рецепт и описание.")}
+      ${hero("Галерея моделей и команды", "Нажми на любой предмет или моба, чтобы посмотреть подробности.")}
+      ${showcaseGrid("Мобы Vintage Story (7 моделей)", [
+        "mob_drifter","mob_deep_drifter","mob_locust","mob_shiver",
+        "mob_bowtorn","mob_rust_bell","mob_cursed_knight"
+      ])}
+      ${showcaseGrid("Монеты (курс 10:1)", [
+        "coin_copper","coin_silver","coin_gold"
+      ])}
       ${showcaseGrid("Инструменты и металлургия", [
         "flint_knife","copper_axe","copper_pickaxe","bronze_sword","bronze_shovel",
         "steel_pickaxe","steel_sword","smith_hammer","wooden_tongs","copper_tongs","smith_tongs","prospecting_pick",
@@ -800,6 +807,10 @@
             <li><code>/mc h</code> — открыть игровой справочник</li>
             <li><code>/class</code> — выбор класса и прогресс</li>
             <li><code>/mc season</code> — текущий сезон и погода</li>
+            <li><code>/mc danger</code> — уровень опасности, климат и температура</li>
+            <li><code>/mc wallet</code> — баланс монет (з. / с. / м.)</li>
+            <li><code>/mc stance</code> — сменить боевую стойку воина</li>
+            <li><code>/mc duel &lt;игрок&gt;</code> — безопасная дуэль до 1 HP</li>
             <li><code>/stall</code>, <code>/quest</code>, <code>/bill</code> — торговля и векселя</li>
           </ul>
         </div>
@@ -807,9 +818,10 @@
           <div class="card-title" style="margin-bottom:6px">Для администраторов</div>
           <ul>
             <li><code>/mc give &lt;ник&gt; &lt;предмет&gt; [кол-во]</code> — выдать предмет</li>
+            <li><code>/mc mob &lt;тип&gt;</code> — призвать любого из 7 мобов</li>
+            <li><code>/mc struct &lt;тип&gt;</code> — создать любое из 10 строений с NPC</li>
             <li><code>/mc kit &lt;ник&gt; &lt;набор&gt;</code> — выдать комплект</li>
             <li><code>/mc storm start|stop</code> — темпоральный шторм</li>
-            <li><code>/mc ruin</code> — заспавнить древние руины</li>
             <li><code>/mc reload</code> — перезагрузить настройки</li>
           </ul>
         </div>
