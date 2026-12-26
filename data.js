@@ -80,6 +80,21 @@ window.VS_DATA = {
    "name": "Вексель",
    "mat": "PAPER"
   },
+  "coin_copper": {
+   "id": "coin_copper",
+   "name": "Медная монета",
+   "mat": "COPPER_INGOT"
+  },
+  "coin_silver": {
+   "id": "coin_silver",
+   "name": "Серебряная монета",
+   "mat": "IRON_NUGGET"
+  },
+  "coin_gold": {
+   "id": "coin_gold",
+   "name": "Золотая монета",
+   "mat": "GOLD_NUGGET"
+  },
   "ore_nugget_copper": {
    "id": "ore_nugget_copper",
    "name": "Кусочек медной руды",
@@ -866,6 +881,21 @@ window.VS_DATA = {
    "name": "Снегоступы",
    "mat": "LEATHER_BOOTS"
   },
+  "wooden_tongs": {
+   "id": "wooden_tongs",
+   "name": "Деревянные клещи",
+   "mat": "SHEARS"
+  },
+  "copper_tongs": {
+   "id": "copper_tongs",
+   "name": "Медные клещи",
+   "mat": "SHEARS"
+  },
+  "smith_tongs": {
+   "id": "smith_tongs",
+   "name": "Железные клещи",
+   "mat": "SHEARS"
+  },
   "smith_hammer": {
    "id": "smith_hammer",
    "name": "Кузнечный молот",
@@ -1308,21 +1338,6 @@ window.VS_DATA = {
    "id": "mold_anvil",
    "name": "Форма для наковальни",
    "mat": "FLOWER_POT"
-  },
-  "wooden_tongs": {
-   "id": "wooden_tongs",
-   "name": "Деревянные клещи",
-   "mat": "SHEARS"
-  },
-  "copper_tongs": {
-   "id": "copper_tongs",
-   "name": "Медные клещи",
-   "mat": "SHEARS"
-  },
-  "smith_tongs": {
-   "id": "smith_tongs",
-   "name": "Железные клещи",
-   "mat": "SHEARS"
   }
  },
  "recipes": [
@@ -3768,6 +3783,9 @@ window.VS_DATA = {
   "clay_pot_filled",
   "clear_lens",
   "coal_coke",
+  "coin_copper",
+  "coin_gold",
+  "coin_silver",
   "compost",
   "copper_axe",
   "copper_hoe",

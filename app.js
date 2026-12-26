@@ -720,6 +720,21 @@
             <li>Полная поддержка высот <b>Terralith −64..320</b>, климата и пород камня</li>
           </ul>
         </div>
+      </div>
+      <h2 class="sec-title">Монетная система и торговля с NPC (<code>/mc wallet</code>)</h2>
+      <div class="grid-3">
+        <div class="card clickable" data-open-item="coin_copper">
+          <div class="card-head">${imgTag("coin_copper")}<div><div class="card-title">Медная монета</div><div class="card-sub">1 ед. • стак 64</div></div></div>
+          <p>Базовая валюта. Падает с мобов (1–3), дрифтеров и саранчи (4–9), получается за продажу сырья NPC.</p>
+        </div>
+        <div class="card clickable" data-open-item="coin_silver">
+          <div class="card-head">${imgTag("coin_silver")}<div><div class="card-title">Серебряная монета</div><div class="card-sub">10 медных монет</div></div></div>
+          <p>Оплата инструментов, клещей, семян, Терра Прета, лекарств и напитков. Авто-размен и сдача работают в любом магазине NPC!</p>
+        </div>
+        <div class="card clickable" data-open-item="coin_gold">
+          <div class="card-head">${imgTag("coin_gold")}<div><div class="card-title">Золотая монета</div><div class="card-sub">10 сер. = 100 медн.</div></div></div>
+          <p>Высшая валюта. Падает с босса <b>Проклятый воин</b> в Башне Джонаса. Нужна для редких реликвий и оберегов.</p>
+        </div>
       </div>`;
   }
 
