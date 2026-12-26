@@ -1,0 +1,864 @@
+(() => {
+  const DATA = window.VS_DATA || { items: {}, recipes: [], clayPatterns: [], renderedImages: [] };
+  const HAS_IMG = new Set(DATA.renderedImages || []);
+  const ITEMS = DATA.items || {};
+
+  const NAV = [
+    { id: "start", icon: "firestarter", label: "1. Старт с нуля" },
+    { id: "tools", icon: "steel_pickaxe", label: "2. Кирки, топоры и обвалы" },
+    { id: "firepit", icon: "block_firepit_lit", label: "3. Костёр, тигель и кастрюля" },
+    { id: "clay", icon: "raw_crucible", label: "4. Камень и лепка из глины" },
+    { id: "metal", icon: "copper_ingot", label: "5. Металлургия и отливка" },
+    { id: "wine", icon: "aqua_vitae", label: "6. Виноделие и Аква Вита" },
+    { id: "homestead", icon: "block_cheese_press", label: "7. Усадьба, еда и ткачество" },
+    { id: "industry", icon: "block_bloomery", label: "8. Индустрия и стекло" },
+    { id: "mech", icon: "temporal_gear", label: "9. Механика и автоматизация" },
+    { id: "world", icon: "block_jonas_beacon", label: "10. Мир, штормы и гильдии" },
+    { id: "recipes", icon: "block_chopping_block", label: "11. Все крафты (82+)" },
+    { id: "gallery", icon: "block_alchemy_distiller", label: "12. Галерея и команды" },
+  ];
+
+  // Rich detailed modal articles for every step, card, station, and mechanic
+  const DETAILS = {
+    step_class: {
+      img: "temporal_gear", title: "Выбор класса и развитие", sub: "Первый шаг в мире",
+      text: "В начале игры подойди к Старейшине (или введи /class) и выбери свою профессию. Каждый класс открывает свои рабочие блоки, уникальные рецепты и усиления.",
+      bullets: [
+        "Кузнец — каменная наковальня, домна, горн, тигель, изложницы, ковка брони и инструментов.",
+        "Фермер — плодородие почвы, компост, терра прета, бочка, улей, сырный и фруктовый прессы, виноделие.",
+        "Лекарь — аптекарский стол, ступка, припарки, настойки, противоядие, шина, спиртовые повязки.",
+        "Купец — торговый прилавок, доска контрактов, ящик оценщика, векселя, торговля за шестерни.",
+        "Воин — стойка закалки (+20% урона), боевое масло, боевой рог, стяг, метательное копьё, щит."
+      ],
+      tip: "Посмотреть текущий уровень, опыт и задания класса: /class или /mc open progress."
+    },
+    step_flint: {
+      img: "flint_axe", title: "Кремнёвый топор и каменный век", sub: "Первые инструменты",
+      text: "Дерево нельзя срубить голыми руками или деревянным топором — нужен как минимум кремнёвый топор.",
+      bullets: [
+        "Возьми кремень в руку и нажми Shift+ПКМ по любому камню — откроется сетка откалывания 5×5.",
+        "Срежь лишние клетки по образцу, чтобы получить кремнёвый обух топора, лезвие ножа или наконечник копья.",
+        "Соедини заготовку с палкой на верстаке — получишь Кремнёвый топор, Кремнёвый нож или Кремнёвое копьё.",
+        "Откалывание работает без верстака с самой первой минуты игры."
+      ],
+      recipes: ["flint_axe", "flint_knife", "flint_spear"]
+    },
+    step_firewood: {
+      img: "firewood", title: "Дрова, валка деревьев и поленницы", sub: "Топливо и уголь",
+      text: "Любое бревно перерабатывается в 4 дрова на верстаке, а на колоде для дров — сразу в 6 дров. Дрова можно аккуратно складывать в поленницы до 32 штук.",
+      bullets: [
+        "При рубке топором дерево ломается дольше (зависит от качества топора и высоты ствола), но затем падает целиком.",
+        "Защита от сноса домов: полная валка срабатывает только если у ствола есть минимум 4 блока листвы.",
+        "ПКМ дровами по полу — ставит поленницу (до 32 шт., 4 яруса). ПКМ пустой рукой — забирает обратно (Shift — по 4 шт.).",
+        "Shift+ПКМ огнивом или горящим факелом по поленнице из 16+ дров — выжигает древесный уголь!"
+      ],
+      recipes: ["firewood", "block_chopping_block"]
+    },
+    step_firestarter: {
+      img: "firestarter", title: "Начальное огниво", sub: "Первый огонь",
+      text: "Классическое приспособление для добычи огня трением: дощечка, лучок и сухой трут. Позволяет разжечь костёр, факел или ямный обжиг без железа и кремня.",
+      bullets: [
+        "Крафт: 2 палки + трава, нитка или пшеница (в любом порядке).",
+        "ПКМ с потухшим факелом в инвентаре — зажигает 1 горящий факел.",
+        "ПКМ по костру, ямному обжигу или большой поленнице (16+ дров) — разжигает огонь."
+      ],
+      recipes: ["firestarter"]
+    },
+    step_torch: {
+      img: "lit_torch", title: "Факелы и живой свет в руке", sub: "Освещение",
+      text: "Обычный ванильный факел скрафтить нельзя. Сначала крафтится Потухший факел, который нужно зажечь от костра или начальным огнивом.",
+      bullets: [
+        "Горящий факел держится по 1 шт. и даёт живой динамический свет (уровень 13) в основной или второй руке.",
+        "Поставленный горящий факел светит около 20 минут, потом гаснет обратно в потухший (можно снова зажечь).",
+        "Факел можно ставить с Shift и со второй руки — он всегда остаётся настоящей моделью.",
+        "Для вечного света используй Масляную лампу (уровень света 14) или Восковую свечу."
+      ],
+      recipes: ["unlit_torch", "oil_lamp", "candle_wax"]
+    },
+    step_firepit: {
+      img: "block_firepit_lit", title: "Костёр (три раздельных окна)", sub: "Плавка и готовка",
+      text: "Сердце лагеря. Сверху на камни костра можно поставить либо Тигель для плавки руды, либо Глиняный горшок для варки похлёбки.",
+      bullets: [
+        "Окно костра: показывает только оставшееся время горения, температуру, кнопку розжига/тушения и 1 слот посуды.",
+        "Окно тигля в костре: загрузка кусочков руды (45 = 1 слиток), очередь, время плавки и объём готового расплава.",
+        "Окно кастрюли в костре: 2–4 ингредиента, процент и таймер варки (при ≥180°C ~25 сек) → 4 порции рагу.",
+        "ПКМ дровами (+45с) или углём (+60с) добавляет топливо. ПКМ потухшим факелом по горящему костру зажигает факел."
+      ],
+      recipes: ["block_firepit"]
+    },
+    tree_felling: {
+      img: "copper_axe", title: "Медленная полная валка деревьев", sub: "Правила рубки",
+      text: "В отличие от обычного Minecraft, срубание ствола требует реального времени, зато за один подход падает всё дерево целиком.",
+      bullets: [
+        "Голой рукой и деревянным топором дерево не ломается вообще.",
+        "Кремнёвый топор — самый медленный (~3× дольше), медный (~2.3×), бронзовый (~1.8×), железный (~1.4×), стальной — самый быстрый.",
+        "Высокие деревья (ели, дубы) рубятся дольше низких берёз.",
+        "При падении выпадают все брёвна ствола (до 120 шт.), а прочность топора тратится щадяще (не больше 10 за дерево)."
+      ],
+      recipes: ["flint_axe"]
+    },
+    cave_ins: {
+      img: "block_support_beam", title: "Реальные обвалы в шахтах", sub: "Опасность ниже Y = 0",
+      text: "Глубоко под землёй (ниже высоты 0) порода нестабильна. Без крепления потолок может обрушиться прямо на голову.",
+      bullets: [
+        "При добыче камня или сланца ниже Y = 0 есть шанс настоящего обвала: 1–4 блока потолка превращаются в падающие глыбы.",
+        "Игрок получает 2.5 HP урона от обвала, краткое замедление и тьму; вокруг летят пыль и грохот.",
+        "Шахтная подпорка полностью предотвращает любые обвалы в радиусе 7 блоков вокруг себя."
+      ],
+      recipes: ["block_support_beam"]
+    },
+    tongs_crucible: {
+      img: "smith_tongs", title: "Кузнечные клещи и тигель перед лицом", sub: "Безопасная отливка",
+      text: "Горячий металл и раскалённый тигель обжигают руки. Используй Кузнечные клещи, чтобы безопасно снимать и переносить расплав.",
+      bullets: [
+        "Если металл или тигель горячее 250–300°C, без клещей ты получишь ожог.",
+        "Когда держишь Кузнечные клещи в любой руке и несёшь тигель с расплавом в хотбаре — тигель реально отображается в объёме прямо перед твоим лицом!",
+        "ПКМ по изложнице или любой из 9 литейных форм заливает расплав напрямую из тигля в клещах."
+      ],
+      recipes: ["smith_tongs"]
+    }
+  };
+
+  const VANILLA_NAME = {
+    OAK_LOG: "Любое бревно", SPRUCE_LOG: "Еловое бревно", BIRCH_LOG: "Берёзовое бревно",
+    OAK_PLANKS: "Дуб. доски", SPRUCE_PLANKS: "Елов. доски", DARK_OAK_PLANKS: "Тёмн. доски",
+    COBBLESTONE: "Булыжник", SMOOTH_STONE: "Гладк. камень", STONE: "Камень", BRICKS: "Кирпич",
+    IRON_INGOT: "Железо", COPPER_INGOT: "Медь", GOLD_INGOT: "Золото", GOLD_NUGGET: "Кус. золота",
+    EMERALD: "Изумруд", AMETHYST_SHARD: "Аметист", QUARTZ: "Кварц", REDSTONE: "Редстоун",
+    PRISMARINE_CRYSTALS: "Призмарин", GLASS: "Стекло", GLASS_BOTTLE: "Бутылка", GLASS_PANE: "Стекл. панель",
+    STICK: "Палка", STRING: "Нитка", SHORT_GRASS: "Трава", WHEAT: "Пшеница", HAY_BLOCK: "Сено",
+    WHITE_WOOL: "Бел. шерсть", RED_WOOL: "Красн. шерсть", BLUE_WOOL: "Син. шерсть",
+    LEATHER: "Кожа", LEATHER_CHESTPLATE: "Кож. куртка", LEATHER_HELMET: "Кож. шлем",
+    LEATHER_BOOTS: "Кож. ботинки", PAPER: "Бумага", BOOK: "Книга", FEATHER: "Перо",
+    BLUE_DYE: "Син. краска", YELLOW_DYE: "Жёлт. краска", BONE_MEAL: "Кост. мука",
+    SAND: "Песок", CLAY_BALL: "Глина", FLINT: "Кремень", CHARCOAL: "Древ. уголь",
+    COAL: "Уголь", GUNPOWDER: "Порох", SUGAR: "Сахар", EGG: "Яйцо",
+    COOKED_BEEF: "Жар. говядина", SWEET_BERRIES: "Ягоды", HONEY_BOTTLE: "Мёд",
+    HONEYCOMB: "Соты", WATER_BUCKET: "Вода", BUCKET: "Ведро", MILK_BUCKET: "Молоко",
+    ICE: "Лёд", BARREL: "Бочка", CHEST: "Сундук", HOPPER: "Воронка", FURNACE: "Печь",
+    CAULDRON: "Котёл", LADDER: "Лестница", COMPASS: "Компас", IRON_SWORD: "Жел. меч",
+    OAK_BUTTON: "Кнопка", DIRT: "Земля", BOWL: "Миска", DANDELION: "Одуванчик",
+    POPPY: "Мак", FERN: "Папоротник", COD: "Треска", SALMON: "Лосось",
+    GLISTERING_MELON_SLICE: "Сверк. арбуз", GOLDEN_CARROT: "Зол. морковь",
+  };
+
+  let activePage = "start";
+  let selectedClayIdx = 3; // bowl (nice curved layers!)
+  let selectedClayLayer = 2;
+  let clayYaw = 0.72;
+  let clayAnimTimer = null;
+  let recipeFilter = "all";
+
+  function itemName(id) {
+    return (ITEMS[id] && ITEMS[id].name) || id;
+  }
+
+  function imgTag(id, matFallback = null) {
+    if (id && HAS_IMG.has(id)) return `<img src="img/${id}.png" alt="${itemName(id)}" />`;
+    if (matFallback) return `<img src="img/mc_${matFallback}.png" alt="${VANILLA_NAME[matFallback] || matFallback}" />`;
+    return `<img src="img/mc_STONE.png" alt="?" />`;
+  }
+
+  function slotHtml(entry, isOut = false, amt = 1) {
+    if (!entry) return `<div class="slot"></div>`;
+    const cls = isOut ? "slot out" : "slot";
+    const qty = amt > 1 ? `<span class="slot-qty">${amt}</span>` : "";
+    if (entry.id && HAS_IMG.has(entry.id)) {
+      const label = entry.label || itemName(entry.id);
+      return `<div class="${cls}" title="${label}" data-open-item="${entry.id}"><img src="img/${entry.id}.png" alt="${label}" />${qty}</div>`;
+    }
+    const mat = entry.mat || "STONE";
+    const label = entry.label || VANILLA_NAME[mat] || mat;
+    return `<div class="${cls}" title="${label}"><img src="img/mc_${mat}.png" alt="${label}" />${qty}</div>`;
+  }
+
+  function renderRecipeCard(r) {
+    const outLabel = itemName(r.out);
+    const badge = r.type === "shaped" ? "3×3 верстак" : (r.type === "shapeless" ? "Без формы" : "Обжиг / Печь");
+    let left = "";
+    if (r.type === "shaped") {
+      left = `<div class="craft-3x3">${r.grid.map(c => slotHtml(c)).join("")}</div>`;
+    } else if (r.type === "shapeless") {
+      left = `<div class="craft-shapeless">${r.ings.map(c => slotHtml(c)).join("")}</div>`;
+    } else {
+      left = `<div class="craft-shapeless">${slotHtml(r.in)}<span class="arrow" style="align-self:center;font-size:1rem">➜</span></div>`;
+    }
+    return `
+      <div class="recipe-card clickable" data-open-item="${r.out}">
+        <div class="recipe-header">
+          <span class="recipe-name">${outLabel}</span>
+          <span class="recipe-type">${badge}</span>
+        </div>
+        <div class="recipe-body">
+          ${left}
+          <span class="arrow">➜</span>
+          ${slotHtml({ id: r.out, label: outLabel }, true, r.amt || 1)}
+        </div>
+      </div>`;
+  }
+
+  function recipeByOut(outId) {
+    const r = DATA.recipes.find(x => x.out === outId);
+    return r ? renderRecipeCard(r) : "";
+  }
+
+  // Hero WITHOUT pill tags!
+  function hero(title, sub) {
+    return `
+      <div class="hero">
+        <h1>${title}</h1>
+        <p>${sub}</p>
+      </div>`;
+  }
+
+  function renderClayViewer() {
+    const pats = DATA.clayPatterns || [];
+    if (!pats.length) return `<div class="card">Нет загруженных схем.</div>`;
+    const cur = pats[selectedClayIdx] || pats[0];
+    if (selectedClayLayer >= cur.layers.length) selectedClayLayer = cur.layers.length - 1;
+    return `
+      <div class="clay-viewer">
+        <div class="clay-list">
+          ${pats.map((p, i) => `
+            <button class="clay-btn ${i === selectedClayIdx ? "active" : ""}" data-clay-idx="${i}">
+              ${imgTag(p.out)}
+              <div>
+                <div style="font-weight:600">${p.name}</div>
+                <div style="font-size:0.72rem;color:var(--dim)">${p.layers.length} слоёв</div>
+              </div>
+            </button>`).join("")}
+        </div>
+        <div class="clay-stage">
+          <div style="text-align:center">
+            <h3 class="sub-title" style="margin:0">${cur.name}</h3>
+            <div class="clay-caption">Показаны слои с <b>1</b> по <b>${selectedClayLayer + 1}</b> из <b>${cur.layers.length}</b>. Светлая глина сверху — текущий слой, тёмные снизу — уже готовые слои. Перетащи мышкой, чтобы повернуть.</div>
+          </div>
+          <div class="clay-tabs">
+            ${cur.layers.map((_, li) => `<button class="layer-btn ${li === selectedClayLayer ? "active" : ""}" data-layer="${li}">Слой ${li + 1}</button>`).join("")}
+            <button class="layer-btn" id="clayPlayBtn">▶ Собрать</button>
+            <button class="layer-btn" id="clayRotL">⟲</button>
+            <button class="layer-btn" id="clayRotR">⟳</button>
+          </div>
+          <div class="clay-canvas-wrap">
+            <canvas id="clayCanvas" width="720" height="600"></canvas>
+          </div>
+          <div class="clay-caption">В игре: <b>Shift+ПКМ</b> глиной по полу → <b>ПКМ</b> добавляет кусочек глины, <b>ЛКМ</b> срезает лишний. Когда слой готов, автоматически открывается следующий.</div>
+        </div>
+      </div>`;
+  }
+
+  function drawClayIso() {
+    const canvas = document.getElementById("clayCanvas");
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+    const pats = DATA.clayPatterns || [];
+    const cur = pats[selectedClayIdx] || pats[0];
+    if (!cur) return;
+
+    const W = canvas.width, H = canvas.height;
+    ctx.clearRect(0, 0, W, H);
+
+    const maxLayers = Math.max(cur.layers.length, 3);
+    const tile = maxLayers > 6 ? 38 : 44;
+    const vH = maxLayers > 6 ? 21 : 26;
+    const cosY = Math.cos(clayYaw), sinY = Math.sin(clayYaw);
+    const cx = W / 2, cy = H * 0.68 + (maxLayers * vH) * 0.28;
+
+    function proj(x, y, z) {
+      const rx = (x - 4) * cosY - (z - 4) * sinY;
+      const rz = (x - 4) * sinY + (z - 4) * cosY;
+      return [cx + rx * tile, cy + rz * tile * 0.50 - y * vH];
+    }
+
+    ctx.strokeStyle = "rgba(181,130,70,0.20)";
+    ctx.lineWidth = 1.5;
+    for (let i = 0; i <= 8; i++) {
+      let a = proj(i, 0, 0), b = proj(i, 0, 8);
+      ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke();
+      a = proj(0, 0, i); b = proj(8, 0, i);
+      ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke();
+    }
+
+    const vox = [];
+    for (let l = 0; l <= selectedClayLayer && l < cur.layers.length; l++) {
+      const slice = cur.layers[l];
+      for (let z = 0; z < 8; z++) {
+        for (let x = 0; x < 8; x++) {
+          if (slice[z][x] !== "#") continue;
+          const depth = (x - 4) * sinY + (z - 4) * cosY;
+          vox.push({ x, y: l, z, depth, top: l === selectedClayLayer });
+        }
+      }
+    }
+    vox.sort((a, b) => (a.depth - b.depth) || (a.y - b.y));
+
+    function poly(pts, fill, stroke) {
+      ctx.beginPath();
+      ctx.moveTo(pts[0][0], pts[0][1]);
+      for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i][0], pts[i][1]);
+      ctx.closePath();
+      ctx.fillStyle = fill;
+      ctx.fill();
+      ctx.strokeStyle = stroke;
+      ctx.lineWidth = 1.2;
+      ctx.stroke();
+    }
+
+    for (const v of vox) {
+      const { x, y, z, top } = v;
+      const p000 = proj(x, y, z),       p100 = proj(x + 1, y, z);
+      const p101 = proj(x + 1, y, z + 1), p001 = proj(x, y, z + 1);
+      const p010 = proj(x, y + 1, z),   p110 = proj(x + 1, y + 1, z);
+      const p111 = proj(x + 1, y + 1, z + 1), p011 = proj(x, y + 1, z + 1);
+
+      const cTop   = top ? "#dfb996" : (y % 2 === 0 ? "#a98364" : "#967255");
+      const cLeft  = top ? "#b8906e" : (y % 2 === 0 ? "#85644a" : "#75573f");
+      const cRight = top ? "#8f6c4f" : (y % 2 === 0 ? "#664b36" : "#58402e");
+      const stroke = top ? "rgba(255,232,205,0.42)" : "rgba(32,22,14,0.45)";
+
+      const showPosZ = cosY > 0;
+      const showPosX = sinY < 0;
+      const zFace = showPosZ ? [p001, p101, p111, p011] : [p100, p000, p010, p110];
+      const xFace = showPosX ? [p100, p101, p111, p110] : [p001, p000, p010, p011];
+      poly(zFace, cLeft, stroke);
+      poly(xFace, cRight, stroke);
+      poly([p010, p110, p111, p011], cTop, stroke);
+    }
+  }
+
+  function pageStart() {
+    return `
+      ${hero("От первых секунд до первого костра", "Нажми на любой шаг или предмет, чтобы открыть подробную инструкцию и рецепты.")}
+      <h2 class="sec-title">Первые 6 шагов (делай по порядку)</h2>
+      <div class="steps">
+        <div class="step clickable" data-detail="step_class"><div class="step-num">1</div>${imgTag("temporal_gear")}<b>Выбери класс</b><span>Подойди к Старейшине или введи <code>/class</code>. Для ковки бери <b>Кузнеца</b>, для еды и вина — <b>Фермера</b>.</span><div class="click-hint">Открыть подробнее →</div></div>
+        <div class="step clickable" data-detail="step_flint"><div class="step-num">2</div>${imgTag("flint_axe")}<b>Сделай кремнёвый топор</b><span>Дерево <b>нельзя ломать рукой</b>! Зажми <b>Shift+ПКМ</b> кремнем по камню, выбей обух и соедини с палкой.</span><div class="click-hint">Открыть подробнее →</div></div>
+        <div class="step clickable" data-detail="step_firewood"><div class="step-num">3</div>${imgTag("firewood")}<b>Наруби дров</b><span>Любое бревно рубится дольше, но <b>дерево падает целиком</b>! Из бревна выходит 4 дрова (на колоде — <b>6</b>).</span><div class="click-hint">Открыть подробнее →</div></div>
+        <div class="step clickable" data-detail="step_firestarter"><div class="step-num">4</div>${imgTag("firestarter")}<b>Скрафти начальное огниво</b><span>Соедини 2 палки с травой, ниткой или пшеницей. Им разжигаешь костёр, ямный обжиг и факелы.</span><div class="click-hint">Открыть подробнее →</div></div>
+        <div class="step clickable" data-detail="step_torch"><div class="step-num">5</div>${imgTag("lit_torch")}<b>Сделай и зажги 1 факел</b><span>Свежий факел <b>не горит</b>. Зажги огнивом или от костра — в руке он даёт живой свет.</span><div class="click-hint">Открыть подробнее →</div></div>
+        <div class="step clickable" data-detail="step_firepit"><div class="step-num">6</div>${imgTag("block_firepit_lit")}<b>Поставь костёр</b><span>Скрафти костёр, докинь дрова и разожги огнивом. Сверху ставится тигель или кастрюля.</span><div class="click-hint">Открыть подробнее →</div></div>
+      </div>
+
+      <h2 class="sec-title">Стартовые крафты</h2>
+      <div class="recipes-grid">
+        ${recipeByOut("firestarter")}
+        ${recipeByOut("unlit_torch")}
+        ${recipeByOut("firewood")}
+        ${recipeByOut("block_firepit")}
+        ${recipeByOut("block_chopping_block")}
+        ${recipeByOut("straw_bed")}
+      </div>
+
+      <h2 class="sec-title">Поленница дров и освещение</h2>
+      <div class="grid-2">
+        <div class="card clickable" data-detail="step_firewood">
+          <div class="card-head">${imgTag("block_firewood_stack_4")}<div><div class="card-title">Складывание до 32 дров (4 яруса)</div><div class="card-sub">Хранение и выжиг угля</div></div></div>
+          <ul>
+            <li><b>ПКМ дровами по полу</b> — кладёт первое полено.</li>
+            <li><b>ПКМ дровами по стопке</b> — добавляет +1 (с <b>Shift</b>: +4).</li>
+            <li><b>ПКМ пустой рукой</b> — забирает обратно (с <b>Shift</b>: 4 шт.).</li>
+            <li><b>Shift+ПКМ огнивом или факелом (16+ дров)</b> — пережог в древесный уголь.</li>
+          </ul>
+          <div class="click-hint">Открыть подробнее →</div>
+        </div>
+        <div class="card good clickable" data-detail="step_torch">
+          <div class="card-head">${imgTag("oil_lamp")}<div><div class="card-title">Свет и рюкзаки</div><div class="card-sub">Перенос вещей и факелы</div></div></div>
+          <ul>
+            <li><b>Горящий факел</b> горит около 20 минут, потом гаснет в потухший (можно снова зажечь).</li>
+            <li><b>Масляная лампа</b> светит вечно (уровень света 14).</li>
+            <li><b>Корзина из лозы</b> (9 слотов) и <b>Кожаный рюкзак</b> (18 слотов) открываются ПКМ.</li>
+            <li><b>Фляга с водой</b> освежает и тушит огонь на игроке.</li>
+          </ul>
+          <div class="click-hint">Открыть подробнее →</div>
+        </div>
+      </div>`;
+  }
+
+  function pageTools() {
+    const tiers = [
+      { n: "Тир 0", img: null, mat: "HAND", name: "Голая рука", desc: "Только земля, песок, гравий, глина и листва. <b>Брёвна, камень и руды заблокированы.</b>" },
+      { n: "Тир 1", img: null, mat: "WOODEN_PICKAXE", name: "Деревянная кирка", desc: "Открывает только <b>камень</b> (камень, глубинный сланец, андезит, гранит, диорит, туф, базальт)." },
+      { n: "Тир 2", img: "prospecting_pick", mat: "STONE_PICKAXE", name: "Каменная кирка (и гео-молот)", desc: "Открывает <b>уголь</b> и <b>медь</b> (по 3–5 кусочков с руды)." },
+      { n: "Тир 3", img: "copper_pickaxe", mat: null, name: "Медная кирка", desc: "Открывает <b>олово</b> (для бронзы), <b>лазурит</b> и <b>редстоун</b>." },
+      { n: "Тир 4", img: "bronze_pickaxe", mat: null, name: "Бронзовая кирка", desc: "Открывает <b>железо</b> и <b>золото</b>." },
+      { n: "Тир 5", img: null, mat: "IRON_PICKAXE", name: "Железная кирка", desc: "Открывает <b>алмазы</b>, <b>изумруды</b> и <b>кварц</b>." },
+      { n: "Тир 6", img: "steel_pickaxe", mat: null, name: "Стальная / Алмазная / Незеритовая", desc: "Открывает <b>обсидиан</b>, плачущий обсидиан и <b>древние обломки</b>." },
+    ];
+    return `
+      ${hero("Кирки, рубка деревьев и обвалы", "Каждая новая кирка открывает более твёрдые руды, деревья падают целиком, а шахты ниже нуля обрушиваются без подпорок.")}
+      <h2 class="sec-title">Лестница прогрессии кирок</h2>
+      ${tiers.map(t => `
+        <div class="tier-row clickable" ${t.img ? `data-open-item="${t.img}"` : ""}>
+          <div class="tier-badge">${t.n}</div>
+          ${imgTag(t.img, t.mat)}
+          <div><b style="color:#f6d598">${t.name}</b><div style="color:var(--muted);font-size:0.88rem">${t.desc}</div></div>
+        </div>`).join("")}
+
+      <h2 class="sec-title">Рубка деревьев и шахтные обвалы</h2>
+      <div class="grid-2">
+        <div class="card clickable" data-detail="tree_felling">
+          <div class="card-head">${imgTag("copper_axe")}<div><div class="card-title">Медленная полная валка</div><div class="card-sub">Рубка топором от кремнёвого</div></div></div>
+          <ul>
+            <li>Рукой и деревянным топором дерево <b>не ломается</b>.</li>
+            <li><b>Кремнёвый топор</b> рубит медленнее всего (~3×), <b>стальной топор</b> — быстрее.</li>
+            <li>Чем выше дерево — тем дольше замах, но после разрушения <b>падает весь ствол целиком</b> (до 120 брёвен).</li>
+            <li>Защита домов: валка срабатывает только если сверху есть <b>4+ блока листвы</b>.</li>
+          </ul>
+          <div class="click-hint">Открыть подробнее →</div>
+        </div>
+        <div class="card warn clickable" data-detail="cave_ins">
+          <div class="card-head">${imgTag("block_support_beam")}<div><div class="card-title">Реальные обвалы ниже Y = 0</div><div class="card-sub">Опасность в глубоких шахтах</div></div></div>
+          <ul>
+            <li>При добыче камня или сланца ниже <b>Y = 0</b> могут реально обрушиться <b>1–4 глыбы</b> с потолка.</li>
+            <li>Урон <b>2.5 здоровья</b>, грохот, пыль, замедление и тьма.</li>
+            <li><b>Защита:</b> ставь <b>Шахтную подпорку</b> (полная защита в радиусе <b>7 блоков</b>).</li>
+          </ul>
+          <div class="click-hint">Открыть подробнее →</div>
+        </div>
+      </div>
+      <div class="recipes-grid" style="margin-top:14px">${recipeByOut("block_support_beam")}${recipeByOut("flint_axe")}</div>`;
+  }
+
+  function pageFirepit() {
+    return `
+      ${hero("Костёр, тигель, щипцы и кастрюля", "Три отдельных меню, объёмный тигель в клещах перед лицом и розлив рагу по мискам прямо на полу.")}
+      <h2 class="sec-title">Три отдельных окна костра</h2>
+      <div class="grid-3">
+        <div class="card clickable" data-detail="step_firepit">
+          <div class="card-head">${imgTag("block_firepit_lit")}<div><div class="card-title">1. Меню костра</div><div class="card-sub">Только огонь и 1 слот</div></div></div>
+          <p>Показывает <b>только</b> оставшееся время горения, температуру, кнопку розжига/тушения и <b>1 слот</b> под тигель или кастрюлю.</p>
+          <div class="click-hint">Подробнее →</div>
+        </div>
+        <div class="card clickable" data-detail="tongs_crucible">
+          <div class="card-head">${imgTag("block_crucible_molten")}<div><div class="card-title">2. Тигель в костре</div><div class="card-sub">Плавка руды</div></div></div>
+          <p>Загружаешь кусочки руды (<b>45 = 1 слиток</b>), видишь очередь, <b>время плавки</b> и объём готового расплава. Горячий снимается только с <b>Кузнечными клещами</b>!</p>
+          <div class="click-hint">Подробнее →</div>
+        </div>
+        <div class="card clickable" data-open-item="clay_pot_filled">
+          <div class="card-head">${imgTag("clay_pot_filled")}<div><div class="card-title">3. Кастрюля в костре</div><div class="card-sub">Варка рагу</div></div></div>
+          <p>Кладёшь 2–4 ингредиента (мясо, овощи, грибы, зерно), видишь процент и таймер готовки (~25 сек при ≥180°C) → <b>4 порции</b>!</p>
+          <div class="click-hint">Подробнее →</div>
+        </div>
+      </div>
+
+      <h2 class="sec-title">Путь расплава и путь еды</h2>
+      <div class="flow">
+        <div class="flow-node clickable" data-open-item="ore_nugget_copper">${imgTag("ore_nugget_copper")}<b>Кусочки руды</b><small>3–5 с руды · 45 = 1</small></div>
+        <span class="arrow">➜</span>
+        <div class="flow-node clickable" data-open-item="block_firepit">${imgTag("block_firepit_lit")}<b>Костёр + Тигель</b><small>Топливо: дрова / уголь</small></div>
+        <span class="arrow">➜</span>
+        <div class="flow-node clickable" data-detail="tongs_crucible">${imgTag("smith_tongs")}<b>Клещи + тигель</b><small>Виден перед лицом</small></div>
+        <span class="arrow">➜</span>
+        <div class="flow-node clickable" data-open-item="mold_pickaxe">${imgTag("mold_pickaxe")}<b>Отливка в форму</b><small>Изложницы 2×2 / 9 форм</small></div>
+      </div>
+      <div class="flow">
+        <div class="flow-node clickable" data-open-item="clay_pot">${imgTag("clay_pot")}<b>Глиняный горшок</b><small>Из лепки + обжиг</small></div>
+        <span class="arrow">➜</span>
+        <div class="flow-node clickable" data-open-item="clay_pot_filled">${imgTag("clay_pot_filled")}<b>Варка на костре</b><small>2–4 ингред. → 4/4</small></div>
+        <span class="arrow">➜</span>
+        <div class="flow-node clickable" data-open-item="clay_bowl">${imgTag("clay_bowl")}<b>Ставишь на пол</b><small>ПКМ миской = налить</small></div>
+        <span class="arrow">➜</span>
+        <div class="flow-node clickable" data-open-item="filled_clay_bowl">${imgTag("filled_clay_bowl")}<b>Миска с рагу</b><small>Сытность + реген</small></div>
+      </div>
+      <img src="img/showcase_firepit.png" alt="Костёр, факелы и тигель" class="showcase-img" />`;
+  }
+
+  function pageClay() {
+    return `
+      ${hero("Каменный век и объёмная лепка из глины", "Интерактивная послойная карта всех 14 глиняных форм. Нажимай на слои 1–5 или запускай анимацию.")}
+      <h2 class="sec-title">Интерактивный чертёж всех форм</h2>
+      <div id="clayMount">${renderClayViewer()}</div>
+      <h2 class="sec-title">Обжиг и откалывание кремня</h2>
+      <div class="grid-2">
+        <div class="card clickable" data-open-item="block_pit_kiln">
+          <div class="card-head">${imgTag("block_pit_kiln")}<div><div class="card-title">Ямный обжиг (45 сек)</div><div class="card-sub">Для всей керамики</div></div></div>
+          <ol style="color:var(--muted);font-size:0.9rem;padding-left:18px;margin:4px 0">
+            <li>Поставь <b>Ямный обжиг</b>.</li>
+            <li><b>ПКМ</b> любой сырой формой.</li>
+            <li><b>ПКМ</b> дровами или углём.</li>
+            <li>Подожги <b>огнивом или факелом</b> → через 45 сек забери готовую.</li>
+          </ol>
+        </div>
+        <div class="card clickable" data-detail="step_flint">
+          <div class="card-head">${imgTag("flint_knife")}<div><div class="card-title">Откалывание кремня (5×5)</div><div class="card-sub">Shift+ПКМ кремнем по камню</div></div></div>
+          <p>Срежь лишние клетки по образцу → получишь заготовку ножа, топора или копья. Соедини с палкой на верстаке.</p>
+          <div class="click-hint">Открыть подробнее →</div>
+        </div>
+      </div>`;
+  }
+
+  function pageMetal() {
+    return `
+      ${hero("Металлургия, вся отливка и ковка", "Полный цикл без дробилки и корыта: 45 кусочков = 1 слиток (стак 90), изложницы 2×2 и все 9 литейных форм.")}
+      <h2 class="sec-title">Шкала цветового накала металла</h2>
+      <div class="heat-bar">
+        <div class="heat-seg" style="background:#2b2726">Остывший<br>&lt;350°C</div>
+        <div class="heat-seg" style="background:#6d1616">Вишнёвый<br>350–550°C</div>
+        <div class="heat-seg" style="background:#b02418">Красный<br>550–750°C</div>
+        <div class="heat-seg" style="background:#e06e1f">Оранжевый<br>750–950°C</div>
+        <div class="heat-seg" style="background:#e8bf2f;color:#1b140d;text-shadow:none">Жёлтый<br>950–1150°C</div>
+        <div class="heat-seg" style="background:#f5f2e6;color:#1b140d;text-shadow:none">Белый<br>1150°C+</div>
+      </div>
+      <h2 class="sec-title">Все 9 литейных форм</h2>
+      <div class="grid-3">
+        ${[
+          ["mold_pickaxe","Кирка","1 слиток (45 ед.)","Навершие кирки + палка"],
+          ["mold_axe","Топор","1 слиток (45 ед.)","Обух топора + палка"],
+          ["mold_shovel","Лопата","1 слиток (45 ед.)","Полотно лопаты + палка"],
+          ["mold_hoe","Мотыга","1 слиток (45 ед.)","Лезвие мотыги + палка"],
+          ["mold_sword","Фалькс (меч)","1 слиток (45 ед.)","Клинок фалькса + палка"],
+          ["mold_hammer","Кузнечный молот","1 слиток (45 ед.)","Готовый кузнечный молот"],
+          ["mold_prospick","Гео-молот","1 слиток (45 ед.)","Готовый геологический молот"],
+          ["mold_plate","Пластина брони","1 слиток (45 ед.)","Заготовка для лат"],
+          ["mold_anvil","Наковальня","9 слитков (405 ед.)","Поэтапная заливка из тигля"],
+        ].map(([id, n, cost, out]) => `
+          <div class="card clickable" data-open-item="${id}">
+            <div class="card-head">${imgTag(id)}<div><div class="card-title">${n}</div><div class="card-sub">${cost}</div></div></div>
+            <p>${out}</p>
+            <div class="click-hint">Открыть подробнее →</div>
+          </div>`).join("")}
+      </div>
+      <img src="img/showcase_tools.png" alt="Инструменты" class="showcase-img" />
+      <img src="img/showcase_mats.png" alt="Материалы" class="showcase-img" />`;
+  }
+
+  function pageWine() {
+    const row = (inSlot, stationId, stationLabel, outId, outAmt, meta) => `
+      <div class="wine-row">
+        ${slotHtml(inSlot)}
+        <span class="arrow">➜</span>
+        <div class="wine-station clickable" data-open-item="${stationId}">${imgTag(stationId)}<span>${stationLabel}</span></div>
+        <span class="arrow">➜</span>
+        ${slotHtml({ id: outId, label: itemName(outId) }, true, outAmt)}
+        <div class="w-meta">${meta}</div>
+      </div>`;
+    return `
+      ${hero("Виноделие, дистилляция и Аква Вита", "Точные рецепты каждого напитка: что класть, в какую станцию, сколько ждать и зачем нужна двойная перегонка.")}
+
+      <h2 class="sec-title">Шаг 1 — Отжим сока (Фруктовый пресс)</h2>
+      <p style="color:var(--muted);font-size:0.9rem;margin-top:0">Возьми сырьё в руку и нажми <b>ПКМ</b> по поставленному <b>Фруктовому прессу</b>. Свежий сок быстро портится, поэтому его сразу отправляют в бочку.</p>
+      ${row({ mat: "APPLE", label: "Яблоко" }, "block_fruit_press", "Фруктовый пресс", "apple_juice", 2, "Мгновенно · 1 → 2 сока")}
+      ${row({ mat: "SWEET_BERRIES", label: "Ягоды" }, "block_fruit_press", "Фруктовый пресс", "cranberry_juice", 2, "Мгновенно · 1 → 2 сока")}
+      ${row({ mat: "HONEY_BOTTLE", label: "Мёд" }, "block_fruit_press", "Фруктовый пресс", "honey_wort", 2, "Мгновенно · 1 → 2 сусла")}
+
+      <h2 class="sec-title">Шаг 2 — Брожение (Винная бочка, пропорция 1:1)</h2>
+      <p style="color:var(--muted);font-size:0.9rem;margin-top:0">Нажми <b>ПКМ</b> соком, суслом или мукой по <b>Винной бочке</b>. Она запечатается — когда время выйдет, нажми ПКМ снова, чтобы забрать готовый напиток.</p>
+      ${row({ id: "apple_juice", label: "Яблочный сок" }, "block_ferment_barrel", "Винная бочка", "apple_cider", 1, "45 сек · опьянение +15%")}
+      ${row({ id: "cranberry_juice", label: "Ягодный сок" }, "block_ferment_barrel", "Винная бочка", "blueberry_wine", 1, "45 сек · опьянение +15%")}
+      ${row({ id: "honey_wort", label: "Медовое сусло" }, "block_ferment_barrel", "Винная бочка", "honey_mead", 1, "60 сек · опьянение +15%")}
+      ${row({ id: "flour", label: "Пшеничная мука" }, "block_ferment_barrel", "Винная бочка", "ale_mug", 1, "60 сек · опьянение +15%")}
+
+      <h2 class="sec-title">Шаг 3 — Первая перегонка (Перегонный куб, 2 → 1)</h2>
+      <p style="color:var(--muted);font-size:0.9rem;margin-top:0">Возьми <b>минимум 2 одинаковых напитка</b> в руку и нажми <b>ПКМ</b> по <b>Перегонному кубу</b>. Крепкие напитки <b>никогда не портятся</b>.</p>
+      ${row({ id: "apple_cider", label: "Яблочный сидр" }, "block_alchemy_distiller", "Перегонный куб (×2)", "apple_brandy", 1, "2 сидра → 1 бренди · +35%")}
+      ${row({ id: "blueberry_wine", label: "Ягодное вино" }, "block_alchemy_distiller", "Перегонный куб (×2)", "fruit_brandy", 1, "2 вина → 1 бренди · +35%")}
+      ${row({ id: "honey_mead", label: "Медовуха" }, "block_alchemy_distiller", "Перегонный куб (×2)", "honey_brandy", 1, "2 медовухи → 1 бренди · +35%")}
+      ${row({ id: "ale_mug", label: "Кружка эля" }, "block_alchemy_distiller", "Перегонный куб (×2)", "grain_spirit", 1, "2 эля → 1 спирт · +40%")}
+
+      <h2 class="sec-title">Шаг 4 — Двойная перегонка в Аква Виту (2 → 1)</h2>
+      <p style="color:var(--muted);font-size:0.9rem;margin-top:0">Залей <b>2 бутылки любого бренди или хлебного спирта</b> в <b>Перегонный куб</b>. Получишь чистый спирт — <b>Аква Виту</b>.</p>
+      ${row({ id: "apple_brandy", label: "Любой бренди / спирт" }, "block_alchemy_distiller", "Перегонный куб (×2)", "aqua_vitae", 1, "2 бренди → 1 Аква Вита · +55%")}
+
+      <h2 class="sec-title">Шаг 5 — Спиртовая повязка (лучшее лечение)</h2>
+      <div class="recipes-grid">
+        ${recipeByOut("alcohol_bandage")}
+        ${recipeByOut("block_ferment_barrel")}
+        ${recipeByOut("block_fruit_press")}
+        ${recipeByOut("block_alchemy_distiller")}
+      </div>
+
+      <div class="intox-box">
+        <h3 class="sub-title" style="margin-top:0">Симулятор опьянения</h3>
+        <input id="intoxSlider" type="range" min="0" max="100" value="25" />
+        <div id="intoxStatus" style="margin-top:8px;font-size:0.92rem"></div>
+      </div>`;
+  }
+
+  function pageHomestead() {
+    const cards = [
+      ["block_cheese_press","Сырный пресс","Молоко → творог ×2 → сырное колесо → выдержанный сыр."],
+      ["block_loom_frame","Ткацкий станок","Пшеница или волокно → льняная нить ×2 → льняная ткань."],
+      ["block_display_case","Витрина","ПКМ любым предметом — ставит его красиво на пьедестал."],
+      ["block_cellar_icebox","Ледник-погреб","Заправь льдом — сохранность продуктов ×12 на час."],
+      ["block_well_pulley","Колодец с воротом","ПКМ ведром — ведро воды. Без ведра — глина."],
+      ["meat_pie","Выпечка и свечи","Тесто → лепёшка, мясной и ягодный пирог, солонина, копчёная рыба, свеча."],
+    ];
+    return `
+      ${hero("Усадьба, сыры, ткачество и уют", "Нажми на любую станцию, чтобы открыть её рецепт и подробное описание.")}
+      <div class="grid-3">${cards.map(([id, t, d]) => `
+        <div class="card clickable" data-open-item="${id}">
+          <div class="card-head">${imgTag(id)}<div><div class="card-title">${t}</div></div></div>
+          <p>${d}</p><div class="click-hint">Открыть рецепт и инфо →</div>
+        </div>`).join("")}</div>`;
+  }
+
+  function pageIndustry() {
+    const cards = [
+      ["block_bloomery","Сыродутный горн","Железная руда или кусочки + уголь → крица железа ×2 → проковать молотом."],
+      ["block_cementation_furnace","Печь цементации","Железо или крица + уголь → цементированная сталь ×2 → стальной слиток."],
+      ["block_coal_coke_oven","Коксовая печь","Уголь → каменноугольный кокс ×2 (топливо ×1.6)."],
+      ["block_glass_furnace","Стекловарня","Песок или кварц → капля стекла ×2 → чистая линза."],
+      ["block_resin_collector","Смолосборник","Каждые 45 сек даёт смолу ×2 для смоления и жидкого огня."],
+      ["blasting_bomb","Бомба, труба, колокол","Шахтная бомба вскрывает породу, труба считает руду, колокол ободряет союзников."],
+    ];
+    return `
+      ${hero("Индустрия, сталь и стекло", "Нажми на любую постройку или предмет, чтобы увидеть крафт и назначение.")}
+      <div class="grid-3">${cards.map(([id, t, d]) => `
+        <div class="card clickable" data-open-item="${id}">
+          <div class="card-head">${imgTag(id)}<div><div class="card-title">${t}</div></div></div>
+          <p>${d}</p><div class="click-hint">Открыть рецепт и инфо →</div>
+        </div>`).join("")}</div>
+      <img src="img/showcase_wave2.png" alt="Станции индустрии" class="showcase-img" />`;
+  }
+
+  function pageMech() {
+    return `
+      ${hero("Механика и автоматизация", "Настоящая передача вращения от водяного или ветряного колеса до жерновов и механического молота.")}
+      <div class="flow">
+        <div class="flow-node clickable" data-open-item="block_water_wheel">${imgTag("temporal_gear")}<b>Водяное / ветряное колесо</b><small>Вода рядом или высота от 64<br>+ до 5 парусов</small></div>
+        <span class="arrow">➜</span>
+        <div class="flow-node clickable" data-open-item="block_wooden_axle"><b>Валы и редуктор</b><small>Передача до 12 блоков</small></div>
+        <span class="arrow">➜</span>
+        <div class="flow-node clickable" data-open-item="block_clutch"><b>Сцепление</b><small>ПКМ — вкл/выкл линию</small></div>
+        <span class="arrow">➜</span>
+        <div class="flow-node clickable" data-open-item="block_quern"><b>Жернова и молот</b><small>Авто-помол и ковка</small></div>
+      </div>
+      <div class="recipes-grid">${recipeByOut("block_quern_hopper")}${recipeByOut("block_weather_station")}</div>`;
+  }
+
+  function pageWorld() {
+    const cards = [
+      ["block_jonas_beacon","Маяк Джонаса","Заряжается темпоральной шестернёй или конденсатором — безопасная зона (R=24)."],
+      ["block_rift_sensor","Датчик разломов","Показывает активность темпорального шторма и стабильность пространства."],
+      ["block_guild_banner","Стяг гильдии","Создаёт союзную ауру регенерации (R=16)."],
+      ["block_camp_tent","Походный тент","Ставит походную точку возрождения и восстанавливает здоровье."],
+      ["block_fish_trap","Рыболовная верша","Ловит треску, лосося и с шансом 15% — ржавую шестерню."],
+      ["block_scarecrow","Пугало","Отпугивает монстров от грядок в радиусе 14 блоков."],
+    ];
+    return `
+      ${hero("Темпоральный мир, экология и гильдии", "Нажми на любой блок для полного описания и рецепта.")}
+      <div class="grid-3">${cards.map(([id, t, d]) => `
+        <div class="card clickable" data-open-item="${id}">
+          <div class="card-head">${imgTag(id)}<div><div class="card-title">${t}</div></div></div>
+          <p>${d}</p><div class="click-hint">Открыть рецепт и инфо →</div>
+        </div>`).join("")}</div>`;
+  }
+
+  function pageRecipes() {
+    const q = (document.getElementById("globalSearch")?.value || "").trim().toLowerCase();
+    const list = DATA.recipes.filter(r => {
+      if (recipeFilter !== "all" && r.type !== recipeFilter) return false;
+      if (!q) return true;
+      return r.out.toLowerCase().includes(q) || itemName(r.out).toLowerCase().includes(q);
+    });
+    return `
+      ${hero("Все крафты и обжиг", "Точные сетки 3×3 прямо из кода плагина. Нажми на любой рецепт, чтобы открыть полную карточку предмета.")}
+      <div class="filter-bar">
+        ${[["all","Все"],["shaped","3×3 верстак"],["shapeless","Без формы"],["fire","Обжиг / Печь"]].map(([k,l]) =>
+          `<button class="filter-btn ${recipeFilter===k?"active":""}" data-rf="${k}">${l}</button>`).join("")}
+      </div>
+      <div style="font-size:0.84rem;color:var(--dim);margin-bottom:10px">Показано: <b>${list.length}</b> из ${DATA.recipes.length}</div>
+      <div class="recipes-grid">${list.map(renderRecipeCard).join("")}</div>`;
+  }
+
+  function pageGallery() {
+    return `
+      ${hero("Галерея моделей и команды", "Витрины всех моделей и полный список команд для игроков и администраторов.")}
+      <img src="img/showcase_tools.png" alt="Инструменты" class="showcase-img" />
+      <img src="img/showcase_firepit.png" alt="Костёр и факелы" class="showcase-img" />
+      <img src="img/showcase_wave2.png" alt="Станции Волны 2" class="showcase-img" />
+      <h2 class="sec-title">Команды сервера</h2>
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title" style="margin-bottom:6px">Для игроков</div>
+          <ul>
+            <li><code>/mc h</code> — открыть игровой справочник</li>
+            <li><code>/class</code> — выбор класса и прогресс</li>
+            <li><code>/mc season</code> — текущий сезон и погода</li>
+            <li><code>/stall</code>, <code>/quest</code>, <code>/bill</code> — торговля и векселя</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="card-title" style="margin-bottom:6px">Для администраторов</div>
+          <ul>
+            <li><code>/mc give &lt;ник&gt; &lt;предмет&gt; [кол-во]</code> — выдать предмет</li>
+            <li><code>/mc kit &lt;ник&gt; &lt;набор&gt;</code> — выдать комплект</li>
+            <li><code>/mc storm start|stop</code> — темпоральный шторм</li>
+            <li><code>/mc ruin</code> — заспавнить древние руины</li>
+            <li><code>/mc reload</code> — перезагрузить настройки</li>
+          </ul>
+        </div>
+      </div>`;
+  }
+
+  // ---- Modal opener ----
+  function openDetailModal(key) {
+    const info = DETAILS[key];
+    if (!info) return;
+    const recHtml = (info.recipes || []).map(recipeByOut).filter(Boolean).join("");
+    document.getElementById("modalBody").innerHTML = `
+      <div class="modal-head">
+        ${imgTag(info.img)}
+        <div><h2>${info.title}</h2><div class="modal-sub">${info.sub || ""}</div></div>
+      </div>
+      <p style="color:var(--text);font-size:0.96rem;margin:0">${info.text}</p>
+      ${info.bullets ? `<div class="modal-section"><h4>Подробная инструкция</h4><ul>${info.bullets.map(b => `<li>${b}</li>`).join("")}</ul></div>` : ""}
+      ${info.tip ? `<div class="modal-section"><p style="color:#f6d598"><b>Совет:</b> ${info.tip}</p></div>` : ""}
+      ${recHtml ? `<div class="modal-section"><h4>Крафты</h4><div class="recipes-grid" style="grid-template-columns:1fr">${recHtml}</div></div>` : ""}
+    `;
+    showModal();
+  }
+
+  function openItemModal(itemId) {
+    const meta = ITEMS[itemId];
+    const name = (meta && meta.name) || itemId;
+    const matchingRecipes = DATA.recipes.filter(r => r.out === itemId);
+    const usedIn = DATA.recipes.filter(r =>
+      (r.grid && r.grid.some(c => c && c.id === itemId)) ||
+      (r.ings && r.ings.some(c => c && c.id === itemId)) ||
+      (r.in && r.in.id === itemId)
+    ).slice(0, 6);
+    const clay = DATA.clayPatterns.find(p => p.out === itemId);
+
+    document.getElementById("modalBody").innerHTML = `
+      <div class="modal-head">
+        ${imgTag(itemId, meta ? meta.mat : null)}
+        <div><h2>${name}</h2><div class="modal-sub">${meta && meta.isBlock ? "Ремесленная постройка" : "Предмет"}</div></div>
+      </div>
+      ${matchingRecipes.length ? `<div class="modal-section"><h4>Как сделать / получить</h4><div class="recipes-grid" style="grid-template-columns:1fr">${matchingRecipes.map(renderRecipeCard).join("")}</div></div>`
+        : `<div class="modal-section"><h4>Как получить</h4><p>Добывается в мире, изготавливается на соответствующей станции или получается через лепку/отливку/перегонку.</p></div>`}
+      ${clay ? `<div class="modal-section"><h4>Лепка из глины</h4><p>Строится в <b>${clay.layers.length} слоёв</b> (8×8). Перейди в раздел «4. Камень и лепка из глины», чтобы покрутить все слои.</p></div>` : ""}
+      ${usedIn.length ? `<div class="modal-section"><h4>Где используется</h4><div class="recipes-grid" style="grid-template-columns:1fr">${usedIn.map(renderRecipeCard).join("")}</div></div>` : ""}
+    `;
+    showModal();
+  }
+
+  function showModal() {
+    const m = document.getElementById("detailModal");
+    m.classList.remove("hidden");
+    m.setAttribute("aria-hidden", "false");
+    bindModalLinks();
+  }
+
+  function closeModal() {
+    const m = document.getElementById("detailModal");
+    m.classList.add("hidden");
+    m.setAttribute("aria-hidden", "true");
+  }
+
+  function bindModalLinks() {
+    document.querySelectorAll("#modalBody [data-open-item]").forEach(el => {
+      el.onclick = (e) => { e.stopPropagation(); openItemModal(el.dataset.openItem); };
+    });
+  }
+
+  function renderNav() {
+    document.getElementById("navList").innerHTML = NAV.map(n => `
+      <button class="nav-btn ${activePage === n.id ? "active" : ""}" data-page="${n.id}">
+        ${imgTag(n.icon)}<span>${n.label}</span>
+      </button>`).join("");
+    document.querySelectorAll(".nav-btn").forEach(b => {
+      b.onclick = () => {
+        activePage = b.dataset.page;
+        stopClayAnim();
+        render();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      };
+    });
+  }
+
+  function stopClayAnim() {
+    if (clayAnimTimer) { clearInterval(clayAnimTimer); clayAnimTimer = null; }
+  }
+
+  function bindDynamic() {
+    document.querySelectorAll("[data-detail]").forEach(el => {
+      el.onclick = () => openDetailModal(el.dataset.detail);
+    });
+    document.querySelectorAll("#contentRoot [data-open-item]").forEach(el => {
+      el.onclick = (e) => { e.stopPropagation(); openItemModal(el.dataset.openItem); };
+    });
+    document.querySelectorAll("[data-clay-idx]").forEach(btn => {
+      btn.onclick = () => {
+        selectedClayIdx = Number(btn.dataset.clayIdx);
+        selectedClayLayer = 0;
+        stopClayAnim();
+        const m = document.getElementById("clayMount");
+        if (m) { m.innerHTML = renderClayViewer(); bindDynamic(); }
+      };
+    });
+    document.querySelectorAll("[data-layer]").forEach(btn => {
+      btn.onclick = () => {
+        selectedClayLayer = Number(btn.dataset.layer);
+        stopClayAnim();
+        const m = document.getElementById("clayMount");
+        if (m) { m.innerHTML = renderClayViewer(); bindDynamic(); }
+      };
+    });
+    const playBtn = document.getElementById("clayPlayBtn");
+    if (playBtn) {
+      playBtn.onclick = () => {
+        if (clayAnimTimer) { stopClayAnim(); playBtn.textContent = "▶ Собрать"; return; }
+        const cur = DATA.clayPatterns[selectedClayIdx];
+        playBtn.textContent = "⏸ Стоп";
+        clayAnimTimer = setInterval(() => {
+          selectedClayLayer = (selectedClayLayer + 1) % cur.layers.length;
+          const m = document.getElementById("clayMount");
+          if (m) { m.innerHTML = renderClayViewer(); bindDynamic(); const pb = document.getElementById("clayPlayBtn"); if (pb) pb.textContent = "⏸ Стоп"; }
+        }, 900);
+      };
+    }
+    const rotL = document.getElementById("clayRotL");
+    const rotR = document.getElementById("clayRotR");
+    if (rotL) rotL.onclick = () => { clayYaw -= 0.4; drawClayIso(); };
+    if (rotR) rotR.onclick = () => { clayYaw += 0.4; drawClayIso(); };
+    const canvas = document.getElementById("clayCanvas");
+    if (canvas) {
+      let dragging = false, lastX = 0;
+      canvas.onpointerdown = e => { dragging = true; lastX = e.clientX; canvas.setPointerCapture(e.pointerId); };
+      canvas.onpointermove = e => { if (!dragging) return; clayYaw += (e.clientX - lastX) * 0.01; lastX = e.clientX; drawClayIso(); };
+      canvas.onpointerup = () => { dragging = false; };
+      drawClayIso();
+    }
+    document.querySelectorAll("[data-rf]").forEach(btn => {
+      btn.onclick = () => { recipeFilter = btn.dataset.rf; render(); };
+    });
+    const slider = document.getElementById("intoxSlider");
+    const status = document.getElementById("intoxStatus");
+    if (slider && status) {
+      const upd = () => {
+        const v = Number(slider.value);
+        let msg = "<span style='color:#7ec868'>Трезвый — ковка и работа на 100%.</span>";
+        if (v >= 85) msg = "<span style='color:#d9624c'><b>Критическое опьянение (" + v + "%)</b> — руки дрожат, точная ковка заблокирована!</span>";
+        else if (v >= 60) msg = "<span style='color:#e09a44'><b>Сильное опьянение (" + v + "%)</b> — тошнота и покачивание камеры, ковка затруднена.</span>";
+        else if (v >= 15) msg = "<span style='color:#f6d598'>Лёгкое опьянение (" + v + "%) — тепло, бодрость и регенерация.</span>";
+        status.innerHTML = msg;
+      };
+      slider.oninput = upd;
+      upd();
+    }
+  }
+
+  function render() {
+    renderNav();
+    const map = {
+      start: pageStart, tools: pageTools, firepit: pageFirepit, clay: pageClay,
+      metal: pageMetal, wine: pageWine, homestead: pageHomestead, industry: pageIndustry,
+      mech: pageMech, world: pageWorld, recipes: pageRecipes, gallery: pageGallery,
+    };
+    document.getElementById("contentRoot").innerHTML = (map[activePage] || pageStart)();
+    bindDynamic();
+  }
+
+  document.getElementById("modalClose").onclick = closeModal;
+  document.getElementById("modalBackdrop").onclick = closeModal;
+  document.addEventListener("keydown", e => { if (e.key === "Escape") closeModal(); });
+
+  const search = document.getElementById("globalSearch");
+  search.addEventListener("input", () => {
+    if (search.value.trim().length > 0 && activePage !== "recipes") activePage = "recipes";
+    render();
+  });
+
+  render();
+})();
