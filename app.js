@@ -155,8 +155,10 @@
 
   function imgTag(id, matFallback = null) {
     if (id && HAS_IMG.has(id)) return `<img src="img/${id}.png" alt="${itemName(id)}" />`;
-    if (matFallback) return `<img src="img/mc_${matFallback}.png" alt="${VANILLA_NAME[matFallback] || matFallback}" />`;
-    return `<img src="img/mc_STONE.png" alt="?" />`;
+    const metaMat = id && ITEMS[id] ? ITEMS[id].mat : null;
+    const mat = matFallback || metaMat;
+    if (mat) return `<img src="img/mc_${mat}.png" alt="${VANILLA_NAME[mat] || mat}" />`;
+    return `<img src="img/mc_SUGAR.png" alt="${itemName(id)}" />`;
   }
 
   function slotHtml(entry, isOut = false, amt = 1) {
@@ -167,8 +169,9 @@
       const label = entry.label || itemName(entry.id);
       return `<div class="${cls}" title="${label}" data-open-item="${entry.id}"><img src="img/${entry.id}.png" alt="${label}" />${qty}</div>`;
     }
-    const mat = entry.mat || "STONE";
-    const label = entry.label || VANILLA_NAME[mat] || mat;
+    const metaMat = entry.id && ITEMS[entry.id] ? ITEMS[entry.id].mat : null;
+    const mat = entry.mat || metaMat || "SUGAR";
+    const label = entry.label || (entry.id && ITEMS[entry.id] ? ITEMS[entry.id].name : null) || VANILLA_NAME[mat] || mat;
     return `<div class="${cls}" title="${label}"><img src="img/mc_${mat}.png" alt="${label}" />${qty}</div>`;
   }
 
@@ -503,7 +506,14 @@
 
   function pageMetal() {
     return `
-      ${hero("Металлургия, вся отливка и ковка", "Полный цикл без дробилки и корыта: 45 кусочков = 1 слиток (стак 90), изложницы 2×2 и все 9 литейных форм.")}
+      ${hero("Металлургия, вся отливка и ковка", "Большой блок тигеля убран — плавь в маленьком глиняном тигле на костре и разливай вручную клещами (дерев. / медн. / железн.).")}
+      <h2 class="sec-title">3 вида клещей для тигеля (разная прочность)</h2>
+      <p style="color:var(--muted);font-size:0.9rem;margin-top:0">Чтобы не ждать железа, первые заливки делай <b>деревянными клещами</b>, затем переходи на <b>медные</b> и <b>железные</b>. Каждый разлив или снятие горячего тигеля (≥250°C) тратит 1 ед. прочности.</p>
+      <div class="recipes-grid">
+        ${recipeByOut("wooden_tongs")}
+        ${recipeByOut("copper_tongs")}
+        ${recipeByOut("smith_tongs")}
+      </div>
       <h2 class="sec-title">Шкала цветового накала металла</h2>
       <div class="heat-bar">
         <div class="heat-seg" style="background:#2b2726">Остывший<br>&lt;350°C</div>
@@ -535,7 +545,7 @@
       ${showcaseGrid("Инструменты, оружие и ковка", [
         "flint_knife","copper_axe","copper_pickaxe","copper_sword",
         "bronze_shovel","bronze_sword","bronze_pickaxe","bronze_axe",
-        "steel_pickaxe","steel_sword","steel_axe","smith_hammer","smith_tongs","prospecting_pick"
+        "steel_pickaxe","steel_sword","steel_axe","smith_hammer","wooden_tongs","copper_tongs","smith_tongs","prospecting_pick"
       ])}
       ${showcaseGrid("Слитки, руда и кусочки", [
         "copper_ingot","tin_ingot","bronze_ingot","steel_ingot","raw_tin",
