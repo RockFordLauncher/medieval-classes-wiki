@@ -1254,6 +1254,12 @@ window.VS_DATA = {
    "mat": "BARREL",
    "isBlock": true
   },
+  "block_locked_chest": {
+   "id": "block_locked_chest",
+   "name": "Сундук на замке",
+   "mat": "CHEST",
+   "isBlock": true
+  },
   "raw_mold_pickaxe": {
    "id": "raw_mold_pickaxe",
    "name": "Сырая форма кирки",
@@ -3126,6 +3132,38 @@ window.VS_DATA = {
    },
    "out": "smoked_fish",
    "amt": 1
+  },
+  {
+   "key": "recipe_block_locked_chest",
+   "type": "shaped",
+   "out": "block_locked_chest",
+   "amt": 1,
+   "grid": [
+    null,
+    {
+     "mat": "IRON_INGOT",
+     "label": "Железн. слиток"
+    },
+    null,
+    {
+     "mat": "COPPER_INGOT",
+     "label": "Медный слиток"
+    },
+    {
+     "mat": "CHEST",
+     "label": "Сундук"
+    },
+    {
+     "mat": "COPPER_INGOT",
+     "label": "Медный слиток"
+    },
+    null,
+    {
+     "mat": "IRON_INGOT",
+     "label": "Железн. слиток"
+    },
+    null
+   ]
   }
  ],
  "clayPatterns": [
@@ -3786,6 +3824,7 @@ window.VS_DATA = {
   "block_ingot_mold",
   "block_ingot_mold_filled",
   "block_jonas_beacon",
+  "block_locked_chest",
   "block_loom_frame",
   "block_merchant_stall",
   "block_mill",
