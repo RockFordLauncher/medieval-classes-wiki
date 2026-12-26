@@ -95,6 +95,61 @@ window.VS_DATA = {
    "name": "Золотая монета",
    "mat": "GOLD_NUGGET"
   },
+  "red_meat_raw": {
+   "id": "red_meat_raw",
+   "name": "Сырое красное мясо",
+   "mat": "BEEF"
+  },
+  "red_meat_cooked": {
+   "id": "red_meat_cooked",
+   "name": "Жареное красное мясо",
+   "mat": "COOKED_BEEF"
+  },
+  "bushmeat_raw": {
+   "id": "bushmeat_raw",
+   "name": "Сырое дикое мясо",
+   "mat": "RABBIT"
+  },
+  "bushmeat_cooked": {
+   "id": "bushmeat_cooked",
+   "name": "Жареное дикое мясо",
+   "mat": "COOKED_RABBIT"
+  },
+  "mutton_raw": {
+   "id": "mutton_raw",
+   "name": "Сырая баранина",
+   "mat": "MUTTON"
+  },
+  "mutton_cooked": {
+   "id": "mutton_cooked",
+   "name": "Жареная баранина",
+   "mat": "COOKED_MUTTON"
+  },
+  "poultry_raw": {
+   "id": "poultry_raw",
+   "name": "Сырая птица",
+   "mat": "CHICKEN"
+  },
+  "poultry_cooked": {
+   "id": "poultry_cooked",
+   "name": "Жареная птица",
+   "mat": "COOKED_CHICKEN"
+  },
+  "rabbit_meat_raw": {
+   "id": "rabbit_meat_raw",
+   "name": "Сырая крольчатина",
+   "mat": "RABBIT"
+  },
+  "rabbit_meat_cooked": {
+   "id": "rabbit_meat_cooked",
+   "name": "Жареная крольчатина",
+   "mat": "COOKED_RABBIT"
+  },
+  "animal_fat": {
+   "id": "animal_fat",
+   "name": "Животный жир",
+   "mat": "HONEYCOMB"
+  },
   "ore_nugget_copper": {
    "id": "ore_nugget_copper",
    "name": "Кусочек медной руды",
@@ -3164,6 +3219,56 @@ window.VS_DATA = {
     },
     null
    ]
+  },
+  {
+   "key": "cook_red_meat",
+   "type": "fire",
+   "in": {
+    "id": "red_meat_raw",
+    "label": "Сырое красное мясо"
+   },
+   "out": "red_meat_cooked",
+   "amt": 1
+  },
+  {
+   "key": "cook_bushmeat",
+   "type": "fire",
+   "in": {
+    "id": "bushmeat_raw",
+    "label": "Сырое дикое мясо"
+   },
+   "out": "bushmeat_cooked",
+   "amt": 1
+  },
+  {
+   "key": "cook_mutton",
+   "type": "fire",
+   "in": {
+    "id": "mutton_raw",
+    "label": "Сырая баранина"
+   },
+   "out": "mutton_cooked",
+   "amt": 1
+  },
+  {
+   "key": "cook_poultry",
+   "type": "fire",
+   "in": {
+    "id": "poultry_raw",
+    "label": "Сырая птица"
+   },
+   "out": "poultry_cooked",
+   "amt": 1
+  },
+  {
+   "key": "cook_rabbit_meat",
+   "type": "fire",
+   "in": {
+    "id": "rabbit_meat_raw",
+    "label": "Сырая крольчатина"
+   },
+   "out": "rabbit_meat_cooked",
+   "amt": 1
   }
  ],
  "clayPatterns": [
@@ -3772,6 +3877,7 @@ window.VS_DATA = {
   "ale_mug",
   "amber_chunk",
   "ancient_relic",
+  "animal_fat",
   "antidote_elixir",
   "apple_brandy",
   "apple_cider",
@@ -3858,6 +3964,8 @@ window.VS_DATA = {
   "bronze_pickaxe",
   "bronze_shovel",
   "bronze_sword",
+  "bushmeat_cooked",
+  "bushmeat_raw",
   "candle_wax",
   "charcoal_pile_kit",
   "cheese_wheel",
@@ -3992,6 +4100,8 @@ window.VS_DATA = {
   "mold_sword",
   "mold_sword_filled",
   "mortar_pestle",
+  "mutton_cooked",
+  "mutton_raw",
   "oil_lamp",
   "ore_nugget_copper",
   "ore_nugget_gold",
@@ -3999,9 +4109,13 @@ window.VS_DATA = {
   "ore_nugget_tin",
   "poultice_honey",
   "poultice_horsetail",
+  "poultry_cooked",
+  "poultry_raw",
   "prospecting_pick",
   "quartz_crystal",
   "quicklime",
+  "rabbit_meat_cooked",
+  "rabbit_meat_raw",
   "raw_clay_bowl",
   "raw_clay_brick",
   "raw_clay_pot",
@@ -4018,6 +4132,8 @@ window.VS_DATA = {
   "raw_mold_shovel",
   "raw_mold_sword",
   "raw_tin",
+  "red_meat_cooked",
+  "red_meat_raw",
   "reed_basket",
   "resin",
   "rift_ward",

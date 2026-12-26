@@ -624,7 +624,13 @@
         <div class="card clickable" data-open-item="${id}">
           <div class="card-head">${imgTag(id)}<div><div class="card-title">${t}</div></div></div>
           <p>${d}</p><div class="click-hint">Открыть рецепт и инфо →</div>
-        </div>`).join("")}</div>`;
+        </div>`).join("")}</div>
+      ${showcaseGrid("Виды мяса и животный жир (дикие волки!)", [
+        "red_meat_raw","red_meat_cooked","bushmeat_raw","bushmeat_cooked",
+        "mutton_raw","mutton_cooked","poultry_raw","poultry_cooked",
+        "rabbit_meat_raw","rabbit_meat_cooked","animal_fat"
+      ])}
+      <p style="color:var(--muted);font-size:0.9rem;margin-top:8px"><b>Все волки всегда агрессивны</b> (не приручаются, охотятся стаей). С коров/свиней/коз/лошадей падает <b>красное мясо</b>, с волков/медведей/лис — <b>дикое</b>, с овец — <b>баранина</b>, с кур — <b>птица</b>, с кроликов — <b>крольчатина</b> + <b>животный жир</b> (подходит для свечей!). Сырое мясо рискованно — жарь на костре или в печи.</p>`;
   }
 
   function pageIndustry() {
