@@ -186,7 +186,7 @@
     } else if (r.type === "shapeless") {
       left = `<div class="craft-shapeless">${r.ings.map(c => slotHtml(c)).join("")}</div>`;
     } else {
-      left = `<div class="craft-shapeless">${slotHtml(r.in)}<span class="arrow" style="align-self:center;font-size:1rem">➜</span></div>`;
+      left = `<div class="craft-shapeless">${slotHtml(r.in)}</div>`;
     }
     return `
       <div class="recipe-card clickable" data-open-item="${r.out}">
