@@ -45,7 +45,7 @@
     },
     step_firewood: {
       img: "firewood", title: "Дрова, валка деревьев и поленницы", sub: "Топливо и уголь",
-      text: "Любое бревно перерабатывается в 4 дрова на верстаке, а на колоде для дров — сразу в 6 дров. Дрова можно аккуратно складывать в поленницы до 32 штук.",
+      text: "2 любых одинаковых бревна перерабатываются в 8 дров (1 бревно оставлено ванильным 4 доскам для верстака!), а на колоде для дров 1 бревно даёт сразу 6 дров. Дрова можно аккуратно складывать в поленницы до 32 штук.",
       bullets: [
         "При рубке топором дерево ломается дольше (зависит от качества топора и высоты ствола), но затем падает целиком.",
         "Защита от сноса домов: полная валка срабатывает только если у ствола есть минимум 4 блока листвы.",
@@ -339,7 +339,7 @@
       <div class="steps">
         <div class="step clickable" data-detail="step_class"><div class="step-num">1</div>${imgTag("temporal_gear")}<b>Выбери класс</b><span>Подойди к Старейшине или введи <code>/class</code>. Для ковки бери <b>Кузнеца</b>, для еды и вина — <b>Фермера</b>.</span><div class="click-hint">Открыть подробнее →</div></div>
         <div class="step clickable" data-detail="step_flint"><div class="step-num">2</div>${imgTag("flint_axe")}<b>Сделай кремнёвый топор</b><span>Дерево <b>нельзя ломать рукой</b>! Зажми <b>Shift+ПКМ</b> кремнем по камню, выбей обух и соедини с палкой.</span><div class="click-hint">Открыть подробнее →</div></div>
-        <div class="step clickable" data-detail="step_firewood"><div class="step-num">3</div>${imgTag("firewood")}<b>Наруби дров</b><span>Любое бревно рубится дольше, но <b>дерево падает целиком</b>! Из бревна выходит 4 дрова (на колоде — <b>6</b>).</span><div class="click-hint">Открыть подробнее →</div></div>
+        <div class="step clickable" data-detail="step_firewood"><div class="step-num">3</div>${imgTag("firewood")}<b>Наруби дров</b><span>Любое бревно рубится дольше, но <b>дерево падает целиком</b>! 1 бревно → 4 доски, 2 бревна → 8 дров (колода: 1 → <b>6</b>).</span><div class="click-hint">Открыть подробнее →</div></div>
         <div class="step clickable" data-detail="step_firestarter"><div class="step-num">4</div>${imgTag("firestarter")}<b>Скрафти начальное огниво</b><span>Соедини 2 палки с травой, ниткой или пшеницей. Им разжигаешь костёр, ямный обжиг и факелы.</span><div class="click-hint">Открыть подробнее →</div></div>
         <div class="step clickable" data-detail="step_torch"><div class="step-num">5</div>${imgTag("lit_torch")}<b>Сделай и зажги 1 факел</b><span>Свежий факел <b>не горит</b>. Зажги огнивом или от костра — в руке он даёт живой свет.</span><div class="click-hint">Открыть подробнее →</div></div>
         <div class="step clickable" data-detail="step_firepit"><div class="step-num">6</div>${imgTag("block_firepit_lit")}<b>Поставь костёр</b><span>Скрафти костёр, докинь дрова и разожги огнивом. Сверху ставится тигель или кастрюля.</span><div class="click-hint">Открыть подробнее →</div></div>
