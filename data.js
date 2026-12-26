@@ -2917,41 +2917,6 @@ window.VS_DATA = {
    ]
   },
   {
-   "key": "recipe_block_firepit_exact",
-   "type": "shaped",
-   "out": "block_firepit",
-   "amt": 1,
-   "grid": [
-    null,
-    {
-     "id": "firewood",
-     "label": "Дрова"
-    },
-    null,
-    {
-     "id": "firewood",
-     "label": "Дрова"
-    },
-    null,
-    {
-     "id": "firewood",
-     "label": "Дрова"
-    },
-    {
-     "mat": "COBBLESTONE",
-     "label": "Булыжник"
-    },
-    {
-     "mat": "COBBLESTONE",
-     "label": "Булыжник"
-    },
-    {
-     "mat": "COBBLESTONE",
-     "label": "Булыжник"
-    }
-   ]
-  },
-  {
    "key": "recipe_leather_backpack_exact",
    "type": "shaped",
    "out": "leather_backpack",
@@ -3329,6 +3294,2389 @@ window.VS_DATA = {
     {
      "mat": "COBBLESTONE",
      "label": "Булыжник"
+    }
+   ]
+  },
+  {
+   "key": "recipe_bricks_from_fire_brick",
+   "type": "shaped",
+   "out": "BRICKS",
+   "amt": 1,
+   "grid": [
+    {
+     "id": "fire_brick",
+     "label": "Огнеупорный кирпич"
+    },
+    {
+     "id": "fire_brick",
+     "label": "Огнеупорный кирпич"
+    },
+    null,
+    {
+     "id": "fire_brick",
+     "label": "Огнеупорный кирпич"
+    },
+    {
+     "id": "fire_brick",
+     "label": "Огнеупорный кирпич"
+    },
+    null,
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "key": "recipe_block_blast_furnace",
+   "type": "shaped",
+   "out": "block_blast_furnace",
+   "amt": 1,
+   "grid": [
+    {
+     "mat": "BRICKS",
+     "label": "Кирпич"
+    },
+    {
+     "mat": "BRICKS",
+     "label": "Кирпич"
+    },
+    {
+     "mat": "BRICKS",
+     "label": "Кирпич"
+    },
+    {
+     "mat": "BRICKS",
+     "label": "Кирпич"
+    },
+    {
+     "id": "block_firepit",
+     "label": "Костёр"
+    },
+    {
+     "mat": "BRICKS",
+     "label": "Кирпич"
+    },
+    {
+     "mat": "SMOOTH_STONE",
+     "label": "Гладкий камень"
+    },
+    {
+     "mat": "SMOOTH_STONE",
+     "label": "Гладкий камень"
+    },
+    {
+     "mat": "SMOOTH_STONE",
+     "label": "Гладкий камень"
+    }
+   ]
+  },
+  {
+   "key": "recipe_block_forge_hearth",
+   "type": "shaped",
+   "out": "block_forge_hearth",
+   "amt": 1,
+   "grid": [
+    null,
+    {
+     "mat": "BRICKS",
+     "label": "Кирпич"
+    },
+    null,
+    {
+     "mat": "BRICKS",
+     "label": "Кирпич"
+    },
+    {
+     "id": "block_firepit",
+     "label": "Костёр"
+    },
+    {
+     "mat": "COPPER_INGOT",
+     "label": "Медный слиток"
+    },
+    {
+     "mat": "COBBLESTONE",
+     "label": "Булыжник"
+    },
+    {
+     "mat": "COBBLESTONE",
+     "label": "Булыжник"
+    },
+    {
+     "mat": "COBBLESTONE",
+     "label": "Булыжник"
+    }
+   ]
+  },
+  {
+   "key": "recipe_block_ingot_mold_fired",
+   "type": "shaped",
+   "out": "block_ingot_mold",
+   "amt": 2,
+   "grid": [
+    null,
+    null,
+    null,
+    {
+     "id": "fire_brick",
+     "label": "Огнеупорный кирпич"
+    },
+    null,
+    {
+     "id": "fire_brick",
+     "label": "Огнеупорный кирпич"
+    },
+    {
+     "id": "fire_brick",
+     "label": "Огнеупорный кирпич"
+    },
+    {
+     "id": "fire_brick",
+     "label": "Огнеупорный кирпич"
+    },
+    {
+     "id": "fire_brick",
+     "label": "Огнеупорный кирпич"
+    }
+   ]
+  },
+  {
+   "key": "recipe_flint_knife",
+   "type": "shaped",
+   "out": "flint_knife",
+   "amt": 1,
+   "grid": [
+    {
+     "id": "knapped_knife_blade",
+     "label": "Кремнёвое лезвие ножа"
+    },
+    null,
+    null,
+    {
+     "mat": "STICK",
+     "label": "Палка"
+    },
+    null,
+    null,
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "key": "recipe_flint_axe",
+   "type": "shaped",
+   "out": "flint_axe",
+   "amt": 1,
+   "grid": [
+    {
+     "id": "knapped_axe_head",
+     "label": "Кремнёвый обух топора"
+    },
+    null,
+    null,
+    {
+     "mat": "STICK",
+     "label": "Палка"
+    },
+    null,
+    null,
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "key": "recipe_flint_spear",
+   "type": "shaped",
+   "out": "flint_spear",
+   "amt": 1,
+   "grid": [
+    {
+     "id": "knapped_spear_head",
+     "label": "Кремнёвый наконечник копья"
+    },
+    null,
+    null,
+    {
+     "mat": "STICK",
+     "label": "Палка"
+    },
+    null,
+    null,
+    {
+     "mat": "STICK",
+     "label": "Палка"
+    },
+    null,
+    null
+   ]
+  },
+  {
+   "key": "recipe_blast_furnace_fire_brick",
+   "type": "shaped",
+   "out": "block_blast_furnace",
+   "amt": 1,
+   "grid": [
+    {
+     "id": "fire_brick",
+     "label": "Огнеупорный кирпич"
+    },
+    {
+     "id": "fire_brick",
+     "label": "Огнеупорный кирпич"
+    },
+    {
+     "id": "fire_brick",
+     "label": "Огнеупорный кирпич"
+    },
+    {
+     "id": "fire_brick",
+     "label": "Огнеупорный кирпич"
+    },
+    {
+     "id": "block_firepit",
+     "label": "Костёр"
+    },
+    {
+     "id": "fire_brick",
+     "label": "Огнеупорный кирпич"
+    },
+    {
+     "mat": "SMOOTH_STONE",
+     "label": "Гладкий камень"
+    },
+    {
+     "mat": "SMOOTH_STONE",
+     "label": "Гладкий камень"
+    },
+    {
+     "mat": "SMOOTH_STONE",
+     "label": "Гладкий камень"
+    }
+   ]
+  },
+  {
+   "key": "recipe_forge_hearth_fire_brick",
+   "type": "shaped",
+   "out": "block_forge_hearth",
+   "amt": 1,
+   "grid": [
+    null,
+    {
+     "id": "fire_brick",
+     "label": "Огнеупорный кирпич"
+    },
+    null,
+    {
+     "id": "fire_brick",
+     "label": "Огнеупорный кирпич"
+    },
+    {
+     "id": "block_firepit",
+     "label": "Костёр"
+    },
+    {
+     "mat": "COPPER_INGOT",
+     "label": "Медный слиток"
+    },
+    {
+     "mat": "COBBLESTONE",
+     "label": "Булыжник"
+    },
+    {
+     "mat": "COBBLESTONE",
+     "label": "Булыжник"
+    },
+    {
+     "mat": "COBBLESTONE",
+     "label": "Булыжник"
+    }
+   ]
+  },
+  {
+   "key": "recipe_block_storage_vessel",
+   "type": "shaped",
+   "out": "block_storage_vessel",
+   "amt": 1,
+   "grid": [
+    null,
+    {
+     "id": "fire_brick",
+     "label": "Огнеупорный кирпич"
+    },
+    null,
+    {
+     "id": "fire_brick",
+     "label": "Огнеупорный кирпич"
+    },
+    null,
+    {
+     "id": "fire_brick",
+     "label": "Огнеупорный кирпич"
+    },
+    {
+     "id": "fire_brick",
+     "label": "Огнеупорный кирпич"
+    },
+    {
+     "id": "fire_brick",
+     "label": "Огнеупорный кирпич"
+    },
+    {
+     "id": "fire_brick",
+     "label": "Огнеупорный кирпич"
+    }
+   ]
+  },
+  {
+   "key": "recipe_block_clay_oven",
+   "type": "shaped",
+   "out": "block_clay_oven",
+   "amt": 1,
+   "grid": [
+    {
+     "id": "fire_brick",
+     "label": "Огнеупорный кирпич"
+    },
+    {
+     "id": "fire_brick",
+     "label": "Огнеупорный кирпич"
+    },
+    {
+     "id": "fire_brick",
+     "label": "Огнеупорный кирпич"
+    },
+    {
+     "id": "fire_brick",
+     "label": "Огнеупорный кирпич"
+    },
+    null,
+    {
+     "id": "fire_brick",
+     "label": "Огнеупорный кирпич"
+    },
+    {
+     "mat": "SMOOTH_STONE",
+     "label": "Гладкий камень"
+    },
+    {
+     "mat": "SMOOTH_STONE",
+     "label": "Гладкий камень"
+    },
+    {
+     "mat": "SMOOTH_STONE",
+     "label": "Гладкий камень"
+    }
+   ]
+  },
+  {
+   "key": "recipe_leather_backpack",
+   "type": "shaped",
+   "out": "leather_backpack",
+   "amt": 1,
+   "grid": [
+    {
+     "id": "treated_leather",
+     "label": "Дублёная кожа"
+    },
+    null,
+    {
+     "id": "treated_leather",
+     "label": "Дублёная кожа"
+    },
+    {
+     "id": "treated_leather",
+     "label": "Дублёная кожа"
+    },
+    {
+     "mat": "CHEST",
+     "label": "Сундук"
+    },
+    {
+     "id": "treated_leather",
+     "label": "Дублёная кожа"
+    },
+    {
+     "id": "treated_leather",
+     "label": "Дублёная кожа"
+    },
+    {
+     "id": "treated_leather",
+     "label": "Дублёная кожа"
+    },
+    {
+     "id": "treated_leather",
+     "label": "Дублёная кожа"
+    }
+   ]
+  },
+  {
+   "key": "recipe_block_firepit",
+   "type": "shaped",
+   "out": "block_firepit",
+   "amt": 1,
+   "grid": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    {
+     "mat": "COBBLESTONE",
+     "label": "Булыжник"
+    },
+    {
+     "mat": "COBBLESTONE",
+     "label": "Булыжник"
+    },
+    {
+     "mat": "COBBLESTONE",
+     "label": "Булыжник"
+    }
+   ]
+  },
+  {
+   "key": "recipe_block_cementation",
+   "type": "shaped",
+   "out": "block_cementation_furnace",
+   "amt": 1,
+   "grid": [
+    {
+     "mat": "IRON_INGOT",
+     "label": "Железный слиток"
+    },
+    {
+     "mat": "IRON_INGOT",
+     "label": "Железный слиток"
+    },
+    {
+     "mat": "IRON_INGOT",
+     "label": "Железный слиток"
+    },
+    {
+     "mat": "BRICKS",
+     "label": "Кирпич"
+    },
+    {
+     "id": "block_firepit",
+     "label": "Костёр"
+    },
+    {
+     "mat": "BRICKS",
+     "label": "Кирпич"
+    },
+    {
+     "mat": "SMOOTH_STONE",
+     "label": "Гладкий камень"
+    },
+    {
+     "mat": "SMOOTH_STONE",
+     "label": "Гладкий камень"
+    },
+    {
+     "mat": "SMOOTH_STONE",
+     "label": "Гладкий камень"
+    }
+   ]
+  },
+  {
+   "key": "recipe_block_glass_furnace",
+   "type": "shaped",
+   "out": "block_glass_furnace",
+   "amt": 1,
+   "grid": [
+    {
+     "mat": "GLASS",
+     "label": "Стекло"
+    },
+    {
+     "mat": "GLASS",
+     "label": "Стекло"
+    },
+    {
+     "mat": "GLASS",
+     "label": "Стекло"
+    },
+    {
+     "mat": "GLASS",
+     "label": "Стекло"
+    },
+    {
+     "id": "block_firepit",
+     "label": "Костёр"
+    },
+    {
+     "mat": "GLASS",
+     "label": "Стекло"
+    },
+    {
+     "mat": "BRICKS",
+     "label": "Кирпич"
+    },
+    {
+     "mat": "BRICKS",
+     "label": "Кирпич"
+    },
+    {
+     "mat": "BRICKS",
+     "label": "Кирпич"
+    }
+   ]
+  },
+  {
+   "key": "recipe_block_cellar_icebox",
+   "type": "shaped",
+   "out": "block_cellar_icebox",
+   "amt": 1,
+   "grid": [
+    {
+     "mat": "SPRUCE_PLANKS",
+     "label": "Еловые доски"
+    },
+    {
+     "mat": "ICE",
+     "label": "Лёд"
+    },
+    {
+     "mat": "SPRUCE_PLANKS",
+     "label": "Еловые доски"
+    },
+    {
+     "mat": "SPRUCE_PLANKS",
+     "label": "Еловые доски"
+    },
+    {
+     "id": "block_barrel",
+     "label": "Бочка"
+    },
+    {
+     "mat": "SPRUCE_PLANKS",
+     "label": "Еловые доски"
+    },
+    {
+     "mat": "SPRUCE_PLANKS",
+     "label": "Еловые доски"
+    },
+    {
+     "mat": "ICE",
+     "label": "Лёд"
+    },
+    {
+     "mat": "SPRUCE_PLANKS",
+     "label": "Еловые доски"
+    }
+   ]
+  },
+  {
+   "key": "recipe_block_jonas_beacon",
+   "type": "shaped",
+   "out": "block_jonas_beacon",
+   "amt": 1,
+   "grid": [
+    {
+     "mat": "GLASS",
+     "label": "Стекло"
+    },
+    {
+     "mat": "GLASS",
+     "label": "Стекло"
+    },
+    {
+     "mat": "GLASS",
+     "label": "Стекло"
+    },
+    {
+     "mat": "GLASS",
+     "label": "Стекло"
+    },
+    {
+     "id": "temporal_gear",
+     "label": "Темпоральная шестерня"
+    },
+    {
+     "mat": "GLASS",
+     "label": "Стекло"
+    },
+    {
+     "mat": "IRON_INGOT",
+     "label": "Железный слиток"
+    },
+    {
+     "mat": "IRON_INGOT",
+     "label": "Железный слиток"
+    },
+    {
+     "mat": "IRON_INGOT",
+     "label": "Железный слиток"
+    }
+   ]
+  },
+  {
+   "key": "recipe_block_bellows",
+   "type": "shaped",
+   "out": "block_bellows",
+   "amt": 1,
+   "grid": [
+    {
+     "mat": "OAK_PLANKS",
+     "label": "Дубовые доски"
+    },
+    {
+     "mat": "LEATHER",
+     "label": "Кожа"
+    },
+    {
+     "mat": "OAK_PLANKS",
+     "label": "Дубовые доски"
+    },
+    {
+     "mat": "LEATHER",
+     "label": "Кожа"
+    },
+    null,
+    {
+     "mat": "LEATHER",
+     "label": "Кожа"
+    },
+    {
+     "mat": "OAK_PLANKS",
+     "label": "Дубовые доски"
+    },
+    {
+     "mat": "COPPER_INGOT",
+     "label": "Медный слиток"
+    },
+    {
+     "mat": "OAK_PLANKS",
+     "label": "Дубовые доски"
+    }
+   ]
+  },
+  {
+   "key": "recipe_block_water_wheel",
+   "type": "shaped",
+   "out": "block_water_wheel",
+   "amt": 1,
+   "grid": [
+    null,
+    {
+     "mat": "OAK_PLANKS",
+     "label": "Дубовые доски"
+    },
+    null,
+    {
+     "mat": "OAK_PLANKS",
+     "label": "Дубовые доски"
+    },
+    {
+     "mat": "STICK",
+     "label": "Палка"
+    },
+    {
+     "mat": "OAK_PLANKS",
+     "label": "Дубовые доски"
+    },
+    null,
+    {
+     "mat": "OAK_PLANKS",
+     "label": "Дубовые доски"
+    },
+    null
+   ]
+  },
+  {
+   "key": "recipe_block_wind_wheel",
+   "type": "shaped",
+   "out": "block_wind_wheel",
+   "amt": 1,
+   "grid": [
+    {
+     "mat": "WHITE_WOOL",
+     "label": "Белая шерсть"
+    },
+    {
+     "mat": "OAK_PLANKS",
+     "label": "Дубовые доски"
+    },
+    {
+     "mat": "WHITE_WOOL",
+     "label": "Белая шерсть"
+    },
+    {
+     "mat": "OAK_PLANKS",
+     "label": "Дубовые доски"
+    },
+    {
+     "mat": "STICK",
+     "label": "Палка"
+    },
+    {
+     "mat": "OAK_PLANKS",
+     "label": "Дубовые доски"
+    },
+    {
+     "mat": "WHITE_WOOL",
+     "label": "Белая шерсть"
+    },
+    {
+     "mat": "OAK_PLANKS",
+     "label": "Дубовые доски"
+    },
+    {
+     "mat": "WHITE_WOOL",
+     "label": "Белая шерсть"
+    }
+   ]
+  },
+  {
+   "key": "recipe_block_mill",
+   "type": "shaped",
+   "out": "block_mill",
+   "amt": 1,
+   "grid": [
+    {
+     "mat": "OAK_PLANKS",
+     "label": "Дубовые доски"
+    },
+    {
+     "mat": "OAK_PLANKS",
+     "label": "Дубовые доски"
+    },
+    {
+     "mat": "OAK_PLANKS",
+     "label": "Дубовые доски"
+    },
+    {
+     "mat": "STONE",
+     "label": "Камень"
+    },
+    {
+     "mat": "WHEAT",
+     "label": "Пшеница"
+    },
+    {
+     "mat": "STONE",
+     "label": "Камень"
+    },
+    {
+     "mat": "OAK_PLANKS",
+     "label": "Дубовые доски"
+    },
+    {
+     "mat": "OAK_PLANKS",
+     "label": "Дубовые доски"
+    },
+    {
+     "mat": "OAK_PLANKS",
+     "label": "Дубовые доски"
+    }
+   ]
+  },
+  {
+   "key": "recipe_block_oil_press",
+   "type": "shaped",
+   "out": "block_oil_press",
+   "amt": 1,
+   "grid": [
+    {
+     "mat": "OAK_PLANKS",
+     "label": "Дубовые доски"
+    },
+    null,
+    {
+     "mat": "OAK_PLANKS",
+     "label": "Дубовые доски"
+    },
+    {
+     "mat": "OAK_PLANKS",
+     "label": "Дубовые доски"
+    },
+    {
+     "mat": "STICK",
+     "label": "Палка"
+    },
+    {
+     "mat": "OAK_PLANKS",
+     "label": "Дубовые доски"
+    },
+    {
+     "mat": "COBBLESTONE",
+     "label": "Булыжник"
+    },
+    {
+     "mat": "COBBLESTONE",
+     "label": "Булыжник"
+    },
+    {
+     "mat": "COBBLESTONE",
+     "label": "Булыжник"
+    }
+   ]
+  },
+  {
+   "key": "recipe_block_feed_trough",
+   "type": "shaped",
+   "out": "block_feed_trough",
+   "amt": 1,
+   "grid": [
+    {
+     "mat": "OAK_PLANKS",
+     "label": "Дубовые доски"
+    },
+    null,
+    {
+     "mat": "OAK_PLANKS",
+     "label": "Дубовые доски"
+    },
+    {
+     "mat": "WHEAT",
+     "label": "Пшеница"
+    },
+    {
+     "mat": "HAY_BLOCK",
+     "label": "Сноп сена"
+    },
+    {
+     "mat": "WHEAT",
+     "label": "Пшеница"
+    },
+    {
+     "mat": "OAK_PLANKS",
+     "label": "Дубовые доски"
+    },
+    {
+     "mat": "OAK_PLANKS",
+     "label": "Дубовые доски"
+    },
+    {
+     "mat": "OAK_PLANKS",
+     "label": "Дубовые доски"
+    }
+   ]
+  },
+  {
+   "key": "recipe_block_censer",
+   "type": "shaped",
+   "out": "block_censer",
+   "amt": 1,
+   "grid": [
+    null,
+    {
+     "mat": "COPPER_INGOT",
+     "label": "Медный слиток"
+    },
+    null,
+    {
+     "mat": "COPPER_INGOT",
+     "label": "Медный слиток"
+    },
+    {
+     "mat": "BLAZE_POWDER",
+     "label": "Огненный порошок"
+    },
+    {
+     "mat": "COPPER_INGOT",
+     "label": "Медный слиток"
+    },
+    null,
+    {
+     "mat": "IRON_BARS",
+     "label": "Железные прутья"
+    },
+    null
+   ]
+  },
+  {
+   "key": "recipe_block_merchant_stall",
+   "type": "shaped",
+   "out": "block_merchant_stall",
+   "amt": 1,
+   "grid": [
+    {
+     "mat": "RED_WOOL",
+     "label": "Красная шерсть"
+    },
+    {
+     "mat": "RED_WOOL",
+     "label": "Красная шерсть"
+    },
+    {
+     "mat": "RED_WOOL",
+     "label": "Красная шерсть"
+    },
+    {
+     "mat": "OAK_PLANKS",
+     "label": "Дубовые доски"
+    },
+    null,
+    {
+     "mat": "OAK_PLANKS",
+     "label": "Дубовые доски"
+    },
+    {
+     "mat": "OAK_PLANKS",
+     "label": "Дубовые доски"
+    },
+    {
+     "mat": "CHEST",
+     "label": "Сундук"
+    },
+    {
+     "mat": "OAK_PLANKS",
+     "label": "Дубовые доски"
+    }
+   ]
+  },
+  {
+   "key": "recipe_block_barrel",
+   "type": "shaped",
+   "out": "block_barrel",
+   "amt": 1,
+   "grid": [
+    {
+     "mat": "OAK_PLANKS",
+     "label": "Дубовые доски"
+    },
+    null,
+    {
+     "mat": "OAK_PLANKS",
+     "label": "Дубовые доски"
+    },
+    {
+     "mat": "IRON_INGOT",
+     "label": "Железный слиток"
+    },
+    null,
+    {
+     "mat": "IRON_INGOT",
+     "label": "Железный слиток"
+    },
+    {
+     "mat": "OAK_PLANKS",
+     "label": "Дубовые доски"
+    },
+    {
+     "mat": "OAK_PLANKS",
+     "label": "Дубовые доски"
+    },
+    {
+     "mat": "OAK_PLANKS",
+     "label": "Дубовые доски"
+    }
+   ]
+  },
+  {
+   "key": "recipe_block_compost_bin",
+   "type": "shaped",
+   "out": "block_compost_bin",
+   "amt": 1,
+   "grid": [
+    {
+     "mat": "OAK_PLANKS",
+     "label": "Дубовые доски"
+    },
+    null,
+    {
+     "mat": "OAK_PLANKS",
+     "label": "Дубовые доски"
+    },
+    {
+     "mat": "OAK_PLANKS",
+     "label": "Дубовые доски"
+    },
+    {
+     "mat": "DIRT",
+     "label": "Земля"
+    },
+    {
+     "mat": "OAK_PLANKS",
+     "label": "Дубовые доски"
+    },
+    {
+     "mat": "OAK_PLANKS",
+     "label": "Дубовые доски"
+    },
+    {
+     "mat": "OAK_PLANKS",
+     "label": "Дубовые доски"
+    },
+    {
+     "mat": "OAK_PLANKS",
+     "label": "Дубовые доски"
+    }
+   ]
+  },
+  {
+   "key": "recipe_block_herbal_table",
+   "type": "shaped",
+   "out": "block_herbal_table",
+   "amt": 1,
+   "grid": [
+    null,
+    {
+     "mat": "FERN",
+     "label": "Папоротник"
+    },
+    null,
+    {
+     "mat": "OAK_PLANKS",
+     "label": "Дубовые доски"
+    },
+    {
+     "mat": "OAK_PLANKS",
+     "label": "Дубовые доски"
+    },
+    {
+     "mat": "OAK_PLANKS",
+     "label": "Дубовые доски"
+    },
+    {
+     "mat": "STICK",
+     "label": "Палка"
+    },
+    null,
+    {
+     "mat": "STICK",
+     "label": "Палка"
+    }
+   ]
+  },
+  {
+   "key": "recipe_block_trader_crate",
+   "type": "shaped",
+   "out": "block_trader_crate",
+   "amt": 1,
+   "grid": [
+    {
+     "mat": "GOLD_INGOT",
+     "label": "Золотой слиток"
+    },
+    {
+     "mat": "CHEST",
+     "label": "Сундук"
+    },
+    {
+     "mat": "GOLD_INGOT",
+     "label": "Золотой слиток"
+    },
+    {
+     "mat": "OAK_PLANKS",
+     "label": "Дубовые доски"
+    },
+    {
+     "mat": "OAK_PLANKS",
+     "label": "Дубовые доски"
+    },
+    {
+     "mat": "OAK_PLANKS",
+     "label": "Дубовые доски"
+    },
+    {
+     "mat": "OAK_PLANKS",
+     "label": "Дубовые доски"
+    },
+    {
+     "mat": "OAK_PLANKS",
+     "label": "Дубовые доски"
+    },
+    {
+     "mat": "OAK_PLANKS",
+     "label": "Дубовые доски"
+    }
+   ]
+  },
+  {
+   "key": "recipe_block_weapon_rack",
+   "type": "shaped",
+   "out": "block_weapon_rack",
+   "amt": 1,
+   "grid": [
+    null,
+    {
+     "mat": "STONE",
+     "label": "Камень"
+    },
+    null,
+    {
+     "mat": "IRON_INGOT",
+     "label": "Железный слиток"
+    },
+    {
+     "mat": "FLINT",
+     "label": "Кремень"
+    },
+    {
+     "mat": "IRON_INGOT",
+     "label": "Железный слиток"
+    },
+    {
+     "mat": "OAK_PLANKS",
+     "label": "Дубовые доски"
+    },
+    {
+     "mat": "OAK_PLANKS",
+     "label": "Дубовые доски"
+    },
+    {
+     "mat": "OAK_PLANKS",
+     "label": "Дубовые доски"
+    }
+   ]
+  },
+  {
+   "key": "recipe_block_wooden_axle",
+   "type": "shaped",
+   "out": "block_wooden_axle",
+   "amt": 4,
+   "grid": [
+    {
+     "mat": "STICK",
+     "label": "Палка"
+    },
+    {
+     "mat": "STICK",
+     "label": "Палка"
+    },
+    {
+     "mat": "STICK",
+     "label": "Палка"
+    },
+    {
+     "mat": "OAK_PLANKS",
+     "label": "Дубовые доски"
+    },
+    {
+     "mat": "OAK_PLANKS",
+     "label": "Дубовые доски"
+    },
+    {
+     "mat": "OAK_PLANKS",
+     "label": "Дубовые доски"
+    },
+    {
+     "mat": "STICK",
+     "label": "Палка"
+    },
+    {
+     "mat": "STICK",
+     "label": "Палка"
+    },
+    {
+     "mat": "STICK",
+     "label": "Палка"
+    }
+   ]
+  },
+  {
+   "key": "recipe_block_angled_gear",
+   "type": "shaped",
+   "out": "block_angled_gear",
+   "amt": 1,
+   "grid": [
+    {
+     "mat": "OAK_PLANKS",
+     "label": "Дубовые доски"
+    },
+    null,
+    {
+     "mat": "OAK_PLANKS",
+     "label": "Дубовые доски"
+    },
+    null,
+    {
+     "mat": "COPPER_INGOT",
+     "label": "Медный слиток"
+    },
+    null,
+    {
+     "mat": "OAK_PLANKS",
+     "label": "Дубовые доски"
+    },
+    null,
+    {
+     "mat": "OAK_PLANKS",
+     "label": "Дубовые доски"
+    }
+   ]
+  },
+  {
+   "key": "recipe_block_clutch",
+   "type": "shaped",
+   "out": "block_clutch",
+   "amt": 1,
+   "grid": [
+    null,
+    {
+     "mat": "STICK",
+     "label": "Палка"
+    },
+    null,
+    {
+     "mat": "OAK_PLANKS",
+     "label": "Дубовые доски"
+    },
+    {
+     "mat": "IRON_INGOT",
+     "label": "Железный слиток"
+    },
+    {
+     "mat": "OAK_PLANKS",
+     "label": "Дубовые доски"
+    },
+    {
+     "mat": "OAK_PLANKS",
+     "label": "Дубовые доски"
+    },
+    {
+     "mat": "OAK_PLANKS",
+     "label": "Дубовые доски"
+    },
+    {
+     "mat": "OAK_PLANKS",
+     "label": "Дубовые доски"
+    }
+   ]
+  },
+  {
+   "key": "recipe_block_helve_hammer",
+   "type": "shaped",
+   "out": "block_helve_hammer",
+   "amt": 1,
+   "grid": [
+    {
+     "mat": "IRON_INGOT",
+     "label": "Железный слиток"
+    },
+    {
+     "mat": "IRON_INGOT",
+     "label": "Железный слиток"
+    },
+    {
+     "mat": "IRON_INGOT",
+     "label": "Железный слиток"
+    },
+    {
+     "mat": "OAK_PLANKS",
+     "label": "Дубовые доски"
+    },
+    {
+     "mat": "STICK",
+     "label": "Палка"
+    },
+    {
+     "mat": "OAK_PLANKS",
+     "label": "Дубовые доски"
+    },
+    {
+     "mat": "OAK_PLANKS",
+     "label": "Дубовые доски"
+    },
+    {
+     "mat": "OAK_PLANKS",
+     "label": "Дубовые доски"
+    },
+    {
+     "mat": "OAK_PLANKS",
+     "label": "Дубовые доски"
+    }
+   ]
+  },
+  {
+   "key": "recipe_block_quern",
+   "type": "shaped",
+   "out": "block_quern",
+   "amt": 1,
+   "grid": [
+    null,
+    {
+     "mat": "SMOOTH_STONE",
+     "label": "Гладкий камень"
+    },
+    null,
+    {
+     "mat": "COBBLESTONE",
+     "label": "Булыжник"
+    },
+    {
+     "mat": "COBBLESTONE",
+     "label": "Булыжник"
+    },
+    {
+     "mat": "COBBLESTONE",
+     "label": "Булыжник"
+    },
+    {
+     "mat": "SMOOTH_STONE",
+     "label": "Гладкий камень"
+    },
+    {
+     "mat": "SMOOTH_STONE",
+     "label": "Гладкий камень"
+    },
+    {
+     "mat": "SMOOTH_STONE",
+     "label": "Гладкий камень"
+    }
+   ]
+  },
+  {
+   "key": "recipe_block_wind_vane",
+   "type": "shaped",
+   "out": "block_wind_vane",
+   "amt": 1,
+   "grid": [
+    null,
+    {
+     "mat": "WHITE_WOOL",
+     "label": "Белая шерсть"
+    },
+    null,
+    null,
+    {
+     "mat": "COPPER_INGOT",
+     "label": "Медный слиток"
+    },
+    null,
+    null,
+    {
+     "mat": "STICK",
+     "label": "Палка"
+    },
+    null
+   ]
+  },
+  {
+   "key": "recipe_block_skep",
+   "type": "shaped",
+   "out": "block_skep",
+   "amt": 1,
+   "grid": [
+    {
+     "mat": "WHEAT",
+     "label": "Пшеница"
+    },
+    {
+     "mat": "WHEAT",
+     "label": "Пшеница"
+    },
+    {
+     "mat": "WHEAT",
+     "label": "Пшеница"
+    },
+    {
+     "mat": "WHEAT",
+     "label": "Пшеница"
+    },
+    {
+     "mat": "CLAY_BALL",
+     "label": "Глина"
+    },
+    {
+     "mat": "WHEAT",
+     "label": "Пшеница"
+    },
+    {
+     "mat": "WHEAT",
+     "label": "Пшеница"
+    },
+    {
+     "mat": "WHEAT",
+     "label": "Пшеница"
+    },
+    {
+     "mat": "WHEAT",
+     "label": "Пшеница"
+    }
+   ]
+  },
+  {
+   "key": "recipe_block_support_beam",
+   "type": "shaped",
+   "out": "block_support_beam",
+   "amt": 4,
+   "grid": [
+    {
+     "mat": "OAK_PLANKS",
+     "label": "Дубовые доски"
+    },
+    {
+     "mat": "OAK_PLANKS",
+     "label": "Дубовые доски"
+    },
+    {
+     "mat": "OAK_PLANKS",
+     "label": "Дубовые доски"
+    },
+    null,
+    {
+     "mat": "OAK_PLANKS",
+     "label": "Дубовые доски"
+    },
+    null,
+    null,
+    {
+     "mat": "OAK_PLANKS",
+     "label": "Дубовые доски"
+    },
+    null
+   ]
+  },
+  {
+   "key": "recipe_block_war_banner",
+   "type": "shaped",
+   "out": "block_war_banner",
+   "amt": 1,
+   "grid": [
+    {
+     "mat": "RED_WOOL",
+     "label": "Красная шерсть"
+    },
+    {
+     "mat": "GOLD_INGOT",
+     "label": "Золотой слиток"
+    },
+    {
+     "mat": "RED_WOOL",
+     "label": "Красная шерсть"
+    },
+    {
+     "mat": "RED_WOOL",
+     "label": "Красная шерсть"
+    },
+    {
+     "mat": "STICK",
+     "label": "Палка"
+    },
+    {
+     "mat": "RED_WOOL",
+     "label": "Красная шерсть"
+    },
+    null,
+    {
+     "mat": "STICK",
+     "label": "Палка"
+    },
+    null
+   ]
+  },
+  {
+   "key": "recipe_block_contract_board",
+   "type": "shaped",
+   "out": "block_contract_board",
+   "amt": 1,
+   "grid": [
+    {
+     "mat": "OAK_PLANKS",
+     "label": "Дубовые доски"
+    },
+    {
+     "mat": "OAK_PLANKS",
+     "label": "Дубовые доски"
+    },
+    {
+     "mat": "OAK_PLANKS",
+     "label": "Дубовые доски"
+    },
+    {
+     "mat": "OAK_PLANKS",
+     "label": "Дубовые доски"
+    },
+    {
+     "mat": "PAPER",
+     "label": "Бумага"
+    },
+    {
+     "mat": "OAK_PLANKS",
+     "label": "Дубовые доски"
+    },
+    {
+     "mat": "STICK",
+     "label": "Палка"
+    },
+    null,
+    {
+     "mat": "STICK",
+     "label": "Палка"
+    }
+   ]
+  },
+  {
+   "key": "recipe_block_pit_kiln",
+   "type": "shaped",
+   "out": "block_pit_kiln",
+   "amt": 1,
+   "grid": [
+    {
+     "mat": "WHEAT",
+     "label": "Пшеница"
+    },
+    {
+     "mat": "WHEAT",
+     "label": "Пшеница"
+    },
+    {
+     "mat": "WHEAT",
+     "label": "Пшеница"
+    },
+    {
+     "mat": "STICK",
+     "label": "Палка"
+    },
+    null,
+    {
+     "mat": "STICK",
+     "label": "Палка"
+    },
+    {
+     "mat": "DIRT",
+     "label": "Земля"
+    },
+    {
+     "mat": "DIRT",
+     "label": "Земля"
+    },
+    {
+     "mat": "DIRT",
+     "label": "Земля"
+    }
+   ]
+  },
+  {
+   "key": "recipe_block_firepit_sticks",
+   "type": "shaped",
+   "out": "block_firepit",
+   "amt": 1,
+   "grid": [
+    null,
+    {
+     "mat": "STICK",
+     "label": "Палка"
+    },
+    null,
+    {
+     "mat": "STICK",
+     "label": "Палка"
+    },
+    null,
+    {
+     "mat": "STICK",
+     "label": "Палка"
+    },
+    {
+     "mat": "COBBLESTONE",
+     "label": "Булыжник"
+    },
+    {
+     "mat": "COBBLESTONE",
+     "label": "Булыжник"
+    },
+    {
+     "mat": "COBBLESTONE",
+     "label": "Булыжник"
+    }
+   ]
+  },
+  {
+   "key": "recipe_block_bloomery",
+   "type": "shaped",
+   "out": "block_bloomery",
+   "amt": 1,
+   "grid": [
+    {
+     "mat": "BRICKS",
+     "label": "Кирпич"
+    },
+    {
+     "mat": "BRICKS",
+     "label": "Кирпич"
+    },
+    {
+     "mat": "BRICKS",
+     "label": "Кирпич"
+    },
+    {
+     "mat": "BRICKS",
+     "label": "Кирпич"
+    },
+    null,
+    {
+     "mat": "BRICKS",
+     "label": "Кирпич"
+    },
+    {
+     "mat": "COBBLESTONE",
+     "label": "Булыжник"
+    },
+    {
+     "mat": "COBBLESTONE",
+     "label": "Булыжник"
+    },
+    {
+     "mat": "COBBLESTONE",
+     "label": "Булыжник"
+    }
+   ]
+  },
+  {
+   "key": "recipe_block_coke_oven",
+   "type": "shaped",
+   "out": "block_coal_coke_oven",
+   "amt": 1,
+   "grid": [
+    {
+     "mat": "COBBLESTONE",
+     "label": "Булыжник"
+    },
+    {
+     "mat": "COBBLESTONE",
+     "label": "Булыжник"
+    },
+    {
+     "mat": "COBBLESTONE",
+     "label": "Булыжник"
+    },
+    {
+     "mat": "COBBLESTONE",
+     "label": "Булыжник"
+    },
+    null,
+    {
+     "mat": "COBBLESTONE",
+     "label": "Булыжник"
+    },
+    {
+     "mat": "BRICKS",
+     "label": "Кирпич"
+    },
+    {
+     "mat": "BRICKS",
+     "label": "Кирпич"
+    },
+    {
+     "mat": "BRICKS",
+     "label": "Кирпич"
+    }
+   ]
+  },
+  {
+   "key": "recipe_block_quern_hopper",
+   "type": "shaped",
+   "out": "block_quern_hopper",
+   "amt": 1,
+   "grid": [
+    {
+     "mat": "OAK_PLANKS",
+     "label": "Дубовые доски"
+    },
+    null,
+    {
+     "mat": "OAK_PLANKS",
+     "label": "Дубовые доски"
+    },
+    {
+     "mat": "OAK_PLANKS",
+     "label": "Дубовые доски"
+    },
+    {
+     "mat": "HOPPER",
+     "label": "Воронка"
+    },
+    {
+     "mat": "OAK_PLANKS",
+     "label": "Дубовые доски"
+    },
+    null,
+    {
+     "mat": "OAK_PLANKS",
+     "label": "Дубовые доски"
+    },
+    null
+   ]
+  },
+  {
+   "key": "recipe_block_resin_collector",
+   "type": "shaped",
+   "out": "block_resin_collector",
+   "amt": 1,
+   "grid": [
+    {
+     "mat": "SPRUCE_PLANKS",
+     "label": "Еловые доски"
+    },
+    null,
+    {
+     "mat": "SPRUCE_PLANKS",
+     "label": "Еловые доски"
+    },
+    {
+     "mat": "SPRUCE_PLANKS",
+     "label": "Еловые доски"
+    },
+    {
+     "mat": "BUCKET",
+     "label": "Ведро"
+    },
+    {
+     "mat": "SPRUCE_PLANKS",
+     "label": "Еловые доски"
+    },
+    null,
+    {
+     "mat": "IRON_INGOT",
+     "label": "Железный слиток"
+    },
+    null
+   ]
+  },
+  {
+   "key": "recipe_block_cheese_press",
+   "type": "shaped",
+   "out": "block_cheese_press",
+   "amt": 1,
+   "grid": [
+    {
+     "mat": "OAK_PLANKS",
+     "label": "Дубовые доски"
+    },
+    {
+     "mat": "STICK",
+     "label": "Палка"
+    },
+    {
+     "mat": "OAK_PLANKS",
+     "label": "Дубовые доски"
+    },
+    {
+     "mat": "OAK_PLANKS",
+     "label": "Дубовые доски"
+    },
+    {
+     "mat": "IRON_INGOT",
+     "label": "Железный слиток"
+    },
+    {
+     "mat": "OAK_PLANKS",
+     "label": "Дубовые доски"
+    },
+    {
+     "mat": "OAK_PLANKS",
+     "label": "Дубовые доски"
+    },
+    {
+     "mat": "OAK_PLANKS",
+     "label": "Дубовые доски"
+    },
+    {
+     "mat": "OAK_PLANKS",
+     "label": "Дубовые доски"
+    }
+   ]
+  },
+  {
+   "key": "recipe_block_fruit_press",
+   "type": "shaped",
+   "out": "block_fruit_press",
+   "amt": 1,
+   "grid": [
+    {
+     "mat": "OAK_PLANKS",
+     "label": "Дубовые доски"
+    },
+    {
+     "mat": "IRON_INGOT",
+     "label": "Железный слиток"
+    },
+    {
+     "mat": "OAK_PLANKS",
+     "label": "Дубовые доски"
+    },
+    {
+     "mat": "OAK_PLANKS",
+     "label": "Дубовые доски"
+    },
+    {
+     "mat": "BUCKET",
+     "label": "Ведро"
+    },
+    {
+     "mat": "OAK_PLANKS",
+     "label": "Дубовые доски"
+    },
+    {
+     "mat": "OAK_PLANKS",
+     "label": "Дубовые доски"
+    },
+    {
+     "mat": "OAK_PLANKS",
+     "label": "Дубовые доски"
+    },
+    {
+     "mat": "OAK_PLANKS",
+     "label": "Дубовые доски"
+    }
+   ]
+  },
+  {
+   "key": "recipe_block_loom_frame",
+   "type": "shaped",
+   "out": "block_loom_frame",
+   "amt": 1,
+   "grid": [
+    {
+     "mat": "STRING",
+     "label": "Нитка"
+    },
+    {
+     "mat": "STRING",
+     "label": "Нитка"
+    },
+    {
+     "mat": "STRING",
+     "label": "Нитка"
+    },
+    {
+     "mat": "OAK_PLANKS",
+     "label": "Дубовые доски"
+    },
+    null,
+    {
+     "mat": "OAK_PLANKS",
+     "label": "Дубовые доски"
+    },
+    {
+     "mat": "OAK_PLANKS",
+     "label": "Дубовые доски"
+    },
+    {
+     "mat": "OAK_PLANKS",
+     "label": "Дубовые доски"
+    },
+    {
+     "mat": "OAK_PLANKS",
+     "label": "Дубовые доски"
+    }
+   ]
+  },
+  {
+   "key": "recipe_block_display_case",
+   "type": "shaped",
+   "out": "block_display_case",
+   "amt": 1,
+   "grid": [
+    {
+     "mat": "GLASS",
+     "label": "Стекло"
+    },
+    {
+     "mat": "GLASS",
+     "label": "Стекло"
+    },
+    {
+     "mat": "GLASS",
+     "label": "Стекло"
+    },
+    {
+     "mat": "GLASS",
+     "label": "Стекло"
+    },
+    null,
+    {
+     "mat": "GLASS",
+     "label": "Стекло"
+    },
+    {
+     "mat": "OAK_PLANKS",
+     "label": "Дубовые доски"
+    },
+    {
+     "mat": "OAK_PLANKS",
+     "label": "Дубовые доски"
+    },
+    {
+     "mat": "OAK_PLANKS",
+     "label": "Дубовые доски"
+    }
+   ]
+  },
+  {
+   "key": "recipe_block_well_pulley",
+   "type": "shaped",
+   "out": "block_well_pulley",
+   "amt": 1,
+   "grid": [
+    {
+     "mat": "OAK_PLANKS",
+     "label": "Дубовые доски"
+    },
+    {
+     "mat": "STRING",
+     "label": "Нитка"
+    },
+    {
+     "mat": "OAK_PLANKS",
+     "label": "Дубовые доски"
+    },
+    {
+     "mat": "OAK_PLANKS",
+     "label": "Дубовые доски"
+    },
+    {
+     "mat": "BUCKET",
+     "label": "Ведро"
+    },
+    {
+     "mat": "OAK_PLANKS",
+     "label": "Дубовые доски"
+    },
+    {
+     "mat": "COBBLESTONE",
+     "label": "Булыжник"
+    },
+    {
+     "mat": "COBBLESTONE",
+     "label": "Булыжник"
+    },
+    {
+     "mat": "COBBLESTONE",
+     "label": "Булыжник"
+    }
+   ]
+  },
+  {
+   "key": "recipe_block_weather_station",
+   "type": "shaped",
+   "out": "block_weather_station",
+   "amt": 1,
+   "grid": [
+    null,
+    {
+     "mat": "COPPER_INGOT",
+     "label": "Медный слиток"
+    },
+    null,
+    {
+     "mat": "IRON_INGOT",
+     "label": "Железный слиток"
+    },
+    {
+     "mat": "GLASS",
+     "label": "Стекло"
+    },
+    {
+     "mat": "IRON_INGOT",
+     "label": "Железный слиток"
+    },
+    null,
+    {
+     "mat": "OAK_PLANKS",
+     "label": "Дубовые доски"
+    },
+    null
+   ]
+  },
+  {
+   "key": "recipe_block_camp_tent",
+   "type": "shaped",
+   "out": "block_camp_tent",
+   "amt": 1,
+   "grid": [
+    {
+     "mat": "WHITE_WOOL",
+     "label": "Белая шерсть"
+    },
+    {
+     "mat": "WHITE_WOOL",
+     "label": "Белая шерсть"
+    },
+    {
+     "mat": "WHITE_WOOL",
+     "label": "Белая шерсть"
+    },
+    {
+     "mat": "WHITE_WOOL",
+     "label": "Белая шерсть"
+    },
+    {
+     "mat": "STICK",
+     "label": "Палка"
+    },
+    {
+     "mat": "WHITE_WOOL",
+     "label": "Белая шерсть"
+    },
+    {
+     "mat": "STICK",
+     "label": "Палка"
+    },
+    null,
+    {
+     "mat": "STICK",
+     "label": "Палка"
+    }
+   ]
+  },
+  {
+   "key": "recipe_block_fish_trap",
+   "type": "shaped",
+   "out": "block_fish_trap",
+   "amt": 1,
+   "grid": [
+    {
+     "mat": "STICK",
+     "label": "Палка"
+    },
+    {
+     "mat": "STRING",
+     "label": "Нитка"
+    },
+    {
+     "mat": "STICK",
+     "label": "Палка"
+    },
+    {
+     "mat": "STRING",
+     "label": "Нитка"
+    },
+    null,
+    {
+     "mat": "STRING",
+     "label": "Нитка"
+    },
+    {
+     "mat": "STICK",
+     "label": "Палка"
+    },
+    {
+     "mat": "STRING",
+     "label": "Нитка"
+    },
+    {
+     "mat": "STICK",
+     "label": "Палка"
+    }
+   ]
+  },
+  {
+   "key": "recipe_block_chopping_block",
+   "type": "shaped",
+   "out": "block_chopping_block",
+   "amt": 1,
+   "grid": [
+    null,
+    null,
+    null,
+    {
+     "mat": "IRON_INGOT",
+     "label": "Железный слиток"
+    },
+    {
+     "mat": "OAK_LOG",
+     "label": "Дубовое бревно"
+    },
+    {
+     "mat": "IRON_INGOT",
+     "label": "Железный слиток"
+    },
+    null,
+    {
+     "mat": "OAK_LOG",
+     "label": "Дубовое бревно"
+    },
+    null
+   ]
+  },
+  {
+   "key": "recipe_block_scarecrow",
+   "type": "shaped",
+   "out": "block_scarecrow",
+   "amt": 1,
+   "grid": [
+    null,
+    {
+     "mat": "HAY_BLOCK",
+     "label": "Сноп сена"
+    },
+    null,
+    {
+     "mat": "STICK",
+     "label": "Палка"
+    },
+    {
+     "mat": "WHEAT",
+     "label": "Пшеница"
+    },
+    {
+     "mat": "WHEAT",
+     "label": "Пшеница"
+    },
+    null,
+    {
+     "mat": "STICK",
+     "label": "Палка"
+    },
+    null
+   ]
+  },
+  {
+   "key": "recipe_block_rift_sensor",
+   "type": "shaped",
+   "out": "block_rift_sensor",
+   "amt": 1,
+   "grid": [
+    null,
+    {
+     "mat": "QUARTZ",
+     "label": "Кварц"
+    },
+    null,
+    {
+     "mat": "QUARTZ",
+     "label": "Кварц"
+    },
+    {
+     "mat": "COPPER_INGOT",
+     "label": "Медный слиток"
+    },
+    {
+     "mat": "QUARTZ",
+     "label": "Кварц"
+    },
+    null,
+    {
+     "mat": "IRON_INGOT",
+     "label": "Железный слиток"
+    },
+    null
+   ]
+  },
+  {
+   "key": "recipe_block_trophy_mount",
+   "type": "shaped",
+   "out": "block_trophy_mount",
+   "amt": 1,
+   "grid": [
+    {
+     "mat": "DARK_OAK_PLANKS",
+     "label": "Тёмные доски"
+    },
+    {
+     "mat": "DARK_OAK_PLANKS",
+     "label": "Тёмные доски"
+    },
+    {
+     "mat": "DARK_OAK_PLANKS",
+     "label": "Тёмные доски"
+    },
+    {
+     "mat": "DARK_OAK_PLANKS",
+     "label": "Тёмные доски"
+    },
+    {
+     "mat": "GOLD_INGOT",
+     "label": "Золотой слиток"
+    },
+    {
+     "mat": "DARK_OAK_PLANKS",
+     "label": "Тёмные доски"
+    },
+    {
+     "mat": "DARK_OAK_PLANKS",
+     "label": "Тёмные доски"
+    },
+    {
+     "mat": "DARK_OAK_PLANKS",
+     "label": "Тёмные доски"
+    },
+    {
+     "mat": "DARK_OAK_PLANKS",
+     "label": "Тёмные доски"
+    }
+   ]
+  },
+  {
+   "key": "recipe_block_guild_banner",
+   "type": "shaped",
+   "out": "block_guild_banner",
+   "amt": 1,
+   "grid": [
+    {
+     "mat": "BLUE_WOOL",
+     "label": "Синяя шерсть"
+    },
+    {
+     "mat": "GOLD_INGOT",
+     "label": "Золотой слиток"
+    },
+    {
+     "mat": "BLUE_WOOL",
+     "label": "Синяя шерсть"
+    },
+    {
+     "mat": "BLUE_WOOL",
+     "label": "Синяя шерсть"
+    },
+    {
+     "mat": "STICK",
+     "label": "Палка"
+    },
+    {
+     "mat": "BLUE_WOOL",
+     "label": "Синяя шерсть"
+    },
+    null,
+    {
+     "mat": "STICK",
+     "label": "Палка"
+    },
+    null
+   ]
+  },
+  {
+   "key": "recipe_block_alchemy_distiller",
+   "type": "shaped",
+   "out": "block_alchemy_distiller",
+   "amt": 1,
+   "grid": [
+    null,
+    {
+     "mat": "COPPER_INGOT",
+     "label": "Медный слиток"
+    },
+    null,
+    {
+     "mat": "COPPER_INGOT",
+     "label": "Медный слиток"
+    },
+    {
+     "mat": "GLASS_BOTTLE",
+     "label": "Пузырёк"
+    },
+    {
+     "mat": "COPPER_INGOT",
+     "label": "Медный слиток"
+    },
+    {
+     "mat": "BRICKS",
+     "label": "Кирпич"
+    },
+    {
+     "mat": "BRICKS",
+     "label": "Кирпич"
+    },
+    {
+     "mat": "BRICKS",
+     "label": "Кирпич"
+    }
+   ]
+  },
+  {
+   "key": "recipe_block_ferment_barrel",
+   "type": "shaped",
+   "out": "block_ferment_barrel",
+   "amt": 1,
+   "grid": [
+    {
+     "mat": "OAK_PLANKS",
+     "label": "Дубовые доски"
+    },
+    {
+     "mat": "IRON_INGOT",
+     "label": "Железный слиток"
+    },
+    {
+     "mat": "OAK_PLANKS",
+     "label": "Дубовые доски"
+    },
+    {
+     "mat": "OAK_PLANKS",
+     "label": "Дубовые доски"
+    },
+    null,
+    {
+     "mat": "OAK_PLANKS",
+     "label": "Дубовые доски"
+    },
+    {
+     "mat": "OAK_PLANKS",
+     "label": "Дубовые доски"
+    },
+    {
+     "mat": "IRON_INGOT",
+     "label": "Железный слиток"
+    },
+    {
+     "mat": "OAK_PLANKS",
+     "label": "Дубовые доски"
+    }
+   ]
+  },
+  {
+   "key": "recipe_candle_fat",
+   "type": "shapeless",
+   "out": "candle_wax",
+   "amt": 4,
+   "ings": [
+    {
+     "id": "animal_fat",
+     "label": "Животный жир"
+    },
+    {
+     "mat": "STRING",
+     "label": "Нитка"
+    }
+   ]
+  },
+  {
+   "key": "recipe_alcohol_bandage",
+   "type": "shapeless",
+   "out": "alcohol_bandage",
+   "amt": 1,
+   "ings": [
+    {
+     "id": "aqua_vitae",
+     "label": "Аква Вита"
+    },
+    {
+     "id": "bandage",
+     "label": "Перевязка"
+    }
+   ]
+  },
+  {
+   "key": "recipe_smooth_stone_chisel",
+   "type": "shapeless",
+   "out": "SMOOTH_STONE",
+   "amt": 2,
+   "ings": [
+    {
+     "mat": "COBBLESTONE",
+     "label": "Булыжник"
+    },
+    {
+     "mat": "COBBLESTONE",
+     "label": "Булыжник"
+    },
+    {
+     "mat": "FLINT",
+     "label": "Кремень"
+    }
+   ]
+  },
+  {
+   "key": "recipe_firewood_oak_log",
+   "type": "shapeless",
+   "out": "firewood",
+   "amt": 8,
+   "ings": [
+    {
+     "mat": "OAK_LOG",
+     "label": "Дубовое бревно"
+    },
+    {
+     "mat": "OAK_LOG",
+     "label": "Дубовое бревно"
     }
    ]
   }

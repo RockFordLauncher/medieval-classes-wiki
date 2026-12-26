@@ -14,7 +14,7 @@
     { id: "industry", icon: "block_bloomery", label: "8. Индустрия и стекло" },
     { id: "mech", icon: "temporal_gear", label: "9. Механика и автоматизация" },
     { id: "world", icon: "block_jonas_beacon", label: "10. Мир, мобы и гильдии" },
-    { id: "recipes", icon: "block_chopping_block", label: "11. Все крафты (82+)" },
+    { id: "recipes", icon: "block_chopping_block", label: "11. Все крафты (155)" },
     { id: "gallery", icon: "block_alchemy_distiller", label: "12. Галерея и команды" },
   ];
 
@@ -134,6 +134,7 @@
     LEATHER: "Кожа", LEATHER_CHESTPLATE: "Кож. куртка", LEATHER_HELMET: "Кож. шлем",
     LEATHER_BOOTS: "Кож. ботинки", PAPER: "Бумага", BOOK: "Книга", FEATHER: "Перо",
     BLUE_DYE: "Син. краска", YELLOW_DYE: "Жёлт. краска", BONE_MEAL: "Кост. мука",
+    BRICK: "Кирпич", BRICKS: "Кирпичный блок", SMOOTH_STONE: "Гладкий камень",
     SAND: "Песок", CLAY_BALL: "Глина", FLINT: "Кремень", CHARCOAL: "Древ. уголь",
     COAL: "Уголь", GUNPOWDER: "Порох", SUGAR: "Сахар", EGG: "Яйцо",
     COOKED_BEEF: "Жар. говядина", SWEET_BERRIES: "Ягоды", HONEY_BOTTLE: "Мёд",
@@ -173,7 +174,7 @@
       return `<div class="${cls}" title="${label}" data-open-item="${entry.id}"><img src="img/${entry.id}.png" alt="${label}" />${qty}</div>`;
     }
     const metaMat = entry.id && ITEMS[entry.id] ? ITEMS[entry.id].mat : null;
-    const mat = entry.mat || metaMat || "SUGAR";
+    const mat = entry.mat || metaMat || (entry.id && VANILLA_NAME[entry.id] ? entry.id : null) || "SUGAR";
     const label = entry.label || (entry.id && ITEMS[entry.id] ? ITEMS[entry.id].name : null) || VANILLA_NAME[mat] || mat;
     return `<div class="${cls}" title="${label}"><img src="img/mc_${mat}.png" alt="${label}" />${qty}</div>`;
   }
@@ -510,6 +511,17 @@
   function pageMetal() {
     return `
       ${hero("Металлургия, вся отливка и ковка", "Тигель вмещает 180 ед. (= 4 слитка, плавится ТОЛЬКО руда и кусочки!). Если металла не хватает — и изложницы, и литейные формы заливаются частично и показывают, сколько ед. нужно долить!")}
+      <h2 class="sec-title">Станции металлургии (где греть слитки и плавить металл)</h2>
+      <p style="color:var(--muted);font-size:0.9rem;margin-top:0"><b>Горн</b> греет до 3 слитков и заготовок для ковки на угле / древесном угле (без переплавки в жидкость). Ставь <b>Меха</b> впритык к горну или домне — нагрев и плавка ускорятся, а для бронзы и стали дутьё обязательно!</p>
+      <div class="recipes-grid">
+        ${recipeByOut("block_forge_hearth")}
+        ${recipeByOut("block_blast_furnace")}
+        ${recipeByOut("block_bellows")}
+        ${recipeByOut("block_bloomery")}
+        ${recipeByOut("block_cementation_furnace")}
+        ${recipeByOut("block_coal_coke_oven")}
+        ${recipeByOut("block_glass_furnace")}
+      </div>
       <h2 class="sec-title">3 вида клещей для тигеля (разная прочность)</h2>
       <p style="color:var(--muted);font-size:0.9rem;margin-top:0">Чтобы не ждать железа, первые заливки делай <b>деревянными клещами</b>, затем переходи на <b>медные</b> и <b>железные</b>. Каждый разлив или снятие горячего тигеля (≥250°C) тратит 1 ед. прочности.</p>
       <div class="recipes-grid">
