@@ -676,7 +676,49 @@
         <div class="card clickable" data-open-item="${id}">
           <div class="card-head">${imgTag(id)}<div><div class="card-title">${t}</div></div></div>
           <p>${d}</p><div class="click-hint">Открыть рецепт и инфо →</div>
-        </div>`).join("")}</div>`;
+        </div>`).join("")}</div>
+      <h2 class="sec-title">Воин: стойки, приёмы и дуэли</h2>
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title">4 боевые стойки (<code>Shift+ПКМ</code> мечом / <code>/mc stance</code>)</div>
+          <ul>
+            <li><b>Защита</b> — −25% входящего урона, −10% атаки</li>
+            <li><b>Ярость</b> — +25% атаки, +15% входящего, шанс оглушения</li>
+            <li><b>Парирование</b> — окно рипоста 0.45с (×2.1 ответный удар)</li>
+            <li><b>Прорыв</b> — +20% сквозного урона против брони и боссов</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="card-title">Приёмы, стойка закалки и дуэли</div>
+          <ul>
+            <li><b>Удар щитом</b> (<code>Shift+ЛКМ</code> со щитом) — отбрасывание и оглушение</li>
+            <li><b>Рывок-пролом</b> (<code>Shift+ПКМ</code> топором) — рывок + кровотечение</li>
+            <li><b>Стойка закалки:</b> заточка, ремонт (+35% слитком), пропитка брони воском/маслом</li>
+            <li><b>Дуэль:</b> <code>/mc duel &lt;игрок&gt;</code> (до 1 HP, вещи сохраняются)</li>
+          </ul>
+        </div>
+      </div>
+      <h2 class="sec-title">Сложность мира, 10 строений с NPC и Terralith</h2>
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title">Опасность мира (<code>/mc danger</code>)</div>
+          <ul>
+            <li><b>Ночь:</b> ×1.25 HP / ×1.20 урон • <b>Пещеры Y&lt;0:</b> ×1.55 / ×1.45</li>
+            <li><b>Темпоральный шторм:</b> ×2.0 HP / ×1.65 урон</li>
+            <li>Кровотечение (лечится повязкой), переломы от падений (шина)</li>
+            <li>Холод и обморожение (зима, ночь, высокогорье <b>Terralith</b> Y≥110)</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="card-title">10 строений и полная совместимость с Terralith</div>
+          <ul>
+            <li>4 вида торговцев (стройматериалы, выживание, фермер, редкости)</li>
+            <li>Древние руины, камера транслокатора, Архив резонанса</li>
+            <li>Заброшенная кузница, хижина травника, Башня Джонаса</li>
+            <li>Полная поддержка высот <b>Terralith −64..320</b>, климата и пород камня</li>
+          </ul>
+        </div>
+      </div>`;
   }
 
   function pageRecipes() {
