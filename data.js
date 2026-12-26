@@ -3301,16 +3301,16 @@ window.VS_DATA = {
    "amt": 1,
    "grid": [
     {
-     "mat": "SMOOTH_STONE",
-     "label": "Гладкий камень"
+     "mat": "COBBLESTONE",
+     "label": "Булыжник"
     },
     {
-     "mat": "SMOOTH_STONE",
-     "label": "Гладкий камень"
+     "mat": "COBBLESTONE",
+     "label": "Булыжник"
     },
     {
-     "mat": "SMOOTH_STONE",
-     "label": "Гладкий камень"
+     "mat": "COBBLESTONE",
+     "label": "Булыжник"
     },
     null,
     {
