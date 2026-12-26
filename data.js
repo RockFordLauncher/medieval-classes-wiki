@@ -3334,19 +3334,19 @@ window.VS_DATA = {
    "grid": [
     {
      "mat": "BRICKS",
-     "label": "Кирпич"
+     "label": "Кирпичный блок"
     },
     {
      "mat": "BRICKS",
-     "label": "Кирпич"
+     "label": "Кирпичный блок"
     },
     {
      "mat": "BRICKS",
-     "label": "Кирпич"
+     "label": "Кирпичный блок"
     },
     {
      "mat": "BRICKS",
-     "label": "Кирпич"
+     "label": "Кирпичный блок"
     },
     {
      "id": "block_firepit",
@@ -3354,7 +3354,7 @@ window.VS_DATA = {
     },
     {
      "mat": "BRICKS",
-     "label": "Кирпич"
+     "label": "Кирпичный блок"
     },
     {
      "mat": "SMOOTH_STONE",
@@ -3379,12 +3379,12 @@ window.VS_DATA = {
     null,
     {
      "mat": "BRICKS",
-     "label": "Кирпич"
+     "label": "Кирпич / огнеупорный / блок"
     },
     null,
     {
      "mat": "BRICKS",
-     "label": "Кирпич"
+     "label": "Кирпич / огнеупорный / блок"
     },
     {
      "id": "block_firepit",
@@ -3757,7 +3757,7 @@ window.VS_DATA = {
     },
     {
      "mat": "BRICKS",
-     "label": "Кирпич"
+     "label": "Кирпичный блок"
     },
     {
      "id": "block_firepit",
@@ -3765,7 +3765,7 @@ window.VS_DATA = {
     },
     {
      "mat": "BRICKS",
-     "label": "Кирпич"
+     "label": "Кирпичный блок"
     },
     {
      "mat": "SMOOTH_STONE",
@@ -3813,15 +3813,15 @@ window.VS_DATA = {
     },
     {
      "mat": "BRICKS",
-     "label": "Кирпич"
+     "label": "Кирпичный блок"
     },
     {
      "mat": "BRICKS",
-     "label": "Кирпич"
+     "label": "Кирпичный блок"
     },
     {
      "mat": "BRICKS",
-     "label": "Кирпич"
+     "label": "Кирпичный блок"
     }
    ]
   },
@@ -4886,24 +4886,24 @@ window.VS_DATA = {
    "grid": [
     {
      "mat": "BRICKS",
-     "label": "Кирпич"
+     "label": "Кирпичный блок"
     },
     {
      "mat": "BRICKS",
-     "label": "Кирпич"
+     "label": "Кирпичный блок"
     },
     {
      "mat": "BRICKS",
-     "label": "Кирпич"
+     "label": "Кирпичный блок"
     },
     {
      "mat": "BRICKS",
-     "label": "Кирпич"
+     "label": "Кирпичный блок"
     },
     null,
     {
      "mat": "BRICKS",
-     "label": "Кирпич"
+     "label": "Кирпичный блок"
     },
     {
      "mat": "COBBLESTONE",
@@ -4948,15 +4948,15 @@ window.VS_DATA = {
     },
     {
      "mat": "BRICKS",
-     "label": "Кирпич"
+     "label": "Кирпичный блок"
     },
     {
      "mat": "BRICKS",
-     "label": "Кирпич"
+     "label": "Кирпичный блок"
     },
     {
      "mat": "BRICKS",
-     "label": "Кирпич"
+     "label": "Кирпичный блок"
     }
    ]
   },
@@ -5559,15 +5559,15 @@ window.VS_DATA = {
     },
     {
      "mat": "BRICKS",
-     "label": "Кирпич"
+     "label": "Кирпичный блок"
     },
     {
      "mat": "BRICKS",
-     "label": "Кирпич"
+     "label": "Кирпичный блок"
     },
     {
      "mat": "BRICKS",
-     "label": "Кирпич"
+     "label": "Кирпичный блок"
     }
    ]
   },
