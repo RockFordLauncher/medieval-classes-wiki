@@ -641,3 +641,19 @@ h3.sub-title { color: #e8c996; margin: 16px 0 8px; font-size: 1.05rem; }
 .armor-grid span:empty{background:#261f1a;border-color:#514235}
 .plan-jump{display:inline-block;padding:9px 12px;margin:4px;border:1px solid #a08051;background:#3c3022;color:#ffdda3;border-radius:5px;cursor:pointer}
 .plan-jump:hover,.plan-jump:focus-visible{background:#664525}
+
+.item-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(235px,100%),1fr));gap:10px}
+.entry{display:flex;align-items:center;text-align:left;gap:14px;padding:14px;border:1px solid var(--border);background:var(--card);color:var(--text);cursor:pointer;font:inherit;border-radius:9px}
+.entry:hover,.entry:focus-visible{border-color:var(--accent);background:var(--card-hi)}
+.entry img{width:44px;height:44px;object-fit:contain;image-rendering:pixelated}
+.entry small,.entry strong{display:block}
+.entry small{color:var(--accent);margin-bottom:4px}
+.method{padding:14px 0;border-top:1px solid var(--border)}
+.method> b,.layer-list{color:var(--accent)}
+.method li{margin:5px 0}
+#modalBody .plan-jump{margin:4px 2px;white-space:normal}
+.layer-list{display:flex;flex-wrap:wrap;gap:16px}
+.layer-grid{display:grid;grid-template-columns:repeat(8,12px);gap:1px;margin-top:6px}
+.layer-grid>*{height:12px;background:#463427}
+.layer-grid b{background:#eda662}
+.modal-sub{overflow-wrap:anywhere}

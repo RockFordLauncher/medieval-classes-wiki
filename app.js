@@ -4,6 +4,7 @@
   const ITEMS = DATA.items || {};
 
   const NAV = [
+    {id:"catalog",icon:"reed_basket",label:"Справочник предметов"},
     { id: "start", icon: "firestarter", label: "1. Старт с нуля" },
     { id: "tools", icon: "steel_pickaxe", label: "2. Кирки, топоры и обвалы" },
     { id: "firepit", icon: "block_firepit_lit", label: "3. Костёр, тигель и кастрюля" },
@@ -131,7 +132,7 @@
         "Медные клещи (медные слитки + палки) — прочность 90 использований.",
         "Железные клещи (железные слитки + палки) — прочность 260 использований.",
         "Если металл или тигель горячее 250–320°C, без клещей ты получишь ожог. Каждое снятие горячего тигеля и каждый разлив тратит 1 ед. прочности.",
-        "Сними тигель клещами. Тигель остаётся в захвате и занимает один слот вместе с клещами. ПКМ по изложнице или любой из 9 литейных форм заливает расплав вручную."
+        "Пустой тигель снимите пустой рукой через Shift + ПКМ. Чтобы отделить пустой сосуд от клещей, нажмите Shift + ПКМ в воздухе. Наполненный снимите клещами. Тигель остаётся в захвате и занимает один слот вместе с клещами. ПКМ по изложнице или любой из 9 литейных форм заливает расплав вручную."
       ],
       recipes: ["wooden_tongs", "copper_tongs", "smith_tongs"]
     }
@@ -172,11 +173,15 @@
     return (ITEMS[id] && ITEMS[id].name) || id;
   }
 
+  const images=new Set(DATA.images);
+  const fallback=mat=>images.has("mc_"+mat)?"mc_"+mat:
+    mat==="CRAFTING_TABLE"?"block_herbal_table":
+    mat?.startsWith("GOLDEN_")?"forged_part_gold_"+mat.slice(7).toLowerCase():"mc_PAPER";
   function imgTag(id, matFallback = null) {
-    if (id && HAS_IMG.has(id)) return `<img src="img/${id}.png" alt="${itemName(id)}" />`;
+    if (id && images.has(id)) return `<img src="img/${id}.png" alt="${itemName(id)}" />`;
     const metaMat = id && ITEMS[id] ? ITEMS[id].mat : null;
     const mat = matFallback || metaMat;
-    if (mat) return `<img src="img/mc_${mat}.png" alt="${VANILLA_NAME[mat] || mat}" />`;
+    if (mat) return `<img src="img/${fallback(mat)}.png" alt="${VANILLA_NAME[mat] || mat}" />`;
     return `<img src="img/mc_SUGAR.png" alt="${itemName(id)}" />`;
   }
 
@@ -184,21 +189,21 @@
     if (!entry) return `<div class="slot"></div>`;
     const cls = isOut ? "slot out" : "slot";
     const qty = amt > 1 ? `<span class="slot-qty">${amt}</span>` : "";
-    if (entry.id && HAS_IMG.has(entry.id)) {
+    if (entry.id && ITEMS[entry.id]) {
       const label = entry.label || itemName(entry.id);
-      return `<div class="${cls}" title="${label}" data-open-item="${entry.id}"><img src="img/${entry.id}.png" alt="${label}" />${qty}</div>`;
+      return `<div class="${cls}" title="${label}" data-open-item="${entry.id}">${imgTag(entry.id)}${qty}</div>`;
     }
     const metaMat = entry.id && ITEMS[entry.id] ? ITEMS[entry.id].mat : null;
     const mat = entry.mat || metaMat || (entry.id && VANILLA_NAME[entry.id] ? entry.id : null) || "SUGAR";
     const label = entry.label || (entry.id && ITEMS[entry.id] ? ITEMS[entry.id].name : null) || VANILLA_NAME[mat] || mat;
-    return `<div class="${cls}" title="${label}"><img src="img/mc_${mat}.png" alt="${label}" />${qty}</div>`;
+    return `<div class="${cls}" title="${label}"><img src="img/${fallback(mat)}.png" alt="${label}" />${qty}</div>`;
   }
 
   function renderRecipeCard(r) {
     const outLabel = itemName(r.out);
     const badge = r.type === "shaped" ? "3×3 верстак"
       : (r.type === "shapeless" ? "Без формы"
-      : (r.type === "herbal" ? "Аптекарский стол" : "Обжиг / Печь"));
+      : (r.type === "herbal" ? "Аптекарский стол" : "Костёр"));
     let left = "";
     if (r.type === "shaped") {
       left = `<div class="craft-3x3">${r.grid.map(c => slotHtml(c)).join("")}</div>`;
@@ -494,7 +499,7 @@
   function showcaseGrid(title, ids) {
     return `<h2 class="sec-title">${title}</h2>
       <div class="showcase-grid">
-        ${ids.filter(id => HAS_IMG.has(id)).map(id => `
+        ${ids.filter(id => ITEMS[id]).map(id => `
           <div class="showcase-item" data-open-item="${id}">
             ${imgTag(id)}
             <span>${itemName(id)}</span>
@@ -504,7 +509,7 @@
 
   function pageClay() {
     return `
-      ${hero("Каменный век и объёмная лепка из глины", "Интерактивная послойная карта всех 14 глиняных форм. Нажимай на слои 1–5 или запускай анимацию.")}
+      ${hero("Каменный век и объёмная лепка из глины", "Семь схем ручной лепки. Выберите слой или запустите анимацию. Формы инструментов получают оттиском на глиняном квадрате.")}
       <h2 class="sec-title">Интерактивный чертёж всех форм</h2>
       <div id="clayMount">${renderClayViewer()}</div>
       <h2 class="sec-title">Обжиг и откалывание кремня</h2>
@@ -857,7 +862,7 @@
     return `
       ${hero("Все крафты и обжиг", "Точные сетки 3×3 прямо из кода плагина. Ванильная печь/плавильня/коптильня/бочка/зельеварка и др. отключены — мясо, тесто, булыжник→камень→гладкий камень, песок→стекло и глина→кирпич обжигаются прямо на горящем костре (ПКМ)! Также 2 булыжника + кремень = 2 гладких камня.")}
       <div class="filter-bar">
-        ${[["all","Все"],["shaped","3×3 верстак"],["shapeless","Без формы"],["herbal","Аптекарский стол"],["fire","Обжиг / Печь"]].map(([k,l]) =>
+        ${[["all","Все"],["shaped","3×3 верстак"],["shapeless","Без формы"],["herbal","Аптекарский стол"],["fire","Костёр"]].map(([k,l]) =>
           `<button class="filter-btn ${recipeFilter===k?"active":""}" data-rf="${k}">${l}</button>`).join("")}
       </div>
       <div style="font-size:0.84rem;color:var(--dim);margin-bottom:10px">Показано: <b>${list.length}</b> из ${DATA.recipes.length}</div>
@@ -1004,32 +1009,60 @@
     showModal();
   }
 
-  function openItemModal(itemId) {
-    if (MOBS[itemId]) { openMobModal(itemId); return; }
-    const meta = ITEMS[itemId];
-    const name = (meta && meta.name) || itemId;
-    const matchingRecipes = DATA.recipes.filter(r => r.out === itemId);
-    const usedIn = DATA.recipes.filter(r =>
-      (r.grid && r.grid.some(c => c && c.id === itemId)) ||
-      (r.ings && r.ings.some(c => c && c.id === itemId)) ||
-      (r.in && r.in.id === itemId)
-    ).slice(0, 6);
-    const clay = DATA.clayPatterns.find(p => p.out === itemId);
-
-    document.getElementById("modalBody").innerHTML = `
-      <div class="modal-head">
-        ${imgTag(itemId, meta ? meta.mat : null)}
-        <div><h2>${name}</h2><div class="modal-sub">${meta && meta.isBlock ? "Ремесленная постройка" : "Предмет"}</div></div>
-      </div>
-      ${meta && meta.desc ? `<div class="modal-section"><h4>Описание</h4><p>${meta.desc}</p></div>` : ""}
-      ${matchingRecipes.length ? `<div class="modal-section"><h4>Как сделать / получить</h4><div class="recipes-grid" style="grid-template-columns:1fr">${matchingRecipes.map(renderRecipeCard).join("")}</div></div>`
-        : `<div class="modal-section"><h4>Как получить</h4><p>Добывается в мире, изготавливается на соответствующей станции или получается через лепку/отливку/перегонку.</p></div>`}
-      ${clay ? `<div class="modal-section"><h4>Лепка из глины</h4><p>Строится в <b>${clay.layers.length} слоёв</b> (8×8). Перейди в раздел «4. Камень и лепка из глины», чтобы покрутить все слои.</p></div>` : ""}
-      ${usedIn.length ? `<div class="modal-section"><h4>Где используется</h4><div class="recipes-grid" style="grid-template-columns:1fr">${usedIn.map(renderRecipeCard).join("")}</div></div>` : ""}
-    `;
-    showModal();
+  const catalogue = Object.values(ITEMS).filter(x=>x.how).sort((a,b)=>a.name.localeCompare(b.name,"ru"));
+  const normal = s=>s.toLowerCase().replaceAll("ё","е").replaceAll("_"," ");
+  let group = "";
+  function pageCatalog(){
+    const words=normal(document.getElementById("globalSearch").value).trim().split(/\s+/);
+    const results=catalogue.filter(v=>!group||v.kind===group).map(v=>{
+      const name=normal(v.name+" "+v.id), body=normal(v.desc+" "+v.how);
+      return {v,score:words.reduce((n,w)=>n+(name.includes(w)?0:body.includes(w)?1:1000),0)};
+    }).filter(x=>x.score<1000).sort((a,b)=>a.score-b.score);
+    return hero("Справочник предметов","Выберите предмет, чтобы увидеть способ получения, расход материалов и применение.")+
+      '<div class="filter-bar">'+["",...new Set(catalogue.map(x=>x.kind))].map(k=>
+      `<button class="filter-btn ${k===group?"active":""}" data-kind="${k}">${k||"Все"}</button>`).join("")+
+      `</div><p>Найдено ${results.length} из ${catalogue.length}</p><div class="item-list">`+
+      results.map(({v})=>`<button class="entry" data-open-item="${v.id}">${imgTag(v.id)}<span><small>${v.kind}</small><strong>${v.name}</strong></span></button>`).join("")+
+      '</div>'+(results.length?"":"<p>Снимите фильтр или введите часть названия предмета.</p>");
   }
 
+  const jump = k=>`<button class="plan-jump" data-open-item="${k}">${itemName(k)}</button>`;
+  function ingredients(r){
+    const counts=new Map();
+    for(const c of (r.grid||r.ings||[r.in]).filter(Boolean)){
+      const key=c.id||c.mat;
+      const prev=counts.get(key);
+      counts.set(key,{...c,n:prev?prev.n+1:1});
+    }
+    return [...counts.values()].map(c=>`<li>${c.n} × ${c.id&&ITEMS[c.id]?jump(c.id):c.label}</li>`).join("");
+  }
+  let trail=[];
+  function openItemModal(itemId,back=false) {
+    if (MOBS[itemId]) { openMobModal(itemId); return; }
+    const v=ITEMS[itemId];
+    if (!v) return;
+    if(!back && trail.at(-1)!==itemId) trail.push(itemId);
+    const recipes=DATA.recipes.filter(r=>r.out===itemId);
+    const used=[...new Set([...DATA.recipes.filter(r=>(r.grid||r.ings||[r.in]).some(c=>c?.id===itemId)).map(r=>r.out),
+       ...catalogue.filter(x=>x.links?.includes(itemId)).map(x=>x.id)])];
+    const clay=DATA.clayPatterns.find(p=>p.out===itemId);
+    const symbols={".":"",L:"Кожа",l:"Кожа ×2",P:"Пластина",C:"Кольца",M:"Ламель",J:"Камзол",T:"Штаны",H:"Кольч. шлем",B:"Кольч. рубаха",G:"Кольч. поножи",O:"Кольч. сапоги"};
+    const root=document.getElementById("modalBody");
+    root.innerHTML=`
+      ${trail.length>1?'<button class="plan-jump" id="itemBack">← '+itemName(trail.at(-2))+'</button>':""}
+      <div class="modal-head">${imgTag(itemId)}<div><h2>${v.name}</h2><div class="modal-sub">${v.kind} · ${itemId}</div></div></div>
+      <div class="modal-section"><h4>Назначение</h4><p>${v.desc}</p></div>
+      <div class="modal-section"><h4>Как получить</h4><p>${v.how}</p>
+      ${v.plan?`<div class="armor-grid">${[...v.plan].map(c=>"<span>"+symbols[c]+"</span>").join("")}</div>`:""}
+      ${(v.links||[]).map(jump).join(" ")}
+      ${recipes.map((r,i)=>`<div class="method"><b>${recipes.length>1?"Способ "+(i+1)+" · ":""}Выход ×${r.amt||1}</b><ul>${ingredients(r)}</ul>${renderRecipeCard(r)}</div>`).join("")}
+      </div>
+      ${clay?`<div class="modal-section"><h4>Лепка снизу вверх</h4><div class="layer-list">${clay.layers.map((rows,i)=>`<div>Слой ${i+1}<div class="layer-grid">${[...rows.join("")].map(c=>c==="#"?"<b></b>":"<i></i>").join("")}</div></div>`).join("")}</div></div>`:""}
+      ${used.length?'<div class="modal-section"><h4>Связанные предметы и рецепты</h4>'+used.map(jump).join(" ")+'</div>':""}`;
+    showModal();
+    root.parentElement.scrollTop=0;
+    if(trail.length>1)document.getElementById("itemBack").onclick=()=>{trail.pop();openItemModal(trail.at(-1),true)};
+  }
   function showModal() {
     const m = document.getElementById("detailModal");
     m.classList.remove("hidden");
@@ -1038,6 +1071,7 @@
   }
 
   function closeModal() {
+    trail=[];
     const m = document.getElementById("detailModal");
     m.classList.add("hidden");
     m.setAttribute("aria-hidden", "true");
@@ -1340,6 +1374,7 @@
     document.querySelectorAll(".nav-btn").forEach(b => {
       b.onclick = () => {
         activePage = b.dataset.page;
+        group="";document.getElementById("globalSearch").value="";
         history.replaceState(null,"","#"+activePage);
         stopClayAnim();
         render();
@@ -1353,6 +1388,7 @@
   }
 
   function bindDynamic() {
+    document.querySelectorAll("[data-kind]").forEach(b=>b.onclick=()=>{group=b.dataset.kind;render()});
     document.querySelectorAll("[data-detail]").forEach(el => {
       el.onclick = () => openDetailModal(el.dataset.detail);
     });
@@ -1426,7 +1462,7 @@
   function render() {
     renderNav();
     const map = {
-      start: pageStart, tools: pageTools, firepit: pageFirepit, clay: pageClay,
+      catalog: pageCatalog, start: pageStart, tools: pageTools, firepit: pageFirepit, clay: pageClay,
       armor: pageArmor, workshops: pageWorkshops, metal: pageMetal, wine: pageWine, homestead: pageHomestead, industry: pageIndustry,
       mech: pageMech, world: pageWorld, recipes: pageRecipes, gallery: pageGallery,
       class_commoner: pageClassCommoner, class_smith: pageClassSmith,
@@ -1437,7 +1473,7 @@
     };
     const related = ["start","class_smith","metal","clay","recipes"].includes(activePage) ? '<button class="plan-jump" data-guide="armor">Как ковать броню</button>' : "";
     const workshop = activePage.startsWith("class_") || activePage==="start" ? '<button class="plan-jump" data-guide="workshops">Приёмы и столы</button>' : "";
-    document.getElementById("contentRoot").innerHTML = related + workshop + (map[activePage] || pageStart)();
+    document.getElementById("contentRoot").innerHTML = (activePage==="start"?'<button class="plan-jump" data-guide="catalog">Все предметы и способы получения</button>':"") + related + workshop + (map[activePage] || pageStart)();
     document.querySelectorAll("[data-section]").forEach(b=>b.onclick=()=>document.getElementById(b.dataset.section)?.scrollIntoView());
     document.querySelectorAll("[data-guide]").forEach(b=>b.onclick=()=>document.querySelector('.nav-btn[data-page="'+b.dataset.guide+'"]').click());
     bindDynamic();
@@ -1449,11 +1485,11 @@
 
   const search = document.getElementById("globalSearch");
   search.addEventListener("input", () => {
-    const term=search.value.trim().toLowerCase();
-    if (/брон|пластин|кольч|латн|ламел|кирас|камзол|понож|забрал|закалк|ковк|наковальн|оттиск/.test(term)) activePage="armor";
-    else if (/мастерск|рассадн|перевязочн|конторк|учебная стойка/.test(term)) activePage="workshops";
-    else if(term) activePage="recipes";
+    group="";
+    activePage="catalog";
+    history.replaceState(null,"","#catalog");
     render();
+    window.scrollTo(0,0);
   });
 
   render();
