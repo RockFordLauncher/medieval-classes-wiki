@@ -635,3 +635,9 @@ h3.sub-title { color: #e8c996; margin: 16px 0 8px; font-size: 1.05rem; }
   font-size: 0.78rem;
   color: #a9db8f;
 }
+
+.armor-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin:14px 0;max-width:360px}
+.armor-grid span{display:grid;place-items:center;min-height:46px;background:#473829;color:#ffdfab;border:1px solid #94704a;font-size:clamp(11px,2vw,14px)}
+.armor-grid span:empty{background:#261f1a;border-color:#514235}
+.plan-jump{display:inline-block;padding:9px 12px;margin:4px;border:1px solid #a08051;background:#3c3022;color:#ffdda3;border-radius:5px;cursor:pointer}
+.plan-jump:hover,.plan-jump:focus-visible{background:#664525}
