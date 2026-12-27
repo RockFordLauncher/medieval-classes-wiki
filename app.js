@@ -162,6 +162,40 @@
     GLISTERING_MELON_SLICE: "Сверк. арбуз", GOLDEN_CARROT: "Зол. морковь",
   };
 
+  const books=DATA.guides;
+  for(const [id,b] of Object.entries(books)){
+    const nav={id,label:b.label,icon:b.icon};
+    if(id.startsWith("class_")) CLASS_NAV.push(nav);
+    else NAV.splice(2,0,nav);
+  }
+  const guideLink=(key,label=books[key]?.label||NAV.find(n=>n.id===key)?.label||"Инструкция")=>
+    `<button class="plan-jump" data-guide="${key}">${label} ↗</button>`;
+  function guidePage(key){
+    const b=books[key];
+    let html=hero(b.label,b.sub);
+    html+='<div class="codex">'+b.cards.map(c=>`<article class="card"><h3>${c.title}</h3>
+      <ol>${c.steps.map(s=>'<li>'+s+'</li>').join('')}</ol>${c.items.map(jump).join(" ")}</article>`).join("")+'</div>';
+    if(b.table)html+='<h2 class="sec-title">Сроки без охлаждения</h2><div class="card">'+b.table.map(([name,time])=>`<div class="shelf"><span>${name}</span><b>${time}</b></div>`).join("")+'</div>';
+    if(b.spells){
+      html+='<h2 class="sec-title">Книга чар · 35 заклинаний</h2><p>Значки идут слева направо, как в игре. Общая пауза действует на все палочки. Таймер отдельного заклинания отсчитывается с момента применения.</p>';
+      for(let t=1;t<=5;t++){
+        html+=`<h3 class="sec-title">${t} · ${itemName("wand_"+t)}</h3><p>Расход пара — ${t}${t>3?" и 1 резонанс":""}. Общая пауза — ${t+1} с.</p><div class="codex">`;
+        b.spells.forEach((s,i)=>{if(s.tier===t)html+=`<article class="card spell" id="spell-${i}"><img src="img/rune_${i}.png" alt=""><small>Ячейка ${i%7+1} · ${s.seconds} с</small><h3>${s.name}</h3><p>${s.text}</p></article>`});
+        html+='</div>';
+      }
+    }
+    return html;
+  }
+  function matchesGuides(words){
+    if(!words[0])return "";
+    const match=s=>words.every(w=>normal(s).includes(w));
+    let hits=[];
+    for(const [id,b] of Object.entries(books)){
+      if(match(b.label+" "+b.sub+" "+b.cards.map(c=>c.title+" "+c.steps.join(" ")).join(" ")))hits.push(guideLink(id));
+      b.spells?.forEach((s,i)=>{if(match(s.name+" "+s.text))hits.push(`<button class="plan-jump" data-guide="${id}" data-spell="${i}">${s.name} · ${s.seconds} с</button>`)});
+    }
+    return hits.length?'<h3>Руководства и чары</h3>'+hits.join(" "):"";
+  }
   let activePage = [...NAV,...CLASS_NAV].some(n=>n.id===location.hash.slice(1)) ? location.hash.slice(1) : "start";
   let selectedClayIdx = 3; // bowl (nice curved layers!)
   let selectedClayLayer = 2;
@@ -408,16 +442,17 @@
     const tiers = [
       { n: "Тир 0", img: null, mat: "HAND", name: "Голая рука", desc: "Только земля, песок, гравий, глина и листва. <b>Брёвна, камень и руды заблокированы.</b>" },
       { n: "Тир 1", img: null, mat: "WOODEN_PICKAXE", name: "Деревянная кирка", desc: "Открывает только <b>камень</b> (камень, глубинный сланец, андезит, гранит, диорит, туф, базальт)." },
-      { n: "Тир 2", img: "prospecting_pick", mat: "STONE_PICKAXE", name: "Каменная кирка (и гео-молот)", desc: "Открывает <b>уголь</b> и <b>медь</b> (3–5 кусочков меди)." },
-      { n: "Тир 3", img: "copper_pickaxe", mat: null, name: "Медная кирка", desc: "Открывает <b>олово</b> (для бронзы), <b>лазурит</b> и <b>редстоун</b>." },
-      { n: "Тир 4", img: "bronze_pickaxe", mat: null, name: "Бронзовая кирка", desc: "Открывает <b>железо</b> и <b>золото</b>." },
-      { n: "Тир 5", img: null, mat: "IRON_PICKAXE", name: "Железная кирка", desc: "Открывает <b>алмазы</b>, <b>изумруды</b> и <b>кварц</b>." },
-      { n: "Тир 6", img: "steel_pickaxe", mat: null, name: "Стальная и вольфрамовая", desc: "Открывает <b>обсидиан</b>, плачущий обсидиан и <b>древние обломки</b>." },
-      { n: "Тир 7", img: null, mat: "DIAMOND_PICKAXE", name: "Алмазная и незеритовая", desc: "Максимальный выход · 8–10 кусочков без Удачи." },
+      { n: "Тир 2", img: "prospecting_pick", mat: "STONE_PICKAXE", name: "Каменная, золотая и гео-молот", desc: "Открывает <b>уголь</b> и <b>медь</b> (3–5 кусочков меди)." },
+      { n: "Тир 3", img: "copper_pickaxe", mat: null, name: "Медная кирка", desc: "Открывает <b>олово</b> и сфалерит из медной руды (18%)." },
+      { n: "Тир 4", img: "bronze_pickaxe", mat: null, name: "Бронзовая и латунная", desc: "Открывают железо, золото и лазурит. В золоте встречается аргентит (30%), в обычном железе пентландит (14%)." },
+      { n: "Тир 5", img: null, mat: "IRON_PICKAXE", name: "Железная, с серебрением и мельхиоровая", desc: "Открывают алмазы, изумруды, кварц, редстоун и вольфрамит из глубинного железа (12%)." },
+      { n: "Тир 6", img: "steel_pickaxe", mat: null, name: "Стальная кирка", desc: "Открывает <b>обсидиан</b>, плачущий обсидиан и <b>древние обломки</b>." },
+      { n: "Тир 7", img: null, mat: "DIAMOND_PICKAXE", name: "Вольфрамовая, алмазная и незеритовая", desc: "Максимальный выход · 8–10 кусочков без Удачи." },
     ];
     return `
       ${hero("Кирки, рубка деревьев и обвалы", "Каждая новая кирка открывает более твёрдые руды, деревья падают целиком, а шахты ниже нуля обрушиваются без подпорок.")}
       <h2 class="sec-title">Лестница прогрессии кирок</h2>
+      <div class="card"><h3>Отделка кирок и редкие включения</h3><ol><li>Добудьте три одинаковых включения в природных жилах. Шёлковое касание не подходит.</li><li>Кузнец держит включения в основной руке и готовую кирку во второй. Наведитесь на свободную наковальню плагина.</li><li>Нажмите Shift + ПКМ. Улучшенная кирка остаётся во второй руке. Откройте карточку для проверки уровня кузнеца и материала основы.</li></ol>${["brass_pickaxe","argent_pickaxe","nickel_pickaxe","wolfram_pickaxe","sphalerite","argentite","pentlandite","wolframite"].map(jump).join(" ")}</div>
       <p>Медь, олово, железо и золото дают от 3–5 кусочков на II ступени до 8–10 на VII, если кирка уже открывает эту руду. Каждая ступень добавляет один кусочек. Удача даёт от нуля до уровня зачарования, максимум три. Шёлковое касание сохраняет блок.</p>
       ${tiers.map(t => `
         <div class="tier-row clickable" ${t.img ? `data-open-item="${t.img}"` : ""}>
@@ -761,9 +796,11 @@
           <div class="card-head">${imgTag(id)}<div><div class="card-title">${t}</div></div></div>
           <p>${d}</p><div class="click-hint">Открыть рецепт и инфо →</div>
         </div>`).join("")}</div>
-      <h2 class="sec-title">9 классов / профессий (<code>/class</code>)</h2>
+      <h2 class="sec-title">15 профессий и простолюдин (<code>/class</code>)</h2>
       <div class="grid-3">
         ${[
+          ["flatbread","Простолюдин","Базовые занятия без повышения профессии."],
+          ...Object.entries(books).filter(([k])=>k.startsWith("class_")).map(([k,g])=>[g.icon,g.label,g.sub]),
           ["smith_hammer", "Кузнец", "Отливка, 4 металлические наковальни, ковка строго в мире молотом (без ковки в меню), домна (по времени), горн."],
           ["steel_sword", "Воин", "4 боевые стойки, удар щитом, рывок-пролом, рипост ×2.1, серия побед, дуэли (/mc duel)."],
           ["throwing_spear", "Охотник (новый)", "+20% урон с лука, Следопыт (подсветка 32 бл.), метка добычи (+30%), +жир и кожа."],
@@ -1017,11 +1054,11 @@
   function pageCatalog(){
     const words=normal(document.getElementById("globalSearch").value).trim().split(/\s+/);
     const results=catalogue.filter(v=>!group||v.kind===group).map(v=>{
-      const name=normal(v.name+" "+v.id), body=normal(v.desc+" "+v.how);
+      const name=normal(v.name+" "+v.id), body=normal(v.desc+" "+v.how+" "+v.use);
       return {v,score:words.reduce((n,w)=>n+(name.includes(w)?0:body.includes(w)?1:1000),0)};
     }).filter(x=>x.score<1000).sort((a,b)=>a.score-b.score);
     return hero("Справочник предметов","Выберите предмет, чтобы увидеть способ получения, расход материалов и применение.")+
-      '<div class="filter-bar">'+["",...new Set(catalogue.map(x=>x.kind))].map(k=>
+      matchesGuides(words)+'<div class="filter-bar">'+["",...new Set(catalogue.map(x=>x.kind))].map(k=>
       `<button class="filter-btn ${k===group?"active":""}" data-kind="${k}">${k||"Все"}</button>`).join("")+
       `</div><p>Найдено ${results.length} из ${catalogue.length}</p><div class="item-list">`+
       results.map(({v})=>`<button class="entry" data-open-item="${v.id}">${imgTag(v.id)}<span><small>${v.kind}</small><strong>${v.name}</strong></span></button>`).join("")+
@@ -1053,13 +1090,14 @@
     root.innerHTML=`
       ${trail.length>1?'<button class="plan-jump" id="itemBack">← '+itemName(trail.at(-2))+'</button>':""}
       <div class="modal-head">${imgTag(itemId)}<div><h2>${v.name}</h2><div class="modal-sub">${v.kind} · ${itemId}</div></div></div>
-      <div class="modal-section"><h4>Назначение</h4><p>${v.desc}</p></div>
-      <div class="modal-section"><h4>Как получить</h4><p>${v.how}</p>
+      <div class="modal-section"><h4>Назначение</h4><p>${v.use.startsWith(v.desc)?v.desc.split(". ")[0].replace(/\.$/,"")+".":v.desc}</p></div>
+      <div class="modal-section"><h4>Как получить</h4><ol>${v.steps.map(x=>"<li>"+x+"</li>").join("")}</ol>
       ${v.plan?`<div class="armor-grid">${[...v.plan].map(c=>"<span>"+symbols[c]+"</span>").join("")}</div>`:""}
       ${(v.links||[]).map(jump).join(" ")}
       ${recipes.map((r,i)=>`<div class="method"><b>${recipes.length>1?"Способ "+(i+1)+" · ":""}Выход ×${r.amt||1}</b><ul>${ingredients(r)}</ul>${renderRecipeCard(r)}</div>`).join("")}
       </div>
       ${clay?`<div class="modal-section"><h4>Лепка снизу вверх</h4><div class="layer-list">${clay.layers.map((rows,i)=>`<div>Слой ${i+1}<div class="layer-grid">${[...rows.join("")].map(c=>c==="#"?"<b></b>":"<i></i>").join("")}</div></div>`).join("")}</div></div>`:""}
+      <div class="modal-section"><h4>Как использовать</h4><p>${v.use}</p>${v.guide?guideLink(v.guide):""}</div>
       ${used.length?'<div class="modal-section"><h4>Связанные предметы и рецепты</h4>'+used.map(jump).join(" ")+'</div>':""}`;
     showModal();
     root.parentElement.scrollTop=0;
@@ -1070,6 +1108,7 @@
     m.classList.remove("hidden");
     m.setAttribute("aria-hidden", "false");
     bindModalLinks();
+    document.querySelectorAll("#modalBody [data-guide]").forEach(b=>b.onclick=()=>{closeModal();document.querySelector('.nav-btn[data-page="'+b.dataset.guide+'"]').click()});
   }
 
   function closeModal() {
@@ -1161,7 +1200,7 @@
           <li><b>Пугало</b> (ускоряет урожай и отпугивает мобов в радиусе 14 бл.)</li>
         </ul></div>
         <div class="card"><div class="card-title">Хранение и опыт (XP)</div><ul>
-          <li><b>Глиняный сосуд-погреб</b> и <b>погреб-ледник</b> сильно продлевают свежесть еды</li>
+          <li><b>Закрытый погреб</b> замедляет порчу втрое. Заправленный ледник дополнительно удваивает срок на время заряда</li>
           <li>Герметизация горшков воском хранит похлёбку <b>×8</b> дольше</li>
           <li><b>Опыт (XP):</b> сбор урожая (бонус в идеальных условиях), приручение, разведение, помол, отжим масла</li>
         </ul></div>
@@ -1464,6 +1503,7 @@
   function render() {
     renderNav();
     const map = {
+      ...Object.fromEntries(Object.keys(books).map(k=>[k,()=>guidePage(k)])),
       catalog: pageCatalog, start: pageStart, tools: pageTools, firepit: pageFirepit, clay: pageClay,
       armor: pageArmor, workshops: pageWorkshops, metal: pageMetal, wine: pageWine, homestead: pageHomestead, industry: pageIndustry,
       mech: pageMech, world: pageWorld, recipes: pageRecipes, gallery: pageGallery,
@@ -1473,12 +1513,19 @@
       class_hunter: pageClassHunter, class_lumberjack: pageClassLumberjack,
       class_clockmaker: pageClassClockmaker, class_alchemist: pageClassAlchemist,
     };
+    const cross={start:["class_wizard","pantry","repair","field"],metal:["repair","field"],class_smith:["repair","field"],class_warrior:["repair"],homestead:["pantry","field"],firepit:["pantry","repair"],class_farmer:["pantry","field"],armor:["repair"],tools:["field","repair"],workshops:["field","repair"],clay:["class_potter"],industry:["class_glassblower"]};
     const related = ["start","class_smith","metal","clay","recipes"].includes(activePage) ? '<button class="plan-jump" data-guide="armor">Как ковать броню</button>' : "";
     const workshop = activePage.startsWith("class_") || activePage==="start" ? '<button class="plan-jump" data-guide="workshops">Приёмы и столы</button>' : "";
-    document.getElementById("contentRoot").innerHTML = (activePage==="start"?'<button class="plan-jump" data-guide="catalog">Все предметы и способы получения</button>':"") + related + workshop + (map[activePage] || pageStart)();
+    document.getElementById("contentRoot").innerHTML = (activePage==="start"?'<button class="plan-jump" data-guide="catalog">Все предметы и способы получения</button>':"") + (cross[activePage]||[]).map(k=>guideLink(k)).join(" ") + related + workshop + (map[activePage] || pageStart)();
+    if(activePage==="armor")document.getElementById("contentRoot").innerHTML+='<details class="card"><summary>33 комплекта и предмета одежды · вид спереди и сзади</summary><p>Развёртка текстур на схематичном персонаже. Нажмите для полного размера.</p><a href="img/armor-check.png"><img style="width:100%" src="img/armor-check.png" alt="Все варианты брони"></a></details>';
     document.querySelectorAll("[data-section]").forEach(b=>b.onclick=()=>document.getElementById(b.dataset.section)?.scrollIntoView());
     document.querySelectorAll("[data-guide]").forEach(b=>b.onclick=()=>document.querySelector('.nav-btn[data-page="'+b.dataset.guide+'"]').click());
     bindDynamic();
+    document.querySelectorAll("[data-spell]").forEach(b=>b.onclick=()=>{
+      document.querySelector('.nav-btn[data-page="class_wizard"]').click();
+      const el=document.getElementById("spell-"+b.dataset.spell);
+      el.scrollIntoView({block:"center",behavior:"instant"});el.classList.add("found");
+    });
   }
 
   document.getElementById("modalClose").onclick = closeModal;

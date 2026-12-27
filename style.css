@@ -657,3 +657,15 @@ h3.sub-title { color: #e8c996; margin: 16px 0 8px; font-size: 1.05rem; }
 .layer-grid>*{height:12px;background:#463427}
 .layer-grid b{background:#eda662}
 .modal-sub{overflow-wrap:anywhere}
+
+.codex{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,325px),1fr));gap:14px;margin:18px 0}
+.codex .card{margin:0;padding:18px;line-height:1.55}
+.codex h3{margin:0 0 8px;color:var(--text)}
+.codex ol,.modal-section ol{padding-left:1.45rem;line-height:1.6}
+.codex li,.modal-section li{margin-bottom:.65rem}
+.codex li::marker,.modal-section li::marker{color:var(--accent);font-weight:bold}
+.spell img{float:left;width:52px;margin:0 12px 8px 0;image-rendering:pixelated}
+.spell small,.shelf b{color:var(--accent-cool)}
+.spell p{clear:both}.found{outline:2px solid var(--accent)}
+.shelf{display:flex;gap:15px;justify-content:space-between;padding:10px;border-bottom:1px solid var(--border)}
+summary{cursor:pointer;color:var(--accent)}
