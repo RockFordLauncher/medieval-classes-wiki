@@ -408,15 +408,17 @@
     const tiers = [
       { n: "Тир 0", img: null, mat: "HAND", name: "Голая рука", desc: "Только земля, песок, гравий, глина и листва. <b>Брёвна, камень и руды заблокированы.</b>" },
       { n: "Тир 1", img: null, mat: "WOODEN_PICKAXE", name: "Деревянная кирка", desc: "Открывает только <b>камень</b> (камень, глубинный сланец, андезит, гранит, диорит, туф, базальт)." },
-      { n: "Тир 2", img: "prospecting_pick", mat: "STONE_PICKAXE", name: "Каменная кирка (и гео-молот)", desc: "Открывает <b>уголь</b> и <b>медь</b> (по 3–5 кусочков с руды)." },
+      { n: "Тир 2", img: "prospecting_pick", mat: "STONE_PICKAXE", name: "Каменная кирка (и гео-молот)", desc: "Открывает <b>уголь</b> и <b>медь</b> (3–5 кусочков меди)." },
       { n: "Тир 3", img: "copper_pickaxe", mat: null, name: "Медная кирка", desc: "Открывает <b>олово</b> (для бронзы), <b>лазурит</b> и <b>редстоун</b>." },
       { n: "Тир 4", img: "bronze_pickaxe", mat: null, name: "Бронзовая кирка", desc: "Открывает <b>железо</b> и <b>золото</b>." },
       { n: "Тир 5", img: null, mat: "IRON_PICKAXE", name: "Железная кирка", desc: "Открывает <b>алмазы</b>, <b>изумруды</b> и <b>кварц</b>." },
-      { n: "Тир 6", img: "steel_pickaxe", mat: null, name: "Стальная / Алмазная / Незеритовая", desc: "Открывает <b>обсидиан</b>, плачущий обсидиан и <b>древние обломки</b>." },
+      { n: "Тир 6", img: "steel_pickaxe", mat: null, name: "Стальная и вольфрамовая", desc: "Открывает <b>обсидиан</b>, плачущий обсидиан и <b>древние обломки</b>." },
+      { n: "Тир 7", img: null, mat: "DIAMOND_PICKAXE", name: "Алмазная и незеритовая", desc: "Максимальный выход · 8–10 кусочков без Удачи." },
     ];
     return `
       ${hero("Кирки, рубка деревьев и обвалы", "Каждая новая кирка открывает более твёрдые руды, деревья падают целиком, а шахты ниже нуля обрушиваются без подпорок.")}
       <h2 class="sec-title">Лестница прогрессии кирок</h2>
+      <p>Медь, олово, железо и золото дают от 3–5 кусочков на II ступени до 8–10 на VII, если кирка уже открывает эту руду. Каждая ступень добавляет один кусочек. Удача даёт от нуля до уровня зачарования, максимум три. Шёлковое касание сохраняет блок.</p>
       ${tiers.map(t => `
         <div class="tier-row clickable" ${t.img ? `data-open-item="${t.img}"` : ""}>
           <div class="tier-badge">${t.n}</div>
@@ -473,7 +475,7 @@
 
       <h2 class="sec-title">Путь расплава и путь еды</h2>
       <div class="flow">
-        <div class="flow-node clickable" data-open-item="ore_nugget_copper">${imgTag("ore_nugget_copper")}<b>Кусочки руды</b><small>3–5 с руды · 45 = 1</small></div>
+        <div class="flow-node clickable" data-open-item="ore_nugget_copper">${imgTag("ore_nugget_copper")}<b>Кусочки руды</b><small>3–10 без Удачи · 45 = 1</small></div>
         <span class="arrow">➜</span>
         <div class="flow-node clickable" data-open-item="block_firepit">${imgTag("block_firepit_lit")}<b>Костёр + Тигель</b><small>Топливо: дрова / уголь</small></div>
         <span class="arrow">➜</span>
