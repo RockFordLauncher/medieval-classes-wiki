@@ -669,3 +669,5 @@ h3.sub-title { color: #e8c996; margin: 16px 0 8px; font-size: 1.05rem; }
 .spell p{clear:both}.found{outline:2px solid var(--accent)}
 .shelf{display:flex;gap:15px;justify-content:space-between;padding:10px;border-bottom:1px solid var(--border)}
 summary{cursor:pointer;color:var(--accent)}
+
+.spell img.seal{float:right;width:72px;margin:0 0 8px 8px}@media(prefers-reduced-motion:reduce){.spell picture{display:none}}

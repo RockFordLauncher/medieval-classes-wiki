@@ -180,7 +180,7 @@
       html+='<h2 class="sec-title">Книга чар · 35 заклинаний</h2><p>Значки идут слева направо, как в игре. Общая пауза действует на все палочки. Таймер отдельного заклинания отсчитывается с момента применения.</p>';
       for(let t=1;t<=5;t++){
         html+=`<h3 class="sec-title">${t} · ${itemName("wand_"+t)}</h3><p>Расход пара — ${t}${t>3?" и 1 резонанс":""}. Общая пауза — ${t+1} с.</p><div class="codex">`;
-        b.spells.forEach((s,i)=>{if(s.tier===t)html+=`<article class="card spell" id="spell-${i}"><img src="img/rune_${i}.png" alt=""><small>Ячейка ${i%7+1} · ${s.seconds} с</small><h3>${s.name}</h3><p>${s.text}</p></article>`});
+        b.spells.forEach((s,i)=>{if(s.tier===t)html+=`<article class="card spell" id="spell-${i}"><img src="img/rune_${i}.png" alt="Значок в книге"><picture><source media="(prefers-reduced-motion: reduce)" srcset="img/rune_${i}.png"><img class="seal" loading="lazy" src="img/arc_fx_${i}.webp" alt="Печать заклинания"></picture><small>Ячейка ${i%7+1} · ${s.seconds} с</small><h3>${s.name}</h3><p>${s.text}</p></article>`});
         html+='</div>';
       }
     }
