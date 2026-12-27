@@ -313,7 +313,7 @@ window.VS_DATA = {
    "id": "ale_mug",
    "name": "Кружка эля",
    "mat": "HONEY_BOTTLE",
-   "desc": "Сброжено в бочке • Согревает зимой и бодрит"
+   "desc": "Сброжено в бочке • Утоляет голод и даёт спешку на 30 с"
   },
   "cider_mug": {
    "id": "cider_mug",
@@ -349,7 +349,7 @@ window.VS_DATA = {
    "id": "tincture_warmth",
    "name": "Согревающая настойка",
    "mat": "POTION",
-   "desc": "Аптекарский стол (1× Корень + 1× Пузырёк + 1× Уголь). ПКМ — защита от зимнего холода на 3 мин."
+   "desc": "Аптекарский стол (1× Корень + 1× Пузырёк + 1× Уголь). ПКМ — огнестойкость на 3 мин."
   },
   "tincture_miner": {
    "id": "tincture_miner",
@@ -439,7 +439,7 @@ window.VS_DATA = {
    "id": "fur_coat",
    "name": "Меховая шуба",
    "mat": "LEATHER_CHESTPLATE",
-   "desc": "Полная защита от зимнего холода"
+   "desc": "Полная огнестойкость"
   },
   "throwing_spear": {
    "id": "throwing_spear",
@@ -637,7 +637,7 @@ window.VS_DATA = {
    "id": "honey_mead",
    "name": "Медовуха",
    "mat": "HONEY_BOTTLE",
-   "desc": "ПКМ — защита от холода и бодрость"
+   "desc": "ПКМ — сопротивление и спешка на 15 с"
   },
   "raw_dough": {
    "id": "raw_dough",
@@ -778,7 +778,7 @@ window.VS_DATA = {
    "id": "spirit_brandy",
    "name": "Плодовый бренди",
    "mat": "POTION",
-   "desc": "ПКМ — полный иммунитет к холоду на 4 мин"
+   "desc": "ПКМ — огнестойкость и сопротивление на 30 с"
   },
   "elixir_clarity": {
    "id": "elixir_clarity",
@@ -5848,7 +5848,7 @@ window.VS_DATA = {
    "type": "herbal",
    "out": "tincture_warmth",
    "amt": 1,
-   "effect": "Защита от холода (3 мин)",
+   "effect": "Огнестойкость (3 мин)",
    "ings": [
     {
      "id": "medicinal_root",
