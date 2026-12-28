@@ -162,12 +162,14 @@
     GLISTERING_MELON_SLICE: "Сверк. арбуз", GOLDEN_CARROT: "Зол. морковь",
   };
 
+  const TRADE=window.VS_TRADE_UI;
   const books=DATA.guides;
   for(const [id,b] of Object.entries(books)){
     const nav={id,label:b.label,icon:b.icon};
     if(id.startsWith("class_")) CLASS_NAV.push(nav);
     else NAV.splice(2,0,nav);
   }
+  NAV.splice(1,0,...TRADE.nav);
   const guideLink=(key,label=books[key]?.label||NAV.find(n=>n.id===key)?.label||"Инструкция")=>
     `<button class="plan-jump" data-guide="${key}">${label} ↗</button>`;
   function guidePage(key){
@@ -1096,6 +1098,7 @@
       ${(v.links||[]).map(jump).join(" ")}
       ${recipes.map((r,i)=>`<div class="method"><b>${recipes.length>1?"Способ "+(i+1)+" · ":""}Выход ×${r.amt||1}</b><ul>${ingredients(r)}</ul>${renderRecipeCard(r)}</div>`).join("")}
       </div>
+      ${TRADE.itemExtra(itemId)}
       ${clay?`<div class="modal-section"><h4>Лепка снизу вверх</h4><div class="layer-list">${clay.layers.map((rows,i)=>`<div>Слой ${i+1}<div class="layer-grid">${[...rows.join("")].map(c=>c==="#"?"<b></b>":"<i></i>").join("")}</div></div>`).join("")}</div></div>`:""}
       <div class="modal-section"><h4>Как использовать</h4><p>${v.use}</p>${v.guide?guideLink(v.guide):""}</div>
       ${used.length?'<div class="modal-section"><h4>Связанные предметы и рецепты</h4>'+used.map(jump).join(" ")+'</div>':""}`;
@@ -1513,6 +1516,8 @@
       class_hunter: pageClassHunter, class_lumberjack: pageClassLumberjack,
       class_clockmaker: pageClassClockmaker, class_alchemist: pageClassAlchemist,
     };
+    for(const n of TRADE.nav)map[n.id]=()=>TRADE.page(n.id);
+    for(const n of CLASS_NAV){const old=map[n.id],full=TRADE.guide(n.id.slice(6));if(old&&full)map[n.id]=()=>full+`<h2 class="sec-title">Умения, прежние станки и рецепты</h2>`+old();}
     const cross={start:["class_wizard","pantry","repair","field"],metal:["repair","field"],class_smith:["repair","field"],class_warrior:["repair"],homestead:["pantry","field"],firepit:["pantry","repair"],class_farmer:["pantry","field"],armor:["repair"],tools:["field","repair"],workshops:["field","repair"],clay:["class_potter"],industry:["class_glassblower"]};
     const related = ["start","class_smith","metal","clay","recipes"].includes(activePage) ? '<button class="plan-jump" data-guide="armor">Как ковать броню</button>' : "";
     const workshop = activePage.startsWith("class_") || activePage==="start" ? '<button class="plan-jump" data-guide="workshops">Приёмы и столы</button>' : "";
@@ -1521,6 +1526,7 @@
     document.querySelectorAll("[data-section]").forEach(b=>b.onclick=()=>document.getElementById(b.dataset.section)?.scrollIntoView());
     document.querySelectorAll("[data-guide]").forEach(b=>b.onclick=()=>document.querySelector('.nav-btn[data-page="'+b.dataset.guide+'"]').click());
     bindDynamic();
+    TRADE.bind(openItemModal,k=>document.querySelector('.nav-btn[data-page="'+k+'"]').click());
     document.querySelectorAll("[data-spell]").forEach(b=>b.onclick=()=>{
       document.querySelector('.nav-btn[data-page="class_wizard"]').click();
       const el=document.getElementById("spell-"+b.dataset.spell);
