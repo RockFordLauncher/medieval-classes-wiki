@@ -17,7 +17,7 @@ async function index() {
   for (const [k, n] of Object.entries(CR)) if (k !== 'commoner') add('Ремёсла', n, '#/craft/' + k, 'Ремесло', '', k);
   for (const t of M.threads) for (const f of M.forms) add('Чары', M.weaves[t.id][f.id][0], `#/spell/${f.id}_${t.id}`, `${f.n}, ${t.n.toLowerCase()}`, `mg_${f.id}_${t.id}`, `${f.id}_${t.id}`);
   for (const [k, m] of Object.entries(W.mobs)) add('Существа', m.n, '#/creature/' + k.slice(4), m.zone, k, k);
-  add('Существа', W.knight.n, '#/creature/cursed_knight', 'Башня Джонаса', 'mob_cursed_knight'); add('Существа', W.kars.n, '#/bosses', 'Босс', '', 'kars boss');
+  add('Существа', W.kars.n, '#/bosses', 'Босс', '', 'kars boss');
   for (const [n, t] of W.glossary) add('Словарь', cap(n), '#/glossary?q=' + encodeURIComponent(n), t.length > 80 ? t.slice(0, 78) + '…' : t);
   for (const [n, h, x] of PL) add('Разделы', n, '#/' + h, '', '', x); return out;
 }

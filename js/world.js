@@ -9,17 +9,17 @@ export async function resources() {
 }
 const fig = (k, m) => `<a class="fig" href="#/creature/${k.slice(4)}"><img src="img/${k}.webp" alt="" loading="lazy"><b>${shy(esc(m.n))}</b><small>${num(m.hp)} здоровья · ${num(m.dmg)} урона</small></a>`;
 export async function creatures() {
-  const W = await load('world'), A = [...Object.entries(W.mobs), ['mob_cursed_knight', W.knight]], Z = ['Поверхность', 'Шахты', 'Глубина'];
+  const W = await load('world'), A = Object.entries(W.mobs);
   return {
     html: head('Существа', 'Чем глубже, тем тяжелее шаги. Нажмите на фигуру, чтобы осмотреть её со всех сторон.', -24) + `<div class="row0">${A.map(([k, m]) => fig(k, m)).join('')}</div>
-    <section class="sec"><h2>Где кого ждать</h2><ul class="zones">${Z.map((z, i) => `<li style="--z:${i}"><b>${z}</b><span>${A.filter(([, m]) => m.zone === z).map(([k, m]) => `<a href="#/creature/${k.slice(4)}">${m.n}</a>`).join(', ')}</span></li>`).join('')}<li style="--z:3"><b>Башня Джонаса</b><span><a href="#/creature/cursed_knight">${W.knight.n}</a></span></li></ul></section>
+    <section class="sec"><h2>Где кого ждать</h2><p>Доли среди чудовищ, которые заменяют зомби. Скелеты превращаются в костяных стрелков, чешуйницы в саранчу.</p><div class="lands">${W.places.map(([n, l]) => `<div><h3>${n}</h3><ul>${l.map(([k, p]) => `<li><a href="#/creature/${k.slice(4)}"><img src="img/${k}.webp" alt="" loading="lazy" width="44" height="44">${esc(W.mobs[k].n)}</a><b>${p} %</b><i style="width:${p}%"></i></li>`).join('')}</ul></div>`).join('')}</div></section>
     <section class="sec"><h2>Когда мир злее</h2><div class="scroll"><table><thead><tr><th>Когда</th><th>Здоровье</th><th>Урон</th><th></th></tr></thead><tbody>${W.danger.map(([n, h, d, t]) => `<tr><td><b>${esc(n)}</b></td><td>×${num(h, 2)}</td><td>×${num(d, 2)}</td><td>${esc(t)}</td></tr>`).join('')}</tbody></table></div></section>
     <section class="sec cols"><div><h2>${W.lair.n}</h2><p>${esc(W.lair.t)}</p><ol class="how">${W.lair.steps.map(s => `<li>${esc(s)}</li>`).join('')}</ol></div><div><h2>Трофеи логова</h2><div class="flow">${W.lair.drops.map(i => chip(i, 0, 0, 52)).join('')}</div></div></section>` };
 }
 export async function creature({ id }) {
-  const W = await load('world'), k = 'mob_' + id, m = id === 'cursed_knight' ? W.knight : W.mobs[k]; if (!m) return { html: err('Такого существа нет') };
+  const W = await load('world'), k = 'mob_' + id, m = W.mobs[k]; if (!m) return { html: err('Такого существа нет') };
   return {
-    t: m.n, html: `<div class="item beast"><div class="stand" id="v3"></div><div class="about"><p class="crumb"><a href="#/creatures">Существа</a> · ${m.zone || 'Башня Джонаса'}</p><h1>${esc(m.n)}</h1><p class="lead">${esc(m.look)}</p><dl class="facts"><div><dt>Здоровье</dt><dd>${num(m.hp)}</dd></div><div><dt>Урон</dt><dd>${num(m.dmg)}</dd></div><div><dt>Скорость</dt><dd>${num(m.speed, 2)}</dd></div></dl><h3>Где</h3><p>${esc(m.where)}</p><h3>Повадки</h3><ul class="how">${m.do.map(s => `<li>${esc(s)}</li>`).join('')}</ul>${m.tip ? `<h3>Как бить</h3><p>${esc(m.tip)}</p>` : ''}</div></div>
+    t: m.n, html: `<div class="item beast"><div class="stand" id="v3"></div><div class="about"><p class="crumb"><a href="#/creatures">Существа</a> · ${m.zone}</p><h1>${esc(m.n)}</h1><p class="lead">${esc(m.look)}</p><dl class="facts"><div><dt>Здоровье</dt><dd>${num(m.hp)}</dd></div><div><dt>Урон</dt><dd>${num(m.dmg)}</dd></div><div><dt>Скорость</dt><dd>${num(m.speed, 2)}</dd></div></dl><h3>Где</h3><p>${esc(m.where)}</p><h3>Повадки</h3><ul class="how">${m.do.map(s => `<li>${esc(s)}</li>`).join('')}</ul>${m.tip ? `<h3>Как бить</h3><p>${esc(m.tip)}</p>` : ''}</div></div>
     <section class="sec"><h2>Добыча</h2><div class="loot">${m.drops.map(([i, n, p]) => `<div><i style="height:${p}%"></i>${chip(i, 0, 0, 56)}<b>${p} %</b><small>${n} шт.</small></div>`).join('')}</div></section>`,
     async on() { const { view } = await import('./view3d.js?v=' + document.documentElement.dataset.v); return view($('#v3'), k, m.n) }
   };
