@@ -339,6 +339,11 @@ commands:
 # Летопись. Только то, что записано в документах проекта.
 changes:
   - date: 28.12.2026
+    n: Голоса чудовищ
+    src: tools/mob_sounds.py
+    items:
+      - Чудовища больше не гудят от удара. Рычат, хрипят и гремят костями обычными звуками игры.
+  - date: 28.12.2026
     n: Общая проверка
     src: src/main/java/com/medievalclasses/storage/SqliteStorage.java
     items:
