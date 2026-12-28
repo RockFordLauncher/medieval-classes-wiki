@@ -4,7 +4,7 @@ const FAM = { heat: 'горячий', wood: 'деревянный', stone: 'ка
 export async function item({ id }) {
   const e = DB.by[id]; if (!e) return { html: err('Такой вещи в атласе нет'), t: 'Не найдено' };
   const [F, { m, u, R }, C] = await Promise.all([load('full'), recipes(), load('crafts')]), f = F[id] || {}, made = m[id] || [], used = u[id] || [], jobs = e.k === 'block' ? R.filter(r => r.st === id) : [];
-  const said = (f.d || []).join(' ').toLowerCase(), lore = (f.lore || []).filter(x => !/^Станок:/.test(x) && !said.includes(x.toLowerCase().replace(/\.$/, '')));
+  const said = (f.d || []).join(' ').toLowerCase(), lore = (f.lore || []).filter(x => !/^(Станок|Цех):|· \d+ ?%$/.test(x) && !said.includes(x.toLowerCase().replace(/\.$/, '')));
   const out = [...new Set(used.map(r => r.out))].filter(i => i !== id), proj = (f.proj || []).map(k => C.projects.find(p => p.id === k));
   const like = DB.list.filter(x => x.c === e.c && x.i !== id && x.k !== 'raw' && (x.n.split(/[ ·]/)[0] === e.n.split(/[ ·]/)[0] || (e.o && x.o === e.o))).slice(0, 8);
   const st = [f.attr?.attack_damage && ['Урон', num(f.attr.attack_damage + 1)], f.attr?.attack_speed && ['Ударов в секунду', num(4 + f.attr.attack_speed)], f.attr?.armor && ['Защита', num(f.attr.armor)], f.attr?.armor_toughness && ['Стойкость брони', num(f.attr.armor_toughness)], f.attr?.knockback_resistance && ['Устойчивость к отбрасыванию', num(f.attr.knockback_resistance * 100) + ' %'], f.dur && ['Прочность', num(f.dur, 0)], f.charges && ['Зарядов, до', f.charges], f.stack && e.k !== 'raw' && ['В стопке', f.stack], f.fam && FAM[f.fam] && ['Род станка', FAM[f.fam]]].filter(Boolean);

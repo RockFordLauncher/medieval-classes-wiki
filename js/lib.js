@@ -18,7 +18,7 @@ export const pic = (i, s = 48, eager) => it(i).g || /^(mob|boss|mg)_/.test(i) ? 
 /* Ссылка на вещь: картинка, имя, количество */
 export const chip = (i, n, label, s = 40) => `<a class="chip" href="#/item/${i}" data-tip="${i}">${pic(i, s)}<span>${esc(label || it(i).n)}${n > 1 ? ` <b>×${num(n)}</b>` : ''}</span></a>`;
 export const lnk = (i, t) => `<a href="#/item/${i}" data-tip="${i}">${esc(t || it(i).n)}</a>`;
-export const time = s => s < 60 ? `${num(s, 0)} с` : s < 3600 ? `${num(Math.floor(s / 60), 0)} мин${s % 60 >= 1 ? ` ${num(s % 60, 0)} с` : ''}` : `${num(Math.floor(s / 3600), 0)} ч${s % 3600 >= 60 ? ` ${num(s % 3600 / 60, 0)} мин` : ''}`;
+export const time = s => s < 60 ? `${num(s, s < 10 ? 1 : 0)} с` : s < 3600 ? `${num(Math.floor(s / 60), 0)} мин${s % 60 >= 1 ? ` ${num(s % 60, 0)} с` : ''}` : `${num(Math.floor(s / 3600), 0)} ч${s % 3600 >= 60 ? ` ${num(s % 3600 / 60, 0)} мин` : ''}`;
 /* Память посетителя */
 const KEY = 'otves.v1';
 export const mem = Object.assign({ fav: [], seen: [], cmp: [], done: {}, goal: {}, craft: '', lvl: 1, find: [] }, (() => { try { return JSON.parse(localStorage.getItem(KEY)) || {} } catch { return {} } })());
