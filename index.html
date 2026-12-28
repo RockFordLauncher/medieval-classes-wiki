@@ -1,50 +1,24 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="ru" data-v="a3ed1f0a">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MedievalClasses — Энциклопедия ремёсел</title>
-  <link rel="stylesheet" href="style.css?v=weave1" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Отвес · атлас ремёсел MedievalClasses</title>
+<meta name="description" content="Атлас средневекового сервера: пятнадцать ремёсел, рецепты, чары, механизмы, существа и расчёты.">
+<meta name="theme-color" content="#1b2140">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%231b2140' d='M0 0h32v32H0z'/%3E%3Cpath stroke='%23e9ece6' stroke-width='2' d='M16 0v10'/%3E%3Cpath fill='%23d8401f' d='M11 10h10l2 6-7 13-7-13z'/%3E%3C/svg%3E">
+<link rel="preload" href="font/otves.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="data/index.json?v=a3ed1f0a" as="fetch" crossorigin>
+<link rel="stylesheet" href="css/site.css?v=a3ed1f0a">
 </head>
-<body>
-  <div class="layout">
-    <aside class="sidebar">
-      <div class="brand">
-        <img src="img/temporal_gear.png" alt="Gear" class="brand-icon" />
-        <div>
-          <div class="brand-title">Книга ремёсел</div>
-          <div class="brand-sub">MedievalClasses • Paper 1.21.11</div>
-        </div>
-      </div>
-
-      <div class="search-wrap">
-        <input id="globalSearch" type="search" placeholder="Предмет, заклинание или способ ремонта" />
-      </div>
-
-      <nav id="navList" class="nav-list"></nav>
-
-      <div class="sidebar-foot">
-        <div class="foot-badge">В игре: <code>/mc h</code></div>
-        <div class="foot-note">Справочник, рецепты и схемы лепки</div>
-      </div>
-    </aside>
-
-    <main class="content">
-      <div id="contentRoot"></div>
-    </main>
-  </div>
-
-  <div id="detailModal" class="modal hidden" aria-hidden="true">
-    <div class="modal-backdrop" id="modalBackdrop"></div>
-    <div class="modal-panel" role="dialog" aria-modal="true">
-      <button class="modal-close" id="modalClose" aria-label="Закрыть">✕</button>
-      <div id="modalBody"></div>
-    </div>
-  </div>
-
-  <script src="data.js?v=weave1"></script>
-  <script src="trades-data.js?v=weave1"></script>
-  <script src="trades.js?v=weave1"></script>
-  <script src="app.js?v=weave1"></script>
+<body data-s="ground">
+<a class="skip" href="#main">К содержанию</a>
+<nav id="rail" aria-label="Разделы"></nav>
+<header id="bar"></header>
+<main id="main" tabindex="-1"><p class="wait">Опускаем отвес</p></main>
+<div id="find" hidden></div>
+<div id="tip" role="tooltip" hidden></div>
+<noscript><p style="padding:2rem">Атласу нужен включённый JavaScript.</p></noscript>
+<script type="module" src="js/app.js?v=a3ed1f0a"></script>
 </body>
 </html>
