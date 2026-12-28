@@ -179,12 +179,14 @@
       <ol>${c.steps.map(s=>'<li>'+s+'</li>').join('')}</ol>${c.items.map(jump).join(" ")}</article>`).join("")+'</div>';
     if(b.table)html+='<h2 class="sec-title">Сроки без охлаждения</h2><div class="card">'+b.table.map(([name,time])=>`<div class="shelf"><span>${name}</span><b>${time}</b></div>`).join("")+'</div>';
     if(b.spells){
-      html+='<h2 class="sec-title">Книга чар · 35 заклинаний</h2><p>Значки идут слева направо, как в игре. Общая пауза действует на все палочки. Таймер отдельного заклинания отсчитывается с момента применения.</p>';
-      for(let t=1;t<=5;t++){
-        html+=`<h3 class="sec-title">${t} · ${itemName("wand_"+t)}</h3><p>Расход пара — ${t}${t>3?" и 1 резонанс":""}. Общая пауза — ${t+1} с.</p><div class="codex">`;
-        b.spells.forEach((s,i)=>{if(s.tier===t)html+=`<article class="card spell" id="spell-${i}"><img src="img/rune_${i}.png" alt="Значок в книге"><small>Ячейка ${i%7+1} · ${s.seconds} с</small><h3>${s.name}</h3><p>${s.text}</p><p class="motion">${s.scene}</p></article>`});
+      html+='<h2 class="sec-title">Реакции нитей</h2><p>Ударьте одной нитью, затем другой, пока держится след. Порядок не важен.</p><div class="codex reacts">'+b.reactions.map(r=>`<article class="card react" style="--a:${r.ca};--b:${r.cb}"><small><i>${r.a}</i> + <i>${r.b}</i> · урон +${r.bonus} %</small><h3>${r.name}</h3><p>${r.text}</p></article>`).join("")+'</div>';
+      html+='<h2 class="sec-title">Книга плетений · 42 заклинания</h2><p>В игре строка книги это форма, столбец нить. Урон указан на первой ступени до защиты, каждая следующая ступень добавляет 16 %.</p>';
+      b.forms.forEach(f=>{
+        const own=b.spells.filter(s=>s.form===f.n), x=own[0];
+        html+=`<h3 class="sec-title">${f.n}</h3><p>${f.t} Эфир ${x.cost}${x.star?", звёздная искра "+x.star:""}. Пауза ${x.seconds} с. Урон ${x.damage}.</p><div class="codex">`;
+        own.forEach(s=>{html+=`<article class="card spell weave" id="spell-${b.spells.indexOf(s)}" style="--a:${s.color}"><img src="img/${s.img}.png" alt=""><small>${s.thread} · ступень ${s.tier}</small><h3>${s.name}</h3><p>${s.text}</p></article>`});
         html+='</div>';
-      }
+      });
     }
     return html;
   }
@@ -194,7 +196,7 @@
     let hits=[];
     for(const [id,b] of Object.entries(books)){
       if(match(b.label+" "+b.sub+" "+b.cards.map(c=>c.title+" "+c.steps.join(" ")).join(" ")))hits.push(guideLink(id));
-      b.spells?.forEach((s,i)=>{if(match(s.name+" "+s.text))hits.push(`<button class="plan-jump" data-guide="${id}" data-spell="${i}">${s.name} · ${s.seconds} с</button>`)});
+      b.spells?.forEach((s,i)=>{if(match(s.name+" "+s.text+" "+s.thread+" "+s.form))hits.push(`<button class="plan-jump" data-guide="${id}" data-spell="${i}">${s.name} · ${s.form}</button>`)});
     }
     return hits.length?'<h3>Руководства и чары</h3>'+hits.join(" "):"";
   }

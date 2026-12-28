@@ -670,7 +670,8 @@ h3.sub-title { color: #e8c996; margin: 16px 0 8px; font-size: 1.05rem; }
 .shelf{display:flex;gap:15px;justify-content:space-between;padding:10px;border-bottom:1px solid var(--border)}
 summary{cursor:pointer;color:var(--accent)}
 
-.spell .motion{font-size:.92em;border-left:2px solid var(--accent-cool);padding-left:.75em}
+.weave{border-top:2px solid var(--a)}.weave img{width:84px;margin:-6px 14px 6px -6px;image-rendering:auto}.weave p{clear:none}.weave small{color:var(--a)}
+.react{border-left:3px solid var(--a);border-right:3px solid var(--b)}.react i{font-style:normal;color:var(--a)}.react i+i{color:var(--b)}
 
 /* Цеховая экономика */
 .tr-row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0}
