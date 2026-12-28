@@ -1,5 +1,5 @@
 /* Показ настоящих моделей ресурс-пака на WebGL без библиотек. Модель: t - текстуры, e - бруски, f - плоский рисунок */
-import { V, calm, esc } from './lib.js';
+import { V, calm, esc, src } from './lib.js';
 /* Углы граней: лево-верх, право-верх, право-низ, лево-низ текстуры. Порядок: север, юг, восток, запад, верх, низ */
 const F = [[[1, 1, 0], [0, 1, 0], [0, 0, 0], [1, 0, 0]], [[0, 1, 1], [1, 1, 1], [1, 0, 1], [0, 0, 1]], [[1, 1, 1], [1, 1, 0], [1, 0, 0], [1, 0, 1]], [[0, 1, 0], [0, 1, 1], [0, 0, 1], [0, 0, 0]], [[0, 1, 0], [1, 1, 0], [1, 1, 1], [0, 1, 1]], [[0, 0, 1], [1, 0, 1], [1, 0, 0], [0, 0, 0]]];
 const N = [[0, 0, -1], [0, 0, 1], [1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0]];
@@ -33,7 +33,7 @@ export async function view(box, id, name = '') {
   box.innerHTML = `<canvas tabindex="0" role="img" aria-label="Объёмная модель: ${esc(name)}. Стрелки вращают, плюс и минус меняют размер"></canvas><div class="v-ctl"><label>Разобрать<input type="range" min="0" max="100" value="0" aria-label="Раздвинуть детали модели"></label><button type="button" data-v="in" aria-label="Ближе">+</button><button type="button" data-v="out" aria-label="Дальше">−</button><button type="button" data-v="home">Сброс</button></div>`;
   const cv = box.firstChild, sl = box.querySelector('input'), off = () => { dead = true; cancelAnimationFrame(raf); ro.disconnect(); io.disconnect(); gl?.getExtension('WEBGL_lose_context')?.loseContext() };
   let vis = true; const ro = new ResizeObserver(() => draw()), io = new IntersectionObserver(e => { vis = e[0].isIntersecting; if (vis) tick() });
-  const fail = () => { box.innerHTML = `<img class="v-flat" src="img/${id}.webp" alt="${esc(name)}">`; box.classList.add('flat') };
+  const fail = () => { box.innerHTML = `<img class="v-flat" src="${src(id)}" alt="${esc(name)}">`; box.classList.add('flat') };
   let draw = () => { }, tick = () => { };
   (async () => {
     gl = cv.getContext('webgl', { antialias: true, premultipliedAlpha: true }); if (!gl) return fail();

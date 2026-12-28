@@ -13,7 +13,8 @@ export const DB = { by: {}, list: [], cnt: {} };
 export async function boot() { const d = await load('index'); DB.list = d.e; DB.cnt = d.cnt; for (const e of d.e) DB.by[e.i] = e }
 export const it = i => DB.by[i] || { i, n: i, d: '' };
 export const plural = (n, a, b, c) => { const m = n % 100, k = n % 10; return m > 10 && m < 20 ? c : k === 1 ? a : k > 1 && k < 5 ? b : c };
-export const pic = (i, s = 48, eager) => it(i).g || /^(mob|boss|mg)_/.test(i) ? `<img src="img/${i}.webp" width="${s}" height="${s}" alt="" ${eager ? '' : 'loading="lazy"'} decoding="async">` : `<i class="nopic" style="--s:${s}px"></i>`;
+export const src = i => `img/${/[a-z]/.test(i) ? i : 'v-' + i.toLowerCase()}.webp`;
+export const pic = (i, s = 48, eager) => it(i).g || /^(mob|boss|mg)_/.test(i) ? `<img src="${src(i)}" width="${s}" height="${s}" alt="" ${eager ? '' : 'loading="lazy"'} decoding="async">` : `<i class="nopic" style="--s:${s}px"></i>`;
 /* Ссылка на вещь: картинка, имя, количество */
 export const chip = (i, n, label, s = 40) => `<a class="chip" href="#/item/${i}" data-tip="${i}">${pic(i, s)}<span>${esc(label || it(i).n)}${n > 1 ? ` <b>×${num(n)}</b>` : ''}</span></a>`;
 export const lnk = (i, t) => `<a href="#/item/${i}" data-tip="${i}">${esc(t || it(i).n)}</a>`;

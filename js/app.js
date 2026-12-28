@@ -49,7 +49,7 @@ async function route() {
     if (r.html != null) main.innerHTML = r.html; main.dataset.p = p;
     document.title = `${r.t || s[1]} · Отвес`;
     if (!same) { main.classList.remove('dn', 'up'); if (!calm()) { void main.offsetWidth; main.classList.add(s[2] < was ? 'dn' : 'up') } scrollTo(0, 0) }
-    was = s[2]; leave = r.on?.(main) || r.off || null; if (!same && route.ran) main.focus({ preventScroll: true }); route.ran = 1;
+    was = s[2]; const u = r.on?.(main); leave = u?.then ? () => u.then(f => f?.()) : u || r.off || null; if (!same && route.ran) main.focus({ preventScroll: true }); route.ran = 1;
   } catch (e) { console.error(e); main.innerHTML = err('Страница не собралась') }
 }
 /* Подсказки */

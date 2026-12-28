@@ -1,9 +1,10 @@
-import { $, $$, load, it, pic, chip, lnk, esc, num, sheet, recipes, mem, toggle, see, CR, ROM, err, DB, cap, plural } from './lib.js';
+import { $, $$, src, load, it, pic, chip, lnk, esc, num, sheet, recipes, mem, toggle, see, CR, ROM, err, DB, cap, plural } from './lib.js';
 import { view } from './view3d.js';
 const FAM = { heat: 'горячий', wood: 'деревянный', stone: 'каменный', fine: 'точный', none: 'общий' };
 export async function item({ id }) {
   const e = DB.by[id]; if (!e) return { html: err('Такой вещи в атласе нет'), t: 'Не найдено' };
   const [F, { m, u, R }, C] = await Promise.all([load('full'), recipes(), load('crafts')]), f = F[id] || {}, made = m[id] || [], used = u[id] || [], jobs = e.k === 'block' ? R.filter(r => r.st === id) : [];
+  const said = (f.d || []).join(' ').toLowerCase(), lore = (f.lore || []).filter(x => !/^Станок:/.test(x) && !said.includes(x.toLowerCase().replace(/\.$/, '')));
   const out = [...new Set(used.map(r => r.out))].filter(i => i !== id), proj = (f.proj || []).map(k => C.projects.find(p => p.id === k));
   const like = DB.list.filter(x => x.c === e.c && x.i !== id && x.k !== 'raw' && (x.n.split(/[ ·]/)[0] === e.n.split(/[ ·]/)[0] || (e.o && x.o === e.o))).slice(0, 8);
   const st = [f.attr?.attack_damage && ['Урон', num(f.attr.attack_damage + 1)], f.attr?.attack_speed && ['Ударов в секунду', num(4 + f.attr.attack_speed)], f.attr?.armor && ['Защита', num(f.attr.armor)], f.attr?.armor_toughness && ['Стойкость брони', num(f.attr.armor_toughness)], f.attr?.knockback_resistance && ['Устойчивость к отбрасыванию', num(f.attr.knockback_resistance * 100) + ' %'], f.dur && ['Прочность', num(f.dur, 0)], f.charges && ['Зарядов, до', f.charges], f.stack && e.k !== 'raw' && ['В стопке', f.stack], f.fam && FAM[f.fam] && ['Род станка', FAM[f.fam]]].filter(Boolean);
@@ -12,9 +13,9 @@ export async function item({ id }) {
   see(id);
   return {
     t: e.n, s: e.k === 'raw' ? 'town' : e.k === 'block' ? 'stone' : e.c === 'Чары' ? 'sky' : e.c === 'Трофеи Карса' ? 'core' : 'stone',
-    html: `<article class="item"><section class="stand" id="stand">${e.m ? '' : `<img class="v-flat" src="img/${id}.webp" alt="${esc(e.n)}">`}</section>
+    html: `<article class="item"><section class="stand" id="stand">${e.m ? '' : `<img class="v-flat" src="${src(id)}" alt="${esc(e.n)}">`}</section>
     <div class="about"><p class="crumb"><a href="#/${e.k === 'block' ? 'blocks' : 'items'}?c=${encodeURIComponent(e.c)}">${esc(e.c)}</a>${e.o ? ` · <a href="#/craft/${e.o}">${CR[e.o]}</a>` : ''}</p><h1>${esc(e.n)}</h1>
-    <p class="lead">${(F[id]?.d || [e.d]).map(esc).join(' ')}</p>${f.lore?.length && e.k !== 'raw' ? `<blockquote>${f.lore.map(esc).join('<br>')}<cite>надпись на предмете</cite></blockquote>` : ''}
+    <p class="lead">${(F[id]?.d || [e.d]).map(esc).join(' ')}</p>${lore.length && e.k !== 'raw' ? `<blockquote>${lore.map(esc).join('<br>')}<cite>надпись на предмете</cite></blockquote>` : ''}
     ${e.l ? `<p class="gate"><b>${ROM[e.l[1]]}</b><span>Чисто делает <a href="#/craft/${e.l[0]}">${CR[e.l[0]].toLowerCase()}</a> с ${ROM[e.l[1]]} ступени.${/clockmaker|wizard/.test(e.l[0]) ? ' Другим это ремесло не даётся.' : ''}</span></p>` : ''}
     ${st.length ? `<dl class="facts">${st.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>` : ''}
     <div class="acts"><button data-a="fav" aria-pressed="${fav}">${fav ? 'На полке' : 'На полку'}</button><button data-a="cmp" aria-pressed="${cmp}">${cmp ? 'В сравнении' : 'Сравнить'}</button>${made.length ? `<a class="btn" href="#/calc/raw?i=${id}">Сколько сырья нужно</a>` : ''}<button data-a="url">Ссылка</button></div></div></article>

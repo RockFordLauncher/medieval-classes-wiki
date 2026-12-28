@@ -16,7 +16,8 @@ export const defs = `<defs>
 const s = `stroke="${INK}" stroke-width="3" stroke-linejoin="bevel"`;
 /* Ступенчатая граница слоя */
 export function step(w, y, a, seed, x0 = -10) { const r = rnd(seed); let x = x0, h = y, d = `${x} ${y}`; while (x < w + 10) { x += 26 + r() * 70; d += ` ${x | 0} ${h | 0}`; h = y + (r() - .5) * 2 * a; d += ` ${x | 0} ${h | 0}` } return d }
-export const layer = (w, y0, y1, a, seed, fill, pat) => { const d = `M${step(w, y0, a, seed).replace(/ (\S+) (\S+)/g, 'L$1 $2')}L${w + 90} ${y1}L-10 ${y1}Z`; return `<path d="${d}" fill="${fill}"/><path d="${d}" fill="url(#${pat})"/><path d="M${step(w, y0, a, seed).replace(/ (\S+) (\S+)/g, 'L$1 $2')}" fill="none" ${s}/>` };
+const line = (w, y, a, seed) => step(w, y, a, seed).split(' ').reduce((d, v, i) => d + (i % 2 ? ' ' : i ? 'L' : '') + v, '');
+export const layer = (w, y0, y1, a, seed, fill, pat) => { const t = line(w, y0, a, seed), d = `M${t}L${w + 90} ${y1}L-10 ${y1}Z`; return `<path d="${d}" fill="${fill}"/><path d="${d}" fill="url(#${pat})"/><path d="M${t}" fill="none" ${s}/>` };
 export const img = (id, x, y, z) => `<image href="img/${id}.webp" x="${x}" y="${y}" width="${z}" height="${z}"/>`;
 export function house(x, y, w, h, o = {}) { // щипцовый дом: стена, фахверк, кровля
   const { wall = '#eceee8', roof = '#c43c1f', rp = 'p-tile', rh = w * .62, sign, door = 1, over = 12, win = 2, step: st } = o, r = [];
