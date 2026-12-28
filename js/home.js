@@ -71,7 +71,7 @@ export async function home() {
   const wide = innerWidth > 820, w = await load('world'), L = wide ? WIDE : TALL, c = w.changes[0];
   const html = `<div class="home">${scene(L, wide)}<div class="hello"><h1>Отвес</h1><p>Мир MedievalClasses в разрезе: от звёзд над башней до логова под последней шахтой.</p><p class="go"><a class="btn hot" href="#/start">Начать с нуля</a><button class="btn" data-find>Найти вещь</button></p></div></div>
   <section class="after"><div><h2>На поверхности</h2><p><a href="#/map">Кто кому нужен</a> показывает, у кого покупать и кому продавать. <a href="#/town">Рынок и стройки</a> рассказывает, чем живёт поселение. <a href="#/calc">Расчёты</a> помогут не испортить плавку.</p></div>
-  <div><h2>${mem.seen.length ? 'Вы смотрели' : 'Загляните сюда'}</h2><div class="flow">${(mem.seen.length ? mem.seen : ['block_climbing_kiln', 'wooden_bucket', 'block_column_still', 'steel_sword', 'pocket_watch', 'solar_prize_19']).filter(i => DB.by[i]).slice(0, 6).map(i => chip(i)).join('')}</div></div>
+  <div><h2>${mem.seen.length ? 'Вы смотрели' : 'Загляните сюда'}</h2><div class="flow">${(mem.seen.length ? mem.seen : ['block_climbing_kiln', 'wooden_bucket', 'block_column_still', 'steel_sword', 'pocket_watch', 'cheese_wheel']).filter(i => DB.by[i]).slice(0, 6).map(i => chip(i)).join('')}</div></div>
   <div><h2>Последняя запись летописи</h2><p><b>${c.n}</b>, ${c.date}. ${c.items[0]}</p><p><a href="#/changes">Вся летопись</a></p></div></section>`;
   return { t: 'Атлас ремёсел MedievalClasses', html, on(el) { $('[data-find]', el).onclick = () => $('#go-find').click(); const f = () => { if (innerWidth > 820 !== wide) dispatchEvent(new Event('hashchange')) }; addEventListener('resize', f); return () => removeEventListener('resize', f) } };
 }

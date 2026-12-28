@@ -35,6 +35,7 @@ async function route() {
     history.replaceState(null, '', '#' + raw);
   }
   const [path, q = ''] = raw.slice(1).split('?'), [p, ...rest] = path.split('/'), par = new URLSearchParams(q);
+  if (p === 'crafts' && CR[rest[0]]) { location.replace('#/craft/' + rest[0]); return }
   const s = S.find(x => x[0] === p) || MORE.find(x => x[0] === p) || ONE[p]; menu(false); tipOff();
   if (!s) { document.body.dataset.s = 'town'; main.innerHTML = err('Такого раздела нет'); return }
   const nav = UP[p] || p;

@@ -11,6 +11,9 @@ const cache = {};
 export const load = n => cache[n] ||= fetch(`data/${n}.json?v=${V}`).then(r => { if (!r.ok) throw Error(n); return r.json() }).catch(e => { delete cache[n]; throw e });
 export const DB = { by: {}, list: [], cnt: {} };
 export async function boot() { const d = await load('index'); DB.list = d.e; DB.cnt = d.cnt; for (const e of d.e) DB.by[e.i] = e }
+const VW = 'аеёиоуыэюя', SHY = new RegExp(`([${VW}])(?=[^${VW}\\s·-][${VW}])|([${VW}][^${VW}ьъ\\s·-])(?=[^${VW}ьъй\\s·-]+[${VW}])`, 'gi');
+/* Свои мягкие переносы: словаря русского в браузере может не быть */
+export const shy = t => t.replace(/[а-яё]{9,}/gi, w => w.slice(0, 2) + w.slice(2, -2).replace(SHY, '$&\u00AD') + w.slice(-2));
 export const it = i => DB.by[i] || { i, n: i, d: '' };
 export const plural = (n, a, b, c) => { const m = n % 100, k = n % 10; return m > 10 && m < 20 ? c : k === 1 ? a : k > 1 && k < 5 ? b : c };
 export const src = i => `img/${/[a-z]/.test(i) ? i : 'v-' + i.toLowerCase()}.webp`;
@@ -35,7 +38,7 @@ export const CR = { smith: 'Кузнец', farmer: 'Фермер', warrior: 'В�
 export function sheet(r, o = {}) {
   const st = it(r.st), slot = c => c ? `<a class="slot" href="#/item/${c[0]}" data-tip="${c[0]}" aria-label="${esc(c[1] || it(c[0]).n)}">${pic(c[0], 44)}${/×2$/.test(c[1] || '') ? '<b>2</b>' : ''}</a>` : '<i class="slot"></i>';
   const facts = [r.temp && `от ${num(r.temp, 0)} °C`, r.sec && time(r.sec), r.min && `выдержка ${num(r.min)} мин`].filter(Boolean);
-  return `<article class="sheet ${r.grid ? 'has-grid' : ''}" data-r="${r.id}">
+  return `<article class="sheet${r.in.length > 4 ? ' many' : ''} ${r.grid ? 'has-grid' : ''}" data-r="${r.id}">
   <div class="sh-in">${r.grid ? `<div class="grid3" role="img" aria-label="Схема верстака 3 на 3">${Array.from({ length: 9 }, (_, k) => slot(r.grid[k])).join('')}</div>` : ''}<ul>${r.in.map(q => `<li>${chip(q[0], q[1], q[2], 32)}</li>`).join('') || '<li class="dim">Сырьё не нужно</li>'}</ul></div>
   <div class="sh-st"><a href="#/item/${r.st}" data-tip="${r.st}">${pic(r.st, 64)}<span>${esc(st.n)}</span></a>${r.own ? `<a class="lv" href="#/craft/${r.own}">${CR[r.own]} ${ROM[r.l] || ''}</a>` : ''}${r.spec ? `<small>${esc(r.spec)}</small>` : ''}${facts.length ? `<small>${facts.join(' · ')}</small>` : ''}</div>
   <div class="sh-out">${o.noOut ? '' : `<a href="#/item/${r.out}" data-tip="${r.out}">${pic(r.out, 72)}<b>${esc(it(r.out).n)}</b></a>`}<em>${r.n > 1 ? `×${r.n}` : '×1'}</em></div>
