@@ -339,6 +339,11 @@ commands:
 # Летопись. Только то, что записано в документах проекта.
 changes:
   - date: 29.12.2026
+    n: Опыт
+    src: src/main/resources/config.yml
+    items:
+      - Любая работа по профессии даёт на четверть больше опыта.
+  - date: 29.12.2026
     n: Качество ковки
     src: src/main/java/com/medievalclasses/metallurgy/ForgedPartItem.java
     items:
