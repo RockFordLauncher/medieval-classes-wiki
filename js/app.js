@@ -5,7 +5,7 @@ const S = [
   ['town', 'Рынок и стройки', 6, 'town', 'town'], ['recipes', 'Рецепты', 4, 'shop', 'recipes'], ['works', 'Механизмы', 3, 'shop', 'works'], ['calc', 'Расчёты', 2, 'shop', 'calc'],
   ['', 'Разрез', 0, 'ground', 'home'], ['start', 'С чего начать', 0, 'ground', 'start'], ['blocks', 'Блоки', -3, 'stone', 'items'], ['items', 'Предметы', -6, 'stone', 'items'],
   ['resources', 'Сырьё', -12, 'ore', 'world'], ['creatures', 'Существа', -24, 'deep', 'world'], ['bosses', 'Боссы', -40, 'core', 'world']];
-const MORE = [['shelf', 'Моя полка', 0, 'town', 'misc'], ['compare', 'Сравнение', 0, 'stone', 'misc'], ['glossary', 'Словарь', 0, 'town', 'misc'], ['guide', 'Памятки', 0, 'town', 'misc'], ['commands', 'Команды', 0, 'town', 'misc'], ['changes', 'Летопись', 0, 'town', 'misc']];
+const MORE = [['shelf', 'Моя полка', 0, 'town', 'misc'], ['compare', 'Сравнение', 0, 'stone', 'misc'], ['glossary', 'Словарь', 0, 'town', 'misc'], ['guide', 'Памятки', 0, 'town', 'misc'], ['commands', 'Что нажать', 0, 'town', 'misc'], ['changes', 'Летопись', 0, 'town', 'misc']];
 const ONE = { item: ['item', 'Предмет', -6, 'stone', 'item'], craft: ['craft', 'Ремесло', 12, 'town', 'crafts'], creature: ['creature', 'Существо', -24, 'deep', 'world'], spell: ['spell', 'Заклинание', 24, 'sky', 'spells'] };
 const UP = { item: 'items', craft: 'crafts', creature: 'creatures', spell: 'spells' };
 /* Ссылки прежнего сайта */

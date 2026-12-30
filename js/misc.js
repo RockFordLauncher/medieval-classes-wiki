@@ -21,7 +21,7 @@ export async function guide({ id }) {
   const { guides: G } = await load('world'), k = G[id] ? id : 'repair', g = G[k];
   return { t: g.n, html: head('Памятки', esc(g.sub), 0) + tabs(Object.entries(G).map(([i, x]) => ['#/guide/' + i, x.n]), '#/guide/' + k, 'Памятки') + `<div class="notes">${g.cards.map(c => `<article><h3>${esc(c.t)}</h3><ul class="how">${c.s.map(s => `<li>${esc(s)}</li>`).join('')}</ul><div class="flow">${c.i.map(i => chip(i)).join('')}</div></article>`).join('')}</div>` };
 }
-export async function commands() { const { commands: C } = await load('world'); return { html: head('Команды', 'Почти всё в игре делают руками. Команды нужны редко.', 0) + `<table class="cmds"><tbody>${C.map(([a, b]) => `<tr><td><code>${esc(a)}</code></td><td>${b}</td></tr>`).join('')}</tbody></table>` } }
+export async function commands() { const { commands: C } = await load('world'); return { html: head('Что нажать', 'Почти всё в игре делают руками. Команды нужны редко.', 0) + `<table class="cmds"><tbody>${C.map(([a, b]) => `<tr><td><code>${esc(a)}</code></td><td>${b}</td></tr>`).join('')}</tbody></table>` } }
 export async function changes() {
   const { changes: C } = await load('world');
   return { html: head('Летопись', 'Крупные перемены в мире. Записи сделаны по документам проекта.', 0) + `<ol class="chr">${C.map(c => `<li><time>${c.date}</time><div><h2>${esc(c.n)}</h2><ul class="how">${c.items.map(s => `<li>${esc(s)}</li>`).join('')}</ul></div></li>`).join('')}</ol><section class="sec"><h2>Ресурс-пак</h2><p>Без него предметы и станки выглядят как обычные. Обычно игра предлагает его при входе.</p><a class="btn" href="medieval_classes_rp.zip" download>Скачать отдельно</a></section>` };
